@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevFlow · Supernova | Apresentação Executiva & Diagramas Animados</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-deep: #070A13;
+      --surface: #0D1322;
+      --surface-elevated: rgba(16, 24, 42, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --indigo-pill: #5850EC;
+      --cyan-neon: #22D3EE;
+      --emerald-neon: #10B981;
+      --magenta-neon: #EC4899;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(88, 80, 236, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.10) 0%, transparent 45%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth Screen Transitions */
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.99);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+
+    .view-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Glassmorphic Interactive Cards */
+    .glass-card {
+      background: var(--surface-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card-interactive:hover,
+    .glass-card-interactive.selected {
+      border-color: rgba(34, 211, 238, 0.65);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.18), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      transform: translateY(-3px);
+    }
+
+    /* Animated Wire Flow */
+    .wire-track {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.18);
+      stroke-width: 2.5;
+    }
+
+    .wire-pulse {
+      fill: none;
+      stroke: #22D3EE;
+      stroke-width: 3;
+      stroke-dasharray: 10 10;
+      animation: wireFlow 1.15s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.8));
+    }
+
+    .wire-pulse-indigo {
+      stroke: #818CF8;
+      filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.8));
+    }
+
+    /* Fluxo arquitetural: traços luminosos percorrem as conexões entre as camadas. */
+    #svgArchWires .wire-pulse {
+      stroke-dasharray: 4 13;
+      stroke-width: 3.2;
+      animation: archWireFlow 0.85s linear infinite;
+    }
+    #svgArchWires .wire-pulse-indigo {
+      stroke: #818CF8;
+      filter: drop-shadow(0 0 7px rgba(129, 140, 248, 0.9));
+    }
+    @keyframes archWireFlow {
+      to { stroke-dashoffset: -34; }
+    }
+
+    .wire-pulse-emerald {
+      stroke: #34D399;
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.75));
+    }
+
+    .diagram-dot {
+      filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.95));
+    }
+
+    .diagram-dot-indigo {
+      filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.95));
+    }
+
+    @keyframes wireFlow {
+      to {
+        stroke-dashoffset: -20;
+      }
+    }
+
+    /* Smooth Expandable Drawer */
+    .smooth-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(10px);
+      transition: max-height 0.6s var(--ease-out-expo), opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo), margin 0.45s ease;
+    }
+
+    .smooth-drawer.open {
+      max-height: 480px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 1.25rem;
+    }
+
+    /* Contexto flutuante: informação vem até o apresentador, sem modal e sem scroll */
+    .smooth-drawer.open {
+      position: fixed;
+      top: 112px;
+      right: clamp(14px, 2vw, 30px);
+      width: min(440px, calc(100vw - 28px));
+      max-height: calc(100vh - 132px);
+      overflow-y: auto;
+      z-index: 80;
+      margin-top: 0;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      border-color: rgba(34, 211, 238, .42);
+      box-shadow: 0 24px 80px rgba(0,0,0,.58), 0 0 42px rgba(34,211,238,.10);
+      animation: contextArrive .42s var(--ease-out-expo) both;
+    }
+    .smooth-drawer.open::before {
+      content: 'PAINEL DE CONTEXTO';
+      display: block;
+      padding-top: 14px;
+      color: #67e8f9;
+      font: 700 9px 'JetBrains Mono', monospace;
+      letter-spacing: .18em;
+      opacity: .8;
+    }
+    @keyframes contextArrive {
+      from { opacity: 0; transform: translate3d(22px, 8px, 0) scale(.985); }
+      to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+    }
+    .ticket-inspector-panel {
+      display: none;
+      width: 100%;
+      margin-top: 1.25rem;
+      background: rgba(10, 16, 30, .97);
+      box-shadow: 0 18px 55px rgba(0,0,0,.28), 0 0 28px rgba(88,80,236,.10);
+    }
+    .ticket-inspector-panel.is-open { display: block; animation: contextArrive .28s ease-out; }
+    .context-close {
+      border: 1px solid rgba(148,163,184,.2);
+      background: rgba(30,41,59,.72);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11px;
+      transition: .2s ease;
+    }
+    .context-close:hover { color: white; border-color: rgba(34,211,238,.55); }
+    @media (max-width: 700px) {
+      .smooth-drawer.open {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        max-height: min(58vh, 520px);
+      }
+      .ticket-inspector-panel {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        max-height: 68vh;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .smooth-drawer.open, .ticket-inspector-panel { animation: none; transition: none; }
+    }
+
+    .requester-login-card { max-width: 520px; margin: 0 auto; }
+    .ms-login-button { background: #f8fafc; color: #1f2937; border: 1px solid #d1d5db; transition: .2s ease; }
+    .ms-login-button:hover { background: #e5e7eb; transform: translateY(-1px); }
+    .kanban-lane { min-height: 245px; background: rgba(2,6,23,.48); border: 1px solid rgba(71,85,105,.55); border-radius: 14px; padding: 10px; }
+    .kanban-lane.drag-over { border-color: rgba(34,211,238,.8); background: rgba(8,47,73,.38); box-shadow: inset 0 0 0 1px rgba(34,211,238,.25); }
+    .kanban-ticket { cursor: grab; user-select: none; }
+    .kanban-ticket:active { cursor: grabbing; }
+    .kanban-ticket.dragging { opacity: .38; }
+    .monitor-pulse { animation: monitorPulse 2s ease-in-out infinite; }
+    @keyframes monitorPulse { 50% { opacity: .45; box-shadow: 0 0 0 5px rgba(16,185,129,.08); } }
+    .portal-step { transition: opacity .35s ease, transform .35s ease; }
+    @media (max-width: 700px) { .kanban-lane { min-height: 150px; } }
+
+    /* Glowing Growth Chart Bars */
+    .chart-bar-glow {
+      transition: height 0.85s var(--ease-out-expo), filter 0.3s ease, transform 0.3s ease;
+    }
+    .chart-bar-group:hover .chart-bar-glow {
+      filter: brightness(1.25) drop-shadow(0 0 14px rgba(34, 211, 238, 0.65));
+      transform: scaleY(1.03);
+    }
+    .chart-bar-group.active-bar .chart-bar-glow {
+      filter: brightness(1.3) drop-shadow(0 0 18px rgba(34, 211, 238, 0.85));
+      outline: 1.5px solid rgba(255, 255, 255, 0.75);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070A13; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+
+    /* DevFlow application mode: clean ice palette, with a deliberate dark alternative. */
+    body.theme-dark { background:#080d18 !important; color:#f8fafc !important; }
+    body.app-mode > header { display:none !important; }
+    body.app-mode main { max-width:none !important; padding:22px clamp(14px,3vw,44px) 40px !important; }
+    body.app-mode .executive-heading, body.app-mode .executive-journey { display:none !important; }
+    body.app-mode #applicationTopbar { display:flex !important; }
+    body.app-mode #requesterLoginGate { display:none !important; }
+    body.app-mode .executive-journey, body.app-mode .executive-heading { display:none !important; }
+
+    body.app-mode #view-0 { max-width:1500px; margin:0 auto; }
+    body.app-mode #requesterPanel { max-width:1120px; margin:0 auto; }
+    body.app-mode #requesterPanel form { gap:14px; }
+    body.app-mode #requesterPanel .submit-demand-btn { width:auto !important; min-width:230px; }
+    body.app-mode #requesterWorkspace { max-width:1250px; margin:0 auto; }
+    body.app-mode #tiWorkspace { max-width:1500px; margin:0 auto; }
+    .ticket-inspector-panel.is-open { display:flex; flex-direction:column; position:fixed; z-index:140; width:min(96vw,1680px); height:min(94dvh,1000px); max-height:94dvh; top:50%; left:50%; transform:translate(-50%,-50%); overflow:hidden; margin:0; padding:clamp(16px,2vw,30px); border-radius:20px; background:#0c1424; box-shadow:0 28px 90px rgba(0,0,0,.62); }
+    /* Inspector is moved to body when opened, so fixed positioning is relative to the viewport. */
+    body > .ticket-inspector-panel.is-open { position:fixed !important; z-index:140 !important; top:50% !important; left:50% !important; right:auto !important; bottom:auto !important; width:min(96vw,1680px) !important; height:min(94vh,1000px) !important; max-height:94vh !important; min-height:0 !important; transform:translate(-50%,-50%) !important; overflow:hidden !important; }
+    @supports (height: 94dvh) { body > .ticket-inspector-panel.is-open { height:min(94dvh,1000px) !important; max-height:94dvh !important; } }
+    @media(max-width:800px){ body > .ticket-inspector-panel.is-open { width:96vw !important; height:94vh !important; max-height:94vh !important; } @supports (height:94dvh) { body > .ticket-inspector-panel.is-open { height:94dvh !important; max-height:94dvh !important; } } }
+    .ticket-inspector-panel.is-open > .flex:first-child { flex:0 0 auto; width:100%; margin:0 auto; flex-wrap:wrap; align-items:center; gap:14px; padding-bottom:14px; }
+    .ticket-inspector-panel.is-open > .flex:first-child > div:last-child { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; max-width:100%; margin-left:auto; padding-right:2px; }
+    .ticket-inspector-panel.is-open .context-close { padding:9px 15px; margin:2px 2px 2px 4px; border-radius:10px; background:#334155; color:#fff; border:1px solid #64748b; box-shadow:0 3px 10px rgba(0,0,0,.22); }
+    .ticket-inspector-panel.is-open > .grid { min-height:0; }
+    .ticket-inspector-panel.is-open > .grid { flex:1 1 auto; width:100%; min-height:0; height:0; align-items:stretch; overflow:hidden; margin:0 auto; }
+    .ticket-inspector-panel.is-open > .grid > div { min-height:0; height:100%; display:flex; flex-direction:column; overflow:hidden; }
+    .ticket-inspector-panel.is-open #inspMeta { flex:0 1 auto; max-height:22vh; overflow-y:auto; }
+    .ticket-inspector-panel.is-open #inspComments, .ticket-inspector-panel.is-open #inspHistory { min-height:0; max-height:none; overflow-y:auto; flex:1 1 auto; }
+    .ticket-inspector-panel.is-open .inspector-feed > div { margin-bottom:8px; }
+    .ticket-inspector-panel.is-open #inspComments + form { flex:0 0 auto; margin-top:auto; }
+    .ticket-inspector-panel.is-open .context-close { white-space:nowrap; flex:0 0 auto; }
+    .requester-tab { border:1px solid #334155; color:#cbd5e1; background:#0f172a; }
+    .requester-tab.active { background:#4f46e5; border-color:#6366f1; color:#fff; }
+    body.app-mode #requesterChatView { min-height:58vh; }
+    body.app-mode #requesterChatMessages { min-height:28vh; }
+    body.app-mode #applicationTopbar { background:#0f172a; border-color:#263449; color:#f8fafc; }
+    body.app-mode .ticket-inspector-panel.is-open { background:#0c1424 !important; }
+    .handoff-transition { background:radial-gradient(ellipse at 50% 42%,rgba(34,211,238,.12),transparent 38%),linear-gradient(135deg,rgba(7,10,19,.985),rgba(12,20,36,.99)); color:#f8fafc; backdrop-filter:blur(18px); }
+    .handoff-transition .app-muted { color:#a8b7cc !important; }
+    #handoffTransition:not(.hidden) { display:flex !important; flex-direction:column; align-items:center; }
+    .handoff-orb { width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#5b55e9,#7b8cf7);color:#fff;font-size:26px;box-shadow:0 18px 50px rgba(88,80,236,.24);animation:handoffFloat 1.1s ease-in-out infinite alternate; }
+    .handoff-progress { width:min(340px,80vw);height:5px;border-radius:99px;background:#dce5ef;overflow:hidden; }
+    .handoff-progress span { display:block;height:100%;width:40%;border-radius:99px;background:#5b55e9;animation:handoffProgress 1.15s ease-in-out infinite; }
+    @keyframes handoffFloat { to { transform:translateY(-7px) scale(1.04); } }
+    @keyframes handoffProgress { from { transform:translateX(-110%); } to { transform:translateX(260%); } }
+    .ti-alert-critical { border:2px solid #ef4444 !important;background:linear-gradient(110deg,rgba(127,29,29,.42),rgba(30,12,24,.96)) !important;color:#fee2e2 !important;box-shadow:0 0 0 3px rgba(239,68,68,.10),0 12px 32px rgba(220,38,38,.16) !important; }
+    .ti-alert-normal { border:1px solid #2563eb !important;background:linear-gradient(110deg,rgba(30,58,138,.28),rgba(12,20,36,.96)) !important;color:#dbeafe !important;box-shadow:none !important; }
+    .ti-alert-normal p, .ti-alert-normal i { color:#bfdbfe !important; }
+    @media(max-width:800px){.ticket-inspector-panel.is-open{width:96vw;height:94dvh;padding:14px}.ticket-inspector-panel.is-open > .flex:first-child{align-items:flex-start}.ticket-inspector-panel.is-open > .flex:first-child > div:last-child{width:100%;margin-left:0;justify-content:flex-start}.ticket-inspector-panel.is-open > .grid{display:grid;grid-template-columns:1fr;overflow-y:auto;height:auto;flex:1 1 auto}.ticket-inspector-panel.is-open > .grid > div{min-height:240px;height:auto;overflow:visible}.ticket-inspector-panel.is-open #inspMeta{max-height:none}.ticket-inspector-panel.is-open #inspComments,.ticket-inspector-panel.is-open #inspHistory{max-height:38vh;flex:0 0 auto}}
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP EXECUTIVE HEADER & HORIZONTAL PILL MENU -->
+  <header class="sticky top-0 z-50 bg-[#070A13]/95 backdrop-blur-xl border-b border-slate-800/70 px-4 lg:px-8 pt-4 pb-3.5">
+    <div class="max-w-[1440px] mx-auto space-y-3.5">
+
+      <!-- Row 1: Brand Identity + Live Timer + Next Button -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5850EC] to-indigo-600 flex items-center justify-center shadow-[0_0_24px_rgba(88,80,236,0.55)]">
+            <i class="fa-solid fa-layer-group text-white text-base"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-xl tracking-tight text-white">DevFlow</span>
+              <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-700/80 text-slate-300">
+                Supernova · Case Executivo
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 bg-[#0F1626] border border-slate-800 rounded-xl px-3.5 py-2 shadow-inner">
+            <span id="timerPulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
+            <span id="timerDisplay" class="font-mono text-sm font-bold text-white tracking-wider">60:00</span>
+            <button onclick="toggleTimer()" id="timerToggleBtn" title="Iniciar ou Pausar Cronômetro" class="text-slate-300 hover:text-white transition pl-1">
+              <i class="fa-solid fa-play text-xs"></i>
+            </button>
+            <button onclick="resetTimer()" title="Reiniciar Cronômetro" class="text-slate-400 hover:text-cyan-400 transition">
+              <i class="fa-solid fa-rotate-right text-xs"></i>
+            </button>
+          </div>
+
+          <button onclick="prevChapter()" title="Seção Anterior (Seta Esquerda)" class="px-3 py-2 rounded-xl bg-[#131C31] hover:bg-slate-800 border border-slate-700/70 text-slate-300 hover:text-white text-sm transition">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <button onclick="nextChapter()" class="px-4 py-2 rounded-xl bg-[#162038] hover:bg-[#1E2B4A] border border-slate-700/80 text-white font-semibold text-sm flex items-center gap-2 transition shadow-lg">
+            <span>Próximo</span>
+            <i class="fa-solid fa-arrow-right text-cyan-400 text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Horizontal Pill Menu (00 to 07) -->
+      <nav id="topPillNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist"></nav>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- 00 · SIMULAÇÃO AO VIVO (PORTAL POR ÁREA + PRIORIDADE + BACKLOG)        -->
+    <!-- ===================================================================== -->
+
+
+    <!-- ===================================================================== -->
+    <!-- 01 · REQUISITOS (13 REQUISITOS CLICÁVEIS COM GAVETA EXPLICATIVA)       -->
+    <!-- ===================================================================== -->
+    <section id="view-1" class="view-section active space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-cyan-400">01 · LEVANTAMENTO DE REQUISITOS (PESO 15%)</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Requisitos Funcionais (RF) &amp; Não Funcionais (RNF)</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Clique em qualquer card para abrir suavemente como funciona na solução e por que é essencial para a Supernova.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="filterRequirements('all', this)" class="req-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#5850EC] text-white transition">Todos (12)</button>
+          <button onclick="filterRequirements('rf', this)" class="req-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Funcionais (6)</button>
+          <button onclick="filterRequirements('rnf', this)" class="req-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Não Funcionais (6)</button>
+        </div>
+      </div>
+
+      <div id="reqGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Smooth Expandable Drawer -->
+      <div id="reqDrawer" class="smooth-drawer glass-card rounded-2xl px-6 border-cyan-400/40">
+        <div class="py-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="reqDrawerTag" class="font-mono text-xs font-bold text-cyan-400">DETALHE DO REQUISITO</span>
+            <button onclick="closeDrawer('reqDrawer', '.req-card')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Fechar</button>
+          </div>
+          <h3 id="reqDrawerTitle" class="font-display text-xl font-bold text-white">Título</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+              <span class="font-mono text-[11px] font-bold text-indigo-400 block mb-1">COMO FUNCIONA NA SOLUÇÃO</span>
+              <p id="reqDrawerHow" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="bg-indigo-950/30 border border-indigo-500/30 rounded-xl p-4">
+              <span class="font-mono text-[11px] font-bold text-cyan-400 block mb-1">POR QUE É ESSENCIAL PARA A SUPERNOVA</span>
+              <p id="reqDrawerWhy" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 02 · DIAGRAMA ARQUITETURAL (LIGAMENTOS ANIMADOS + TRADE-OFFS/ADR)    -->
+    <!-- ===================================================================== -->
+    <section id="view-2" class="view-section space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-cyan-400">02 · DIAGRAMA ARQUITETURAL INTERATIVO (PESO 20%)</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Fluxo Ponta a Ponta, Outbox Pattern &amp; Decisões de Arquitetura</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Clique nos blocos conectados para inspecionar responsabilidades, decisões técnicas (ADR) e trade-offs de cada camada.</p>
+        </div>
+        <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+          Monólito Modular + Outbox · AWS Cloud-Native
+        </span>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#94A3B8 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div id="archBoard" class="relative w-full min-h-[430px] flex flex-col lg:block justify-between gap-4">
+          <svg id="svgArchWires" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+          <!-- Node 1: Front-End -->
+          <div id="arch-n1" onclick="selectDiagramNode('arch', this)"
+               data-tag="CAMADA 01 · FRONT-END (Next.js 15 + CloudFront)"
+               data-title="Portal Web Responsivo, SSR/CSR & Tempo Real"
+               data-desc="Interface única com tipagem compartilhada em TypeScript que adapta formulários dinâmicos por área e nível de sigilo. Usa CloudFront CDN + WAF na borda, WebSocket para atualização ao vivo do backlog e upload direto ao S3 via URLs assinadas."
+               data-tradeoff="Escolhido frente ao Angular por menor curva de aprendizado para novos desenvolvedores e suporte nativo a renderização híbrida (SSR/CSR)."
+               class="arch-node glass-card glass-card-interactive cursor-pointer rounded-2xl p-5 lg:absolute lg:top-[145px] lg:left-[2%] lg:w-[220px] z-10">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Camada 01</span>
+            <h3 class="font-display font-bold text-base text-white mt-2">Front-End Next.js</h3>
+            <p class="text-xs text-slate-400 mt-1">CloudFront + WAF, Portal por Área &amp; WebSocket</p>
+          </div>
+
+          <!-- Node 2: API Gateway & SSO -->
+          <div id="arch-n2" onclick="selectDiagramNode('arch', this)"
+               data-tag="CAMADA 02 · BORDA, IDENTIDADE & SEGURANÇA"
+               data-title="API Gateway, SSO (OIDC/SAML2) & Rate Limiting"
+               data-desc="Porta de entrada única (/api/v1) sob TLS 1.3. Aplica Rate Limiting por departamento e usuário, valida tokens JWT (RS256) de curta duração (15 min) emitidos via SSO corporativo com MFA e propaga X-Correlation-ID."
+               data-tradeoff="Centraliza segurança e controle de tráfego na borda sem poluir os módulos de domínio com validação repetitiva de tokens."
+               class="arch-node glass-card glass-card-interactive cursor-pointer rounded-2xl p-5 lg:absolute lg:top-[145px] lg:left-[27%] lg:w-[220px] z-10">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Camada 02</span>
+            <h3 class="font-display font-bold text-base text-white mt-2">API Gateway &amp; SSO</h3>
+            <p class="text-xs text-slate-400 mt-1">OIDC/SAML2, JWT RS256 &amp; Rate Limit</p>
+          </div>
+
+          <!-- Node 3: Core Domain -->
+          <div id="arch-n3" onclick="selectDiagramNode('arch', this)"
+               data-tag="CAMADA 03A · CORE DE NEGÓCIO (NestJS / DDD)"
+               data-title="Domínios de Demandas, Workflow, SLA & Auditoria"
+               data-desc="Organizado como Monólito Modular (DDD) com fronteiras claras entre Demandas, Máquina de Estados, Cálculo de SLA e Auditoria. Grava a alteração e o evento de saída (Outbox Pattern) na mesma transação ACID."
+               data-tradeoff="Evita a complexidade operacional de microsserviços distribuídos no Dia 1, permitindo extrair workers conforme a escala exige."
+               class="arch-node glass-card glass-card-interactive cursor-pointer rounded-2xl p-5 lg:absolute lg:top-[30px] lg:left-[52%] lg:w-[235px] z-10">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Domínio Core</span>
+            <h3 class="font-display font-bold text-base text-white mt-2">Core DDD &amp; Outbox</h3>
+            <p class="text-xs text-slate-400 mt-1">Máquina de Estados, RBAC/ABAC &amp; ACID</p>
+          </div>
+
+          <!-- Node 4: Async SLA & Cache -->
+          <div id="arch-n4" onclick="selectDiagramNode('arch', this)"
+               data-tag="CAMADA 03B · FILAS SQS, CACHE REDIS & OBSERVABILIDADE"
+               data-title="Motor de SLA Assíncrono, Notificações & Redis"
+               data-desc="Redis acelera permissões RBAC, cache de backlog e rate-limiting (<200ms p95). Filas AWS SQS processam eventos do Outbox de forma assíncrona: pausam/retomam SLA, disparam alertas e alimentam OpenTelemetry/Grafana."
+               data-tradeoff="Garante entrega confiável de eventos e alertas sem bloquear a resposta síncrona ao usuário final."
+               class="arch-node glass-card glass-card-interactive cursor-pointer rounded-2xl p-5 lg:absolute lg:top-[255px] lg:left-[52%] lg:w-[235px] z-10">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Assíncrono &amp; Cache</span>
+            <h3 class="font-display font-bold text-base text-white mt-2">Redis + AWS SQS</h3>
+            <p class="text-xs text-slate-400 mt-1">SLA Assíncrono, Alertas &amp; Tracing</p>
+          </div>
+
+          <!-- Node 5: Persistence Layer -->
+          <div id="arch-n5" onclick="selectDiagramNode('arch', this)"
+               data-tag="CAMADA 04 · PERSISTÊNCIA (PostgreSQL 16 Multi-AZ + S3)"
+               data-title="PostgreSQL RDS Multi-AZ, JSONB & Amazon S3 KMS"
+               data-desc="PostgreSQL 16 em RDS Multi-AZ (failover <30s, RPO <5m, RTO <15m) com UUIDv7, JSONB para campos dinâmicos por área e particionamento de logs. Anexos trafegam via S3 Presigned URLs com criptografia KMS e lock WORM."
+               data-tradeoff="Banco relacional ACID escolhido frente a NoSQL para garantir integridade referencial rígida, trilha de auditoria e consultas de SLA."
+               class="arch-node glass-card glass-card-interactive cursor-pointer rounded-2xl p-5 lg:absolute lg:top-[145px] lg:left-[77%] lg:w-[215px] z-10">
+            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">Persistência</span>
+            <h3 class="font-display font-bold text-base text-white mt-2">PostgreSQL &amp; S3</h3>
+            <p class="text-xs text-slate-400 mt-1">Multi-AZ, UUIDv7, JSONB &amp; KMS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smooth Detail Drawer for Architecture -->
+      <div id="archDrawer" class="smooth-drawer glass-card rounded-2xl px-6 border-cyan-400/40">
+        <div class="py-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="archDrawerTag" class="font-mono text-xs font-bold text-cyan-400">CAMADA ARQUITETURAL</span>
+            <button onclick="closeDrawer('archDrawer', '.arch-node')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Fechar</button>
+          </div>
+          <h3 id="archDrawerTitle" class="font-display text-xl font-bold text-white">Título</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+              <span class="font-mono text-[11px] font-bold text-indigo-400 block mb-1">PAPEL NA ARQUITETURA</span>
+              <p id="archDrawerDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="bg-indigo-950/30 border border-indigo-500/30 rounded-xl p-4">
+              <span class="font-mono text-[11px] font-bold text-cyan-400 block mb-1">POR QUE NÃO OUTRA OPÇÃO? (TRADE-OFF / ADR)</span>
+              <p id="archDrawerTradeoff" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 03 · MODELO DE DADOS (ENTIDADES CONECTADAS + 10 ENTIDADES & DDL)     -->
+    <!-- ===================================================================== -->
+    <section id="view-3" class="view-section space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-cyan-400">03 · MODELAGEM DE DADOS RELACIONAL (PESO 15%)</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Entidades Principais, 10 Tabelas do Domínio &amp; DDL PostgreSQL</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Clique nos blocos conectados para inspecionar o DDL real, índices compostos e as 10 entidades do modelo.</p>
+        </div>
+        <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          10 Entidades · UUIDv7 + JSONB
+        </span>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#818CF8 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div id="modelBoard" class="relative w-full min-h-[395px] flex flex-col lg:block justify-between gap-4">
+          <svg id="svgModelWires" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+          <!-- Entity 1: IDENTIDADE, ÁREAS & CATÁLOGO -->
+          <div id="mod-n1" onclick="selectDiagramNode('model', this)"
+               data-tag="ENTIDADES 1–5 · DEPARTAMENTOS · PERFIS · USUARIOS · STATUS · PRIORIDADES"
+               data-title="Organização, RBAC/ABAC e Catálogo de SLA"
+               data-desc="Agrupa DEPARTAMENTOS (8 áreas + centro de custo), PERFIS (RBAC e nível de sigilo), USUARIOS (SSO e departamento), STATUS_CATALOGO (ordem do fluxo e flag de pausa de SLA) e PRIORIDADES (P1–P4 com metas de resposta e resolução)."
+               data-ddl="CREATE TABLE status_catalogo (
+  id SMALLSERIAL PRIMARY KEY,
+  codigo VARCHAR(30) UNIQUE NOT NULL,
+  ordem_fluxo SMALLINT NOT NULL,
+  pausa_relogio_sla BOOLEAN NOT NULL DEFAULT FALSE
+);
+CREATE TABLE prioridades (
+  id SMALLSERIAL PRIMARY KEY,
+  codigo VARCHAR(10) UNIQUE NOT NULL,
+  sla_resolucao_horas INT NOT NULL
+);"
+               class="model-node glass-card glass-card-interactive cursor-pointer rounded-2xl overflow-hidden lg:absolute lg:top-[75px] lg:left-[3%] lg:w-[275px] z-10">
+            <div class="bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+              <span class="font-mono font-bold text-sm text-cyan-300">USUARIOS &amp; CATÁLOGOS</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200">5 Tabelas</span>
+            </div>
+            <div class="p-4 space-y-2 text-xs font-mono">
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span><strong class="text-amber-400">PK</strong> id_usuario</span><span class="text-slate-400">UUIDv7</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>departamento_id</span><span class="text-cyan-300">FK (Áreas)</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>perfil_id (RBAC)</span><span class="text-slate-400">SMALLINT</span></div>
+              <div class="flex justify-between"><span>status / prioridade</span><span class="text-emerald-400">Catálogo SLA</span></div>
+            </div>
+          </div>
+
+          <!-- Entity 2: DEMANDAS (CORE) -->
+          <div id="mod-n2" onclick="selectDiagramNode('model', this)"
+               data-tag="ENTIDADE 6 · NÚCLEO TRANSACIONAL (DEMANDAS)"
+               data-title="DEMANDAS (Protocolo, Fila SLA & Campos Dinâmicos JSONB)"
+               data-desc="Tabela central indexada por UUIDv7 (evita fragmentação B-Tree) com protocolo único, solicitante, responsável, vencimento do SLA e coluna JSONB para atributos específicos de Saúde (LGPD), Telecom (circuito) ou Jurídico (prazo)."
+               data-ddl="CREATE TABLE demandas (
+  id UUID PRIMARY KEY DEFAULT uuidv7(),
+  protocolo VARCHAR(20) UNIQUE NOT NULL,
+  titulo VARCHAR(180) NOT NULL,
+  solicitante_id UUID REFERENCES usuarios(id),
+  responsavel_id UUID REFERENCES usuarios(id),
+  departamento_id UUID REFERENCES departamentos(id),
+  status_id SMALLINT REFERENCES status_catalogo(id),
+  prioridade_id SMALLINT REFERENCES prioridades(id),
+  sla_vencimento_at TIMESTAMPTZ NOT NULL,
+  dados_especificos JSONB DEFAULT '{}'::jsonb
+);
+CREATE INDEX idx_demandas_fila_sla ON demandas (status_id, prioridade_id, sla_vencimento_at);"
+               class="model-node glass-card glass-card-interactive cursor-pointer rounded-2xl overflow-hidden lg:absolute lg:top-[60px] lg:left-[37%] lg:w-[295px] z-10 border-indigo-500/40">
+            <div class="bg-gradient-to-r from-[#5850EC]/35 to-cyan-500/25 border-b border-slate-700 px-4 py-3 flex justify-between items-center">
+              <span class="font-mono font-bold text-sm text-white">DEMANDAS</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/25 text-cyan-200">Núcleo Core</span>
+            </div>
+            <div class="p-4 space-y-2 text-xs font-mono">
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span><strong class="text-amber-400">PK</strong> id</span><span class="text-slate-400">UUIDv7</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>protocolo</span><span class="text-cyan-300">UNIQUE</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>sla_vencimento_at</span><span class="text-slate-400">TIMESTAMPTZ</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>status / prioridade</span><span class="text-slate-400">FKs</span></div>
+              <div class="flex justify-between"><span>dados_especificos</span><span class="text-emerald-400">JSONB</span></div>
+            </div>
+          </div>
+
+          <!-- Entity 3: COLABORAÇÃO & AUDITORIA (ENTIDADES 7-10) -->
+          <div id="mod-n3" onclick="selectDiagramNode('model', this)"
+               data-tag="ENTIDADES 7–10 · COMENTARIOS · ANEXOS · HISTORICO_STATUS · AUDIT_LOGS"
+               data-title="Rastreabilidade, Lead Time, Anexos S3 & Auditoria WORM"
+               data-desc="Registra COMENTARIOS (públicos ou nota interna TI), ANEXOS (chave S3, SHA-256 e scan antivírus), HISTORICO_STATUS (duração exata por etapa / Lead Time) e AUDIT_LOGS particionados por mês com diff antes/depois e hash encadeado."
+               data-ddl="CREATE TABLE audit_logs (
+  id UUID NOT NULL DEFAULT uuidv7(),
+  entidade VARCHAR(50) NOT NULL,
+  entidade_id UUID NOT NULL,
+  acao VARCHAR(40) NOT NULL,
+  diff_antes JSONB,
+  diff_depois JSONB,
+  hash_encadeado CHAR(64) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+) PARTITION BY RANGE (created_at);"
+               class="model-node glass-card glass-card-interactive cursor-pointer rounded-2xl overflow-hidden lg:absolute lg:top-[75px] lg:left-[71%] lg:w-[275px] z-10">
+            <div class="bg-gradient-to-r from-emerald-500/20 to-indigo-500/20 border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+              <span class="font-mono font-bold text-sm text-emerald-300">AUDITORIA &amp; ANEXOS</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200">4 Tabelas</span>
+            </div>
+            <div class="p-4 space-y-2 text-xs font-mono">
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>comentarios</span><span class="text-slate-400">Público / TI</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>anexos</span><span class="text-cyan-300">S3 + SHA-256</span></div>
+              <div class="flex justify-between border-b border-slate-800/70 pb-1.5"><span>historico_status</span><span class="text-slate-400">Lead Time</span></div>
+              <div class="flex justify-between"><span>audit_logs</span><span class="text-amber-400">Particionado</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smooth Detail Drawer for Data Model -->
+      <div id="modelDrawer" class="smooth-drawer glass-card rounded-2xl px-6 border-indigo-400/40">
+        <div class="py-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="modelDrawerTag" class="font-mono text-xs font-bold text-indigo-400">DETALHE DA ENTIDADE</span>
+            <button onclick="closeDrawer('modelDrawer', '.model-node')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Fechar</button>
+          </div>
+          <h3 id="modelDrawerTitle" class="font-display text-xl font-bold text-white">Título</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+              <span class="font-mono text-[11px] font-bold text-cyan-400 block mb-1">REGRAS DE INTEGRIDADE &amp; MODELAGEM</span>
+              <p id="modelDrawerDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+              <span class="font-mono text-[11px] font-bold text-emerald-400 block mb-1">DDL POSTGRESQL 16</span>
+              <pre id="modelDrawerDdl" class="font-mono text-[11px] text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 04 · GOVERNANÇA (DIAGRAMA GITFLOW ANIMADO + PILARES DE CONTROLE)     -->
+    <!-- ===================================================================== -->
+    <section id="view-4" class="view-section space-y-6">
+      <div class="border-b border-slate-800/80 pb-4">
+        <span class="font-mono text-xs font-bold text-cyan-400">04 · GOVERNANÇA (15%) + QUALIDADE DE CÓDIGO (15%)</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">GitFlow Visual Animado, Code Review, Quality Gates &amp; Aceite UAT</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Controles objetivos que garantem previsibilidade, rastreabilidade de código, revisão rigorosa e homologação antes de produção.</p>
+      </div>
+
+      <!-- Animated GitFlow Diagram -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-bold text-lg text-white">Fluxo de Branches, Pull Requests &amp; Liberação</h2>
+            <p class="text-xs text-slate-400">Conventional Commits + SemVer · Push direto bloqueado em <code class="text-cyan-300">main</code>, <code class="text-cyan-300">develop</code> e <code class="text-amber-300">homologacao</code></p>
+          </div>
+          <span class="font-mono text-xs px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            2 Reviews + SonarQube &gt;80% + UAT
+          </span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-2">
+            <div class="rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-3 py-2"><span class="font-mono text-[10px] text-cyan-300 font-bold">01 · FEATURE/*</span><p class="text-[11px] text-slate-300 mt-1">Desenvolvimento isolado por demanda. PR obrigatório para develop.</p></div>
+            <div class="rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-3 py-2"><span class="font-mono text-[10px] text-indigo-300 font-bold">02 · DEVELOP</span><p class="text-[11px] text-slate-300 mt-1">Integração contínua das features aprovadas e testes integrados.</p></div>
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 px-3 py-2"><span class="font-mono text-[10px] text-amber-300 font-bold">03 · HOMOLOGACAO</span><p class="text-[11px] text-slate-300 mt-1">Candidata à release implantada em UAT; validação funcional da área.</p></div>
+          </div>
+          <div class="w-full overflow-x-auto rounded-xl bg-slate-950/50 border border-slate-800/80 p-2">
+            <svg viewBox="0 0 1040 300" class="w-full h-auto min-w-[760px] select-none" role="img" aria-label="GitFlow com branches feature, develop, homologacao, main e hotfix">
+              <text x="18" y="45" fill="#34D399" font-family="JetBrains Mono" font-size="13" font-weight="700">main · PROD</text>
+              <line x1="155" y1="40" x2="1010" y2="40" stroke="rgba(16,185,129,.25)" stroke-width="4" />
+              <line x1="155" y1="40" x2="1010" y2="40" class="wire-pulse wire-pulse-emerald" />
+              <circle cx="180" cy="40" r="7" fill="#10B981"/><circle cx="840" cy="40" r="8" fill="#10B981" stroke="#064E3B" stroke-width="3"/>
+              <text x="812" y="20" fill="#6EE7B7" font-family="JetBrains Mono" font-size="11" font-weight="700">v1.2.0 · TAG</text>
+
+              <text x="18" y="119" fill="#FBBF24" font-family="JetBrains Mono" font-size="13" font-weight="700">homologacao</text>
+              <line x1="155" y1="114" x2="1010" y2="114" stroke="rgba(251,191,36,.22)" stroke-width="4" />
+              <line x1="155" y1="114" x2="1010" y2="114" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.2s" repeatCount="indefinite"/></line>
+              <circle cx="570" cy="114" r="7" fill="#F59E0B"/><circle cx="740" cy="114" r="7" fill="#F59E0B"/>
+              <rect x="575" y="78" width="180" height="25" rx="6" fill="#422006" stroke="#F59E0B"/>
+              <text x="588" y="95" fill="#FDE68A" font-family="JetBrains Mono" font-size="10" font-weight="700">UAT · ACEITE DA ÁREA</text>
+
+              <text x="18" y="193" fill="#A5B4FC" font-family="JetBrains Mono" font-size="13" font-weight="700">develop</text>
+              <line x1="155" y1="188" x2="1010" y2="188" stroke="rgba(129,140,248,.25)" stroke-width="4" />
+              <line x1="155" y1="188" x2="1010" y2="188" class="wire-pulse wire-pulse-indigo" />
+              <circle cx="220" cy="188" r="7" fill="#6366F1"/><circle cx="470" cy="188" r="7" fill="#6366F1"/>
+
+              <path d="M 220 188 C 250 250, 280 250, 315 250 L 410 250 C 440 250, 450 188, 470 188" fill="none" stroke="rgba(34,211,238,.22)" stroke-width="3"/>
+              <path d="M 220 188 C 250 250, 280 250, 315 250 L 410 250 C 440 250, 450 188, 470 188" class="wire-pulse"/>
+              <text x="280" y="275" fill="#67E8F9" font-family="JetBrains Mono" font-size="11" font-weight="700">feature/DEV-0102 · PR + 2 reviews</text>
+
+              <path d="M 470 188 C 510 165, 525 140, 570 114" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="7 6"/>
+              <path d="M 740 114 C 780 80, 805 55, 840 40" fill="none" class="wire-pulse wire-pulse-emerald"/>
+              <rect x="770" y="70" width="165" height="25" rx="6" fill="#064E3B" stroke="#34D399"/>
+              <text x="783" y="87" fill="#A7F3D0" font-family="JetBrains Mono" font-size="10" font-weight="700">APROVADO → MAIN</text>
+              <path d="M 840 40 C 875 88, 900 88, 930 88 L 990 40" fill="none" stroke="#FB7185" stroke-width="2.5" stroke-dasharray="6 6"/>
+              <text x="865" y="108" fill="#FDA4AF" font-family="JetBrains Mono" font-size="10" font-weight="700">hotfix/*</text>
+              <text x="155" y="298" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">Fluxo: feature → develop → homologacao (UAT) → main · hotfix retorna para main e develop</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Governance Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-mono font-bold">01</div>
+          <h3 class="font-display font-bold text-lg text-white">GitFlow &amp; Rastreio</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Cada demanda gera branch vinculada (<code class="text-cyan-300">feature/DEV-0102</code>) com commits semânticos e atualização automática do status do ticket conforme o PR avança.</p>
+        </div>
+
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-mono font-bold">02</div>
+          <h3 class="font-display font-bold text-lg text-white">Code Review Obrigatório</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Exige <strong>2 aprovações humanas</strong> (incluindo <code class="text-cyan-300">CODEOWNERS</code> do domínio), checklist de segurança/LGPD e análise automatizada de PR.</p>
+        </div>
+
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-mono font-bold">03</div>
+          <h3 class="font-display font-bold text-lg text-white">Quality Gates</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Bloqueia merge se cobertura em código novo for <strong>&lt; 80%</strong> no SonarQube, se houver falhas críticas/altas de segurança ou quebra de contrato OpenAPI.</p>
+        </div>
+
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-mono font-bold">04</div>
+          <h3 class="font-display font-bold text-lg text-white">Homologação UAT &amp; CAB</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">A branch <code class="text-amber-300">homologacao</code> recebe a release candidate validada em <code class="text-cyan-300">develop</code>, dispara deploy no ambiente UAT e aguarda evidência + aceite formal da área solicitante. Só então o PR homologacao → main é liberado, com CAB e rollback testado.</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border border-amber-500/25 bg-amber-500/[0.04]">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-flask"></i></div>
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-sm text-white">Por que existe a branch homologacao?</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Ela separa a versão candidata à entrega do desenvolvimento contínuo. Correções encontradas pela área durante UAT são feitas em branch vinculada à demanda, revisadas e reintegradas à candidata. A promoção para <code class="text-emerald-300">main</code> depende do aceite registrado; se houver reprovação, a release não avança e o fluxo retorna para desenvolvimento.</p>
+            <p class="text-[10px] text-slate-500">Política proposta para este case: branch de integração <code>homologacao</code> protegida; cada versão candidata deve ser identificada por tag/commit imutável.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 05 · ESTEIRA DEVOPS (DEPLOY COMPLETO + FALHA & ROLLBACK AUTOMÁTICO)   -->
+    <!-- ===================================================================== -->
+    <section id="view-5" class="view-section space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-cyan-400">05 · ESTEIRA DEVSECOPS CI/CD &amp; ROLLBACK (PESO 10%)</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Automação Completa do Commit até Canary &amp; Rollback</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Simule uma liberação completa ou o comportamento de rollback automático diante de anomalias em produção.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="runDevOpsSimulation(false)" class="px-4 py-2.5 rounded-xl bg-[#5850EC] hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-2 transition shadow-lg">
+            <i class="fa-solid fa-play"></i>
+            <span>Simular Deploy Completo</span>
+          </button>
+          <button onclick="runDevOpsSimulation(true)" class="px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Simular Falha &amp; Rollback</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <div id="ci-step-1" class="glass-card rounded-2xl p-5 space-y-2 border-slate-800 transition-all">
+          <span class="font-mono text-xs font-bold text-indigo-400">01 · COMMIT</span>
+          <h3 class="font-display font-bold text-base text-white">Lint &amp; Build</h3>
+          <p class="text-xs text-slate-400">ESLint, tipagem TypeScript e build determinístico.</p>
+        </div>
+        <div id="ci-step-2" class="glass-card rounded-2xl p-5 space-y-2 border-slate-800 transition-all">
+          <span class="font-mono text-xs font-bold text-cyan-400">02 · TESTES</span>
+          <h3 class="font-display font-bold text-base text-white">Unit &amp; E2E</h3>
+          <p class="text-xs text-slate-400">Vitest, Testcontainers PG e suíte Playwright.</p>
+        </div>
+        <div id="ci-step-3" class="glass-card rounded-2xl p-5 space-y-2 border-slate-800 transition-all">
+          <span class="font-mono text-xs font-bold text-amber-400">03 · DEVSECOPS</span>
+          <h3 class="font-display font-bold text-base text-white">SAST, SCA &amp; Trivy</h3>
+          <p class="text-xs text-slate-400">SonarQube, análise de dependências e scan de imagem.</p>
+        </div>
+        <div id="ci-step-4" class="glass-card rounded-2xl p-5 space-y-2 border-slate-800 transition-all">
+          <span class="font-mono text-xs font-bold text-purple-400">04 · REGISTRY</span>
+          <h3 class="font-display font-bold text-base text-white">ECR &amp; Cosign</h3>
+          <p class="text-xs text-slate-400">Imagem otimizada e assinada criptograficamente.</p>
+        </div>
+        <div id="ci-step-5" class="glass-card rounded-2xl p-5 space-y-2 border-slate-800 transition-all">
+          <span class="font-mono text-xs font-bold text-indigo-400">05 · STAGING</span>
+          <h3 class="font-display font-bold text-base text-white">GitOps ArgoCD</h3>
+          <p class="text-xs text-slate-400">Deploy em Staging + teste de carga k6 para UAT.</p>
+        </div>
+        <div id="ci-step-6" class="glass-card rounded-2xl p-5 space-y-2 border-slate-800 transition-all">
+          <span class="font-mono text-xs font-bold text-emerald-400">06 · CANARY</span>
+          <h3 class="font-display font-bold text-base text-white">Rollout &amp; Rollback</h3>
+          <p class="text-xs text-slate-400">10% → 50% → 100% com reversão automática.</p>
+        </div>
+      </div>
+
+      <div id="ciConsole" class="glass-card rounded-2xl p-5 font-mono text-xs text-slate-300 space-y-1.5 min-h-[130px]">
+        <p class="text-slate-400">$ Pronto. Clique em "Simular Deploy Completo" ou "Simular Falha &amp; Rollback" para acompanhar a execução.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 06 · SEGURANÇA & LGPD                                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-6" class="view-section space-y-6">
+      <div class="border-b border-slate-800/80 pb-4">
+        <span class="font-mono text-xs font-bold text-cyan-400">06 · SEGURANÇA ZERO TRUST &amp; CONFORMIDADE LGPD (PESO 5%)</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Proteção de Dados Sensíveis, Sigilo ABAC &amp; Auditoria WORM</h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="setSecurityView('sso')" class="text-left glass-card glass-card-interactive rounded-2xl p-5 space-y-2">
+            <span class="font-mono text-xs font-bold text-indigo-400">01 · IDENTIDADE</span>
+            <h3 class="font-display font-bold text-base text-white">SSO Corporativo + MFA + JWT</h3>
+            <p class="text-xs text-slate-400">OIDC/SAML2, JWT RS256 (15 min) e revogação via Redis.</p>
+          </button>
+
+          <button onclick="setSecurityView('abac')" class="text-left glass-card glass-card-interactive rounded-2xl p-5 space-y-2">
+            <span class="font-mono text-xs font-bold text-cyan-400">02 · CONTROLE DE ACESSO</span>
+            <h3 class="font-display font-bold text-base text-white">RBAC + Sigilo ABAC</h3>
+            <p class="text-xs text-slate-400">Isolamento rigoroso de demandas confidenciais de Saúde e Jurídico.</p>
+          </button>
+
+          <button onclick="setSecurityView('kms')" class="text-left glass-card glass-card-interactive rounded-2xl p-5 space-y-2">
+            <span class="font-mono text-xs font-bold text-emerald-400">03 · CRIPTOGRAFIA</span>
+            <h3 class="font-display font-bold text-base text-white">TLS 1.3 &amp; AWS KMS</h3>
+            <p class="text-xs text-slate-400">Cifra em trânsito e em repouso (AES-256) com rotação de chaves.</p>
+          </button>
+
+          <button onclick="setSecurityView('lgpd')" class="text-left glass-card glass-card-interactive rounded-2xl p-5 space-y-2">
+            <span class="font-mono text-xs font-bold text-amber-400">04 · PRIVACIDADE LGPD</span>
+            <h3 class="font-display font-bold text-base text-white">Mascaramento PII &amp; WORM</h3>
+            <p class="text-xs text-slate-400">Anonimização de CPF/e-mail e retenção imutável (Object Lock).</p>
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-3">
+          <span id="secPanelTag" class="font-mono text-xs font-bold text-cyan-400">EXEMPLO TÉCNICO · 01 IDENTIDADE</span>
+          <h3 id="secPanelTitle" class="font-display text-xl font-bold text-white">Payload JWT Enriquecido via SSO</h3>
+          <p id="secPanelDesc" class="text-xs text-slate-300 leading-relaxed">
+            O API Gateway valida a assinatura do token corporativo e propaga os atributos de departamento e sigilo sem expor credenciais:
+          </p>
+          <pre id="secPanelCode" class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed">{
+  "sub": "usr_8492_camila",
+  "departamento": "JURIDICO",
+  "perfil": "SOLICITANTE_APROVADOR",
+  "nivel_sigilo": 3,
+  "exp": 1796830800
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 07 · ROADMAP & ESCALA (GRÁFICO DE BARRAS NEON + LINHA + ROADMAP Q1-Q3)-->
+    <!-- ===================================================================== -->
+    <section id="view-7" class="view-section space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-cyan-400">07 · ROADMAP EVOLUTIVO &amp; ESCALABILIDADE</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Curva de Adoção &amp; Crescimento (100 → 50.000+ Usuários)</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Clique nas barras iluminadas ou nas fases abaixo para explorar a arquitetura de escala e o roadmap evolutivo.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectGrowthMilestone(0)" class="growth-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Fase 1 · Piloto</button>
+          <button onclick="selectGrowthMilestone(1)" class="growth-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Fase 2 · Áreas</button>
+          <button onclick="selectGrowthMilestone(2)" class="growth-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Fase 3 · Nacional</button>
+          <button onclick="selectGrowthMilestone(3)" class="growth-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#5850EC] text-white transition">Fase 4 · 50k Scale</button>
+        </div>
+      </div>
+
+      <!-- NEON BAR + TRENDLINE CHART -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -bottom-16 left-12 w-72 h-72 bg-pink-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-10 right-16 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs font-bold text-emerald-400 tracking-wider uppercase">PROJEÇÃO DE CAPACIDADE &amp; ADOÇÃO SUPERNOVA</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Crescimento Exponencial de Demandas &amp; Throughput</h2>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-mono">
+            <span class="flex items-center gap-1.5 text-pink-400"><span class="w-2.5 h-2.5 rounded-sm bg-pink-500"></span> Piloto &amp; Ramp-up</span>
+            <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span> Escala Nacional</span>
+            <span class="flex items-center gap-1.5 text-white"><span class="w-3 h-0.5 bg-white"></span> Curva de Eficiência</span>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="neonGrowthSvg" viewBox="0 0 1040 340" class="w-full h-auto min-w-[740px] select-none">
+            <defs>
+              <linearGradient id="gradPink" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F43F5E" />
+                <stop offset="100%" stop-color="#9D174D" stop-opacity="0.35" />
+              </linearGradient>
+              <linearGradient id="gradPurple" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#3730A3" stop-opacity="0.35" />
+              </linearGradient>
+              <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="100%" stop-color="#0E7490" stop-opacity="0.35" />
+              </linearGradient>
+              <linearGradient id="gradEmerald" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34D399" />
+                <stop offset="100%" stop-color="#065F46" stop-opacity="0.35" />
+              </linearGradient>
+              <filter id="whiteLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <g stroke="rgba(148, 163, 184, 0.12)" stroke-width="1">
+              <line x1="65" y1="45" x2="995" y2="45" />
+              <line x1="65" y1="100" x2="995" y2="100" />
+              <line x1="65" y1="155" x2="995" y2="155" />
+              <line x1="65" y1="210" x2="995" y2="210" />
+              <line x1="65" y1="265" x2="995" y2="265" />
+            </g>
+
+            <g fill="#64748B" font-family="JetBrains Mono" font-size="11" text-anchor="end">
+              <text x="55" y="49">50.000</text>
+              <text x="55" y="104">25.000</text>
+              <text x="55" y="159">15.000</text>
+              <text x="55" y="214">2.500</text>
+              <text x="55" y="269">100</text>
+            </g>
+
+            <g id="neonBarsLayer"></g>
+            <g id="neonLineLayer"></g>
+          </svg>
+        </div>
+
+        <div id="milestoneDetailBox" class="mt-6 bg-slate-900/90 border border-cyan-500/35 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all">
+          <div class="space-y-1">
+            <span id="msTag" class="font-mono text-xs font-bold text-emerald-400">FASE 04 · MÊS 6 (50.000 USUÁRIOS · ESCALA ENTERPRISE)</span>
+            <h3 id="msTitle" class="font-display text-xl font-bold text-white">Particionamento Mensal + Edge Cache + Read Replicas</h3>
+            <p id="msDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Auto-scaling horizontal no Kubernetes EKS suportando 3.200+ req/s com latência p95 &lt; 145ms, particionamento mensal de audit_logs no PostgreSQL, CQRS/OpenSearch e disponibilidade 99,95%.
+            </p>
+          </div>
+          <div class="flex gap-3 shrink-0 font-mono text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-center">
+              <span class="text-slate-400 block text-[10px]">LATÊNCIA P95</span>
+              <strong id="msLatency" class="text-cyan-400 text-base">&lt; 145ms</strong>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-center">
+              <span class="text-slate-400 block text-[10px]">DISPONIBILIDADE</span>
+              <strong id="msSla" class="text-emerald-400 text-base">99,95%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Stage Evolutionary Roadmap Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-2.5 border-t-4 border-indigo-500">
+          <span class="font-mono text-xs font-bold text-indigo-400">Q1 · MESES 1–2 · FUNDAÇÃO</span>
+          <h3 class="font-display font-bold text-lg text-white">MVP Governança &amp; SLA</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Portal por área com SSO/RBAC, fluxo controlado (Triagem → Execução → UAT → Produção), trilha de auditoria imutável e SLA com pausa automática.</p>
+        </div>
+
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-2.5 border-t-4 border-cyan-400">
+          <span class="font-mono text-xs font-bold text-cyan-400">Q2 · MESES 3–4 · AUTOMAÇÃO &amp; IA</span>
+          <h3 class="font-display font-bold text-lg text-white">Triagem IA &amp; Integrações</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Assistente de triagem e detecção de duplicatas, webhooks/integrações com GitHub e mensageria, workers SQS escaláveis e Read Replicas.</p>
+        </div>
+
+        <div class="glass-card glass-card-interactive rounded-2xl p-6 space-y-2.5 border-t-4 border-emerald-400">
+          <span class="font-mono text-xs font-bold text-emerald-400">Q3 · MESES 5–6 · ENTERPRISE 50K</span>
+          <h3 class="font-display font-bold text-lg text-white">Escala Nacional Supernova</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Particionamento mensal de logs, leitura CQRS para indicadores executivos, catálogo self-service e suporte a 50.000+ usuários sem reescrita.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="view-0" class="view-section space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4 executive-heading">
+        <div>
+          <span class="font-mono text-xs font-bold text-cyan-400 tracking-wider">08 · BACKLOG & DEMONSTRAÇÃO INTERATIVA AO VIVO</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Backlog Inteligente &amp; Fluxo de Entrega por Área</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Entre com a identidade corporativa simulada, abra um chamado como área de negócio e acompanhe a entrada automática na central da TI, a priorização, as aprovações e a saúde da aplicação.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Motor de Prioridade &amp; SLA Ativo</span>
+        </div>
+      </div>
+
+      <div id="applicationTopbar" class="hidden app-topbar rounded-2xl px-5 py-3 mb-5 items-center justify-between gap-3">
+        <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div><div><strong class="font-display text-lg">DevFlow</strong><p id="applicationTopbarSubtitle" class="text-xs app-muted">Portal corporativo</p></div></div>
+        <div class="flex flex-wrap items-center justify-end gap-2"><span id="applicationIdentity" class="text-xs app-muted hidden sm:inline"></span><button type="button" onclick="switchDemoRole('requester')" class="px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 text-xs font-semibold hover:bg-cyan-500/20 transition"><i class="fa-regular fa-user mr-1.5"></i>Portal do Usuário</button><button type="button" onclick="switchDemoRole('ti')" class="px-3 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-200 text-xs font-semibold hover:bg-indigo-500/20 transition"><i class="fa-solid fa-headset mr-1.5"></i>Central de TI</button></div>
+      </div>
+      <div id="handoffTransition" class="hidden fixed inset-0 z-[150] items-center justify-center text-center p-6">
+        <div class="handoff-orb mb-6"><i class="fa-solid fa-paper-plane"></i></div><p class="font-mono text-xs tracking-[.25em] text-indigo-500">DEVFLOW · FLUXO AUTOMÁTICO</p><h2 id="handoffTitle" class="font-display text-2xl sm:text-4xl font-bold mt-3">Encaminhando para a Central de TI</h2><p id="handoffSubtitle" class="app-muted text-sm mt-3">Sua solicitação foi registrada. A equipe responsável já está sendo notificada.</p><div class="handoff-progress mt-7"><span></span></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 executive-journey">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <span class="font-mono text-[10px] font-bold tracking-widest text-cyan-300">JORNADA DA DEMANDA · PONTA A PONTA</span>
+          <span class="text-[10px] text-slate-500">Acompanhe no backlog ao lado</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div class="rounded-xl bg-slate-950/80 border border-cyan-500/25 p-3"><span class="text-[9px] font-mono text-cyan-300">01 · NEGÓCIO</span><p class="text-xs font-semibold text-white mt-1">Área solicitante</p><p class="text-[10px] text-slate-500 mt-1">Abre e contextualiza</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-indigo-500/25 p-3"><span class="text-[9px] font-mono text-indigo-300">02 · TRIAGEM</span><p class="text-xs font-semibold text-white mt-1">Avaliação TI</p><p class="text-[10px] text-slate-500 mt-1">Valida e classifica</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-violet-500/25 p-3"><span class="text-[9px] font-mono text-violet-300">03 · PLANEJAMENTO</span><p class="text-xs font-semibold text-white mt-1">Backlog priorizado</p><p class="text-[10px] text-slate-500 mt-1">Score, SLA e capacidade</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-amber-500/25 p-3"><span class="text-[9px] font-mono text-amber-300">04 · ENTREGA</span><p class="text-xs font-semibold text-white mt-1">Engenharia + UAT</p><p class="text-[10px] text-slate-500 mt-1">Constrói, testa e homologa</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-emerald-500/25 p-3"><span class="text-[9px] font-mono text-emerald-300">05 · VALOR</span><p class="text-xs font-semibold text-white mt-1">Produção</p><p class="text-[10px] text-slate-500 mt-1">Entrega rastreada</p></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Area Portal Form (6 cols) -->
+        <div id="requesterPanel" class="lg:col-span-12 glass-card rounded-2xl p-6 space-y-4 transition-all duration-500">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h2 class="font-display font-bold text-lg text-white">1. Portal corporativo de solicitações</h2>
+            <span class="font-mono text-xs text-indigo-400">SSO Corporativo</span>
+          </div>
+
+          <div id="requesterLoginGate" class="requester-login-card rounded-2xl border border-slate-700/80 bg-[#080D19] p-6 sm:p-8 text-center space-y-5">
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg"><span class="font-bold text-3xl" style="background:conic-gradient(#f25022 0 25%,#7fba00 0 50%,#00a4ef 0 75%,#ffb900 0);-webkit-background-clip:text;background-clip:text;color:transparent">▦</span></div>
+            <div><p class="font-mono text-[10px] tracking-[.22em] text-cyan-300">IDENTIDADE CORPORATIVA SUPERNOVA</p><h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2">Acesse o DevFlow</h3><p class="text-xs text-slate-400 mt-2">Use sua conta corporativa para abrir solicitações e acompanhar as demandas da sua área.</p></div>
+            <div class="text-left max-w-sm mx-auto space-y-2"><label class="block text-[11px] text-slate-400">Perfil para simular o login corporativo</label><select id="demoIdentity" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-3 text-sm text-slate-200"><option value="marketing">Mariana Costa · Marketing</option><option value="financeiro">Rafael Lima · Financeiro</option><option value="saude">Camila Souza · Saúde</option><option value="ti">André Martins · Analista de TI</option></select><p class="text-[10px] text-slate-500">Em produção, você informa apenas sua conta corporativa. O sistema consulta o diretório para identificar nome, área, gestor e permissões — sem pedir que escolha a área.</p></div>
+            <button type="button" onclick="simulateCorporateLogin()" class="ms-login-button w-full max-w-sm mx-auto rounded-xl px-4 py-3.5 font-semibold text-sm flex items-center justify-center gap-3"><span class="font-bold text-lg" style="color:#2563eb">▦</span> Entrar com Microsoft</button>
+            <div class="flex items-center justify-center gap-2 text-[10px] text-slate-500"><i class="fa-solid fa-shield-halved text-emerald-400"></i> SSO · MFA · Acesso controlado por perfil</div>
+            <p class="text-[9px] text-slate-600">Demonstração visual do fluxo SSO (Microsoft Entra ID). Não realiza autenticação real.</p>
+          </div>
+          <div id="requesterFormPanel" class="hidden space-y-4 portal-step">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-indigo-950/30 border border-indigo-500/25 p-3"><div><p class="text-[10px] font-mono text-indigo-300">IDENTIDADE VALIDADA</p><p id="requesterIdentityLabel" class="text-sm font-semibold text-white mt-1">Mariana Costa · Marketing</p></div><span class="text-[10px] text-emerald-300"><i class="fa-solid fa-lock mr-1"></i>Área vinculada ao usuário</span></div>
+          <form onsubmit="submitNewDemand(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Tipo de demanda</label>
+                <select id="requestTypeInput" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white"><option>Incidente / falha</option><option>Melhoria de sistema</option><option>Novo sistema ou funcionalidade</option><option>Acesso ou permissão</option><option>Relatório ou dados</option><option>Integração</option><option>Outro</option></select>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Título da Solicitação</label>
+                <input id="reqTitleInput" type="text" required value="Integração de proposta B2B Telecom no CRM" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition" />
+              </div>
+              <div>
+                <label id="dynamicFieldLabel" class="text-xs text-cyan-400 font-semibold block mb-1">Campo Dinâmico: ID Oportunidade</label>
+                <input id="dynamicFieldInput" type="text" value="OPP-9942 · R$ 180k/mês" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="reqDescriptionInput" class="text-xs text-slate-400 block mb-1">Descreva o problema e o resultado esperado</label>
+              <textarea id="reqDescriptionInput" rows="3" required placeholder="O que está acontecendo? Desde quando? Quem ou qual operação foi impactada? O que precisa acontecer para considerar resolvido?" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition resize-y">A equipe comercial precisa integrar as propostas B2B ao CRM. Hoje os dados são lançados manualmente, gerando retrabalho e risco de divergência.</textarea>
+            </div>
+            <div><label for="reqExtraInfoInput" class="text-xs text-slate-400 block mb-1">Informações adicionais importantes (opcional)</label><textarea id="reqExtraInfoInput" rows="2" placeholder="Contexto, prazo desejado, pessoas envolvidas, restrições ou detalhes que ajudem a TI..." class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition resize-y"></textarea></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-3"><div><label class="text-[10px] text-slate-400 block mb-1">Seu nome</label><input id="requesterNameInput" readonly value="Mariana Costa" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"></div><div><label class="text-[10px] text-slate-400 block mb-1">Gestor responsável</label><input id="requesterManagerInput" readonly value="Fernanda Almeida · Gerente de Marketing" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"></div></div>
+            <label class="flex items-start gap-2 rounded-xl bg-amber-950/20 border border-amber-500/25 p-3 text-xs text-slate-300"><input id="approvalRequiredInput" type="checkbox" class="mt-0.5 accent-amber-400"><span><strong class="text-amber-300">Requer aprovação de gestor?</strong><span class="block text-[10px] text-slate-400 mt-0.5">Ex.: mudança com impacto financeiro, risco operacional ou necessidade de orçamento.</span></span></label>
+
+            <!-- A classificação técnica é feita pela TI; o solicitante informa impacto e prazo em linguagem simples. -->
+            <div class="bg-slate-900/80 border border-indigo-500/30 rounded-xl p-4 space-y-3">
+              <p class="text-xs text-slate-300">Conte como a demanda afeta a operação e quando precisa de retorno. A equipe de TI avaliará a prioridade e informará a previsão de atendimento.</p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold text-indigo-300">IMPACTO E PRAZO DESEJADO</span>
+                <span id="calcPriorityBadge" class="hidden"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <select id="impactSelect" onchange="recalculatePriority()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="3" selected>Afeta toda a área ou impede uma operação importante</option>
+                  <option value="2">Atrapalha uma equipe ou atividade</option>
+                  <option value="1">É uma melhoria ou ajuste pontual</option>
+                </select>
+                <select id="urgencySelect" onchange="recalculatePriority()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <option value="3" selected>Preciso de retorno imediatamente</option>
+                  <option value="2">Preciso nos próximos dias</option>
+                  <option value="1">Pode ser planejado para depois</option>
+                </select>
+              </div>
+              <div class="flex items-start gap-2 rounded-lg bg-indigo-950/35 border border-indigo-500/20 px-3 py-2">
+                <i class="fa-solid fa-scale-balanced text-cyan-300 text-xs mt-0.5"></i>
+                <p id="priorityRationale" class="text-[11px] leading-relaxed text-slate-300">A TI analisará as informações e retornará com a previsão de atendimento.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-slate-400 block mb-1">Quando você precisa dessa entrega?</label><input id="desiredDateInput" type="date" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white"></div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3"><p class="text-[10px] text-slate-400">Avaliação do gestor</p><p class="text-xs text-amber-200 mt-1">Será solicitada quando a demanda exigir validação de gestão.</p></div>
+            </div>
+
+            <!-- Attachment Box -->
+            <div class="bg-slate-950/80 border border-dashed border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-slate-200 flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-paperclip text-cyan-400"></i>
+                <span>Evidência / Anexo:</span>
+                <input id="realFileInput" type="file" onchange="handleFileSelect(this)" class="hidden" />
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[11px] transition">Escolher Arquivo</span>
+              </label>
+              <span id="fileInfoLabel" class="font-mono text-[11px] text-slate-400">Upload direto via S3 Presigned URL</span>
+            </div>
+
+            <button type="submit" class="submit-demand-btn mx-auto min-w-[220px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#5850EC] to-indigo-500 hover:brightness-110 text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-[0_8px_25px_rgba(88,80,236,0.18)]">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Enviar solicitação para TI</span>
+            </button>
+          </form>
+          </div>
+        </div>
+
+        <!-- Right: Prioritized Backlog Queue (6 cols) -->
+        <div id="backlogQueuePanel" class="hidden lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="font-display font-bold text-lg text-white">2. Fila Priorizada da Engenharia</h2>
+              <p class="text-xs text-slate-400">Ordenada automaticamente por Score. Selecione uma demanda para abrir o painel contextual sem sair da tela.</p>
+            </div>
+            <span id="backlogCountBadge" class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">3 tickets</span>
+          </div>
+          <div id="backlogList" class="space-y-2.5 max-h-[370px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <section id="requesterWorkspace" class="hidden space-y-5 portal-step">
+        <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3"><div><span class="font-mono text-[10px] tracking-widest text-cyan-300">ÁREA DO COLABORADOR</span><h2 class="font-display text-xl font-bold text-white mt-1">Portal do colaborador</h2><p id="requesterWelcome" class="text-xs text-slate-400 mt-1">Acompanhe somente os chamados vinculados ao seu usuário.</p></div><button onclick="showRequesterForm()" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs">+ Novo chamado</button></div>
+        <nav class="flex flex-wrap gap-2" aria-label="Menu do colaborador"><button id="requesterTabTickets" onclick="showRequesterTab('tickets')" class="requester-tab active px-4 py-2 rounded-xl text-xs font-semibold">Meus chamados</button><button id="requesterTabChat" onclick="showRequesterTab('chat')" class="requester-tab px-4 py-2 rounded-xl text-xs font-semibold">Fale conosco</button></nav>
+        <div id="requesterTicketsView" class="space-y-4"><div id="requesterNotifications" class="space-y-2"></div><div id="myRequestsList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></div>
+        <div id="requesterChatView" class="hidden glass-card rounded-2xl p-5 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-mono text-[10px] text-emerald-300">CENTRAL DE ATENDIMENTO</span><h3 id="requesterChatTitle" class="font-display font-bold text-white mt-1">Fale conosco</h3><p id="requesterChatSubtitle" class="text-[10px] text-slate-400">Selecione um chamado para enviar uma mensagem à equipe de TI.</p></div><button onclick="showRequesterTab('tickets')" class="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-300">Voltar aos chamados</button></div><div id="requesterChatMessages" class="space-y-2 max-h-[48vh] overflow-y-auto"></div><form id="requesterChatForm" onsubmit="sendRequesterMessage(event)" class="space-y-2"><textarea id="requesterChatInput" required rows="3" placeholder="Escreva sua mensagem para a equipe de TI..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white"></textarea><div class="flex justify-end"><button class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Enviar para TI</button></div></form></div>
+      </section>
+
+      <section id="tiWorkspace" class="hidden space-y-5 portal-step">
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><span class="font-mono text-[10px] tracking-[.2em] text-cyan-300">VISÃO INTERNA · ENGENHARIA</span><h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Central de Operações da TI</h2><p class="text-xs text-slate-400 mt-1">O chamado acabou de entrar. Abaixo, a equipe acompanha a fila, movimenta o trabalho e monitora a plataforma.</p></div><div class="flex gap-2"><button onclick="showRequesterPortal()" class="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-300 hover:border-cyan-400">Ver portal do colaborador</button><span class="px-3 py-2 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-200 text-xs">Perfil: Analista TI</span></div></div>
+        <div id="tiNewDemandAlert" class="hidden rounded-2xl border-2 border-rose-500/70 bg-rose-950/40 p-4 shadow-[0_0_35px_rgba(244,63,94,.22)]"><div class="flex items-start gap-3"><i class="fa-solid fa-bell text-rose-300 text-xl mt-1"></i><div class="min-w-0"><p id="tiNewDemandAlertTitle" class="font-bold text-rose-100">NOVA DEMANDA RECEBIDA</p><p id="tiNewDemandAlertText" class="text-xs text-rose-200 mt-1"></p></div><button onclick="activeTicketId=alertTicketId||activeTicketId;renderTicketsUI();openTicketInspector()" class="ml-auto shrink-0 px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Analisar agora</button></div></div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">CHAMADOS ABERTOS</p><p id="tiMetricOpen" class="font-mono text-2xl text-white mt-1">03</p><p class="text-[10px] text-cyan-300 mt-1">Fila de atendimento</p></div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">DEMANDAS CRÍTICAS</p><p id="tiMetricP1" class="font-mono text-2xl text-rose-300 mt-1">01</p><p class="text-[10px] text-slate-500 mt-1">SLA prioritário</p></div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">AGUARDANDO APROVAÇÃO</p><p id="tiMetricApproval" class="font-mono text-2xl text-amber-300 mt-1">00</p><p class="text-[10px] text-slate-500 mt-1">Bloqueio de governança</p></div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">SLA DENTRO DO PRAZO</p><p class="font-mono text-2xl text-emerald-300 mt-1">96,8%</p><p class="text-[10px] text-slate-500 mt-1">Indicador ilustrativo</p></div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-bold text-white">Quadro Kanban · Fluxo de trabalho</h3><p class="text-[10px] text-slate-400">Arraste os cartões entre as etapas. Se exigir aprovação, o avanço para desenvolvimento fica bloqueado até o gestor aprovar.</p></div><span class="text-[10px] text-cyan-300 font-mono">DRAG &amp; DROP · AUDITÁVEL</span></div>
+          <div id="kanbanBoard" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3"></div>
+          <div class="flex flex-wrap gap-3 text-[10px] text-slate-400"><span><i class="fa-solid fa-grip-vertical mr-1"></i> Arraste para mover</span><span><i class="fa-solid fa-lock text-amber-300 mr-1"></i> Aprovação pendente bloqueia avanço</span><span><i class="fa-solid fa-clock text-cyan-300 mr-1"></i> Toda mudança entra no histórico</span></div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border border-violet-500/25">
+          <div><span class="font-mono text-[10px] text-violet-300">GOVERNANÇA DE RELEASE</span><h3 class="font-display font-bold text-white mt-1">Commits, Pull Requests e aprovação do Tech Lead</h3><p class="text-[10px] text-slate-400 mt-1">O desenvolvedor envia o commit/PR; o Tech Lead revisa, aprova o merge e libera o deploy conforme as proteções da branch.</p></div>
+          <div id="releaseApprovalBoard" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-bold text-white">Monitoramento da aplicação</h3><p class="text-[10px] text-slate-400">Observabilidade técnica da plataforma — diferente do SLA de cada chamado.</p></div><button id="monitorSimButton" onclick="toggleMonitorIncident()" class="px-3 py-2 rounded-lg border border-slate-700 text-[10px] text-slate-300 hover:border-rose-400">Simular alerta</button></div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">API · LATÊNCIA P95</span><i class="fa-solid fa-gauge text-cyan-300"></i></div><p id="monLatency" class="font-mono text-xl text-white mt-2">92 ms</p><p class="text-[10px] text-emerald-300">Dentro do limite de 200 ms</p></div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">ERROS HTTP 5XX</span><i class="fa-solid fa-triangle-exclamation text-amber-300"></i></div><p id="monErrors" class="font-mono text-xl text-white mt-2">0,08%</p><p id="monErrorsHint" class="text-[10px] text-emerald-300">Sem anomalias</p></div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">FILA DE EVENTOS</span><i class="fa-solid fa-layer-group text-violet-300"></i></div><p id="monQueue" class="font-mono text-xl text-white mt-2">18</p><p class="text-[10px] text-emerald-300">Consumidores ativos</p></div>
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">SERVIÇOS</span><span id="monHealthDot" class="w-2 h-2 rounded-full bg-emerald-400 monitor-pulse"></span></div><p id="monHealth" class="font-mono text-xl text-emerald-300 mt-2">Operacional</p><p class="text-[10px] text-slate-500">API · Banco · Redis · SQS</p></div>
+          </div>
+          <div id="monitorAlert" class="hidden rounded-xl border border-rose-500/35 bg-rose-950/25 p-3 text-xs text-rose-200"><i class="fa-solid fa-bell mr-2"></i><strong>ALERTA:</strong> aumento simulado de latência e erros 5xx. A equipe recebe o evento, investiga traces/logs e pode acionar rollback conforme runbook.</div>
+          <p class="text-[9px] text-slate-600">Valores demonstrativos para apresentação; em produção seriam alimentados por métricas, logs e traces (ex.: OpenTelemetry + CloudWatch/Grafana).</p>
+        </div>
+      </section>
+
+      <!-- Ticket Inspector Panel -->
+      <div id="ticketInspectorPanel" class="ticket-inspector-panel glass-card rounded-2xl p-5 sm:p-7 border border-indigo-500/30 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <span class="font-mono text-[11px] font-bold text-cyan-400">DETALHES COMPLETOS DA DEMANDA · ANÁLISE TI</span>
+            <h3 id="inspTitle" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">DEV-2026-0101 · Criptografia KMS em prontuários clínicos</h3>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span id="inspStatusBadge" class="font-mono text-xs px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">
+              3. EM DESENVOLVIMENTO
+            </span>
+            <div class="flex items-center gap-2">
+              <button id="acceptTicketButton" onclick="acceptActiveTicket()" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">Aceitar demanda</button>
+              <button id="approveTicketButton" onclick="approveActiveTicket()" class="hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-semibold transition">Aprovar como gestor</button>
+              <button onclick="advanceTicketStage()" class="px-4 py-2 rounded-xl bg-[#5850EC] hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-md">Avançar Etapa →</button>
+              <button type="button" onclick="switchDemoRole('requester')" class="px-3 py-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 text-xs font-semibold hover:bg-cyan-500/20 transition">Portal do Usuário</button>
+              <button type="button" onclick="switchDemoRole('ti')" class="px-3 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-200 text-xs font-semibold hover:bg-indigo-500/20 transition">Central de TI</button>
+              <button onclick="closeTicketInspector()" class="context-close" aria-label="Fechar painel de demanda">Fechar ×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <h4 class="font-mono text-xs font-bold text-indigo-400">CONTEXTO &amp; ANEXO S3</h4>
+            <div id="inspMeta" class="text-xs text-slate-300 space-y-1"></div>
+            <div class="rounded-xl border border-violet-500/25 bg-violet-950/15 p-3 space-y-2"><p class="text-[10px] font-bold text-violet-200">AVALIAÇÃO DO GESTOR / PREVISÃO TI</p><label class="block text-[10px] text-slate-400">Criticidade informada pelo gestor</label><select id="inspManagerCriticality" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white"><option>Aguardando avaliação do gestor</option><option>Impacto baixo</option><option>Impacto moderado</option><option>Impacto alto</option><option>Operação crítica / parada</option></select><label class="block text-[10px] text-slate-400">Previsão de atendimento / entrega</label><input id="inspEstimatedDate" type="text" placeholder="Ex.: 12/12/2026 ou até 3 dias úteis" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white"><div class="flex flex-wrap gap-2"><button onclick="saveTicketAssessment()" class="rounded-lg bg-violet-600 px-3 py-2 text-[10px] font-bold text-white">Salvar avaliação e previsão</button><button onclick="requestMoreInfoFromRequester()" class="rounded-lg bg-amber-600/80 px-3 py-2 text-[10px] font-bold text-white">Solicitar informação ao usuário</button></div></div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs">
+              <div class="flex justify-between items-center gap-2">
+                <span id="inspFileName" class="font-mono text-cyan-300 font-bold truncate">parecer_juridico_lgpd.pdf</span>
+                <span id="inspFileSize" class="font-mono text-[11px] text-slate-400 shrink-0">3.8 MB</span>
+              </div>
+              <p class="text-[11px] text-emerald-400 font-mono mt-1.5">✓ Amazon S3 (KMS AES-256) · Hash SHA-256 &amp; Scan Limpo</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <h4 class="font-mono text-xs font-bold text-emerald-400">COMUNICAÇÃO (PÚBLICO VS. NOTA TI)</h4>
+              <div id="inspComments" class="inspector-feed space-y-2 text-xs pr-1"></div>
+            </div>
+            <form onsubmit="addTicketComment(event)" class="flex gap-1.5 pt-2 border-t border-slate-800">
+              <input id="newCommentInput" type="text" placeholder="Escrever mensagem..." class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400" />
+              <select id="commentVisibility" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300">
+                <option value="public">Público</option>
+                <option value="internal">Interno TI</option>
+              </select>
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Enviar</button>
+            </form>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col min-h-0 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-mono text-xs font-bold text-amber-400">HISTÓRICO DE ATIVIDADES</h4><label class="text-[10px] text-slate-400">Data <input id="inspHistoryDate" type="date" onchange="renderTicketHistory()" class="ml-1 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white"></label></div>
+            <p class="text-[10px] text-slate-500">Registro de quem executou cada atividade no chamado.</p><div id="inspHistory" class="inspector-feed space-y-2 font-mono text-[11px] pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. HORIZONTAL PILL MENU
+    // =========================================================================
+    const chapters = [
+      { num: '01', label: 'Requisitos' },
+      { num: '02', label: 'Diagrama Arquitetural' },
+      { num: '03', label: 'Modelo de Dados' },
+      { num: '04', label: 'Governança' },
+      { num: '05', label: 'Esteira DevOps' },
+      { num: '06', label: 'Segurança & LGPD' },
+      { num: '07', label: 'Roadmap & Escala' },
+      { num: '08', label: 'Backlog & Fluxo Ao Vivo' }
+    ];
+
+    let activeChapter = 0;
+
+    function renderTopNav() {
+      const nav = document.getElementById('topPillNav');
+      nav.innerHTML = chapters.map((ch, idx) => {
+        const isActive = idx === activeChapter;
+        return `
+          <button onclick="switchChapter(${idx})"
+            class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-tight transition-all duration-300 ${
+              isActive
+                ? 'bg-[#5850EC] text-white shadow-[0_4px_20px_rgba(88,80,236,0.5)]'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+            }">
+            <span class="font-mono opacity-90">${ch.num}</span> · ${ch.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchChapter(idx) {
+      document.querySelectorAll('.smooth-drawer.open').forEach(panel => panel.classList.remove('open'));
+      closeTicketInspector(false);
+      document.querySelectorAll('.req-card, .arch-node, .model-node').forEach(node => node.classList.remove('selected'));
+      activeChapter = idx;
+      renderTopNav();
+
+      // Ativa a seção correta primeiro. O capítulo 08 é view-0 (última seção do DOM).
+      document.querySelectorAll('.view-section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === idx);
+      });
+
+      const navBtns = document.querySelectorAll('#topPillNav button');
+      if (navBtns[idx]) navBtns[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+      if (idx === 7) {
+        // A demonstração começa diretamente no portal, sem tela de login.
+        currentIdentity = { ...demoIdentities.marketing };
+        selectedArea = currentIdentity.area;
+        selectedRequesterTicketId = null;
+        const gate = document.getElementById('requesterLoginGate');
+        if (gate) gate.classList.add('hidden');
+        const tr = document.getElementById('handoffTransition');
+        document.getElementById('handoffTitle').textContent = 'Backlog Demo · Portal do usuário';
+        document.getElementById('handoffSubtitle').textContent = 'A experiência do colaborador está pronta. Acompanhe seus chamados ou abra uma nova solicitação.';
+        tr.classList.remove('hidden');
+        tr.classList.add('handoff-transition');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        setTimeout(() => {
+          tr.classList.add('hidden');
+          tr.classList.remove('handoff-transition');
+          showRequesterPortal();
+        }, 1250);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (idx === 1 || idx === 2) {
+          requestAnimationFrame(drawAllDiagramWires);
+        }
+      }
+    }
+
+    function nextChapter() {
+      switchChapter((activeChapter + 1) % chapters.length);
+    }
+
+    function prevChapter() {
+      switchChapter((activeChapter - 1 + chapters.length) % chapters.length);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.smooth-drawer.open').forEach(panel => panel.classList.remove('open'));
+        closeTicketInspector();
+        document.querySelectorAll('.req-card, .arch-node, .model-node').forEach(node => node.classList.remove('selected'));
+      }
+      if (e.key === 'ArrowRight') nextChapter();
+      if (e.key === 'ArrowLeft') prevChapter();
+    });
+
+    // =========================================================================
+    // 2. LIVE PRESENTATION TIMER (60:00)
+    // =========================================================================
+    let timerSeconds = 3600;
+    let timerHandle = null;
+
+    function updateTimerText() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      const dot = document.getElementById('timerPulseDot');
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        btn.innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+        dot.classList.remove('animate-ping');
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-pause text-xs text-amber-400"></i>';
+        timerHandle = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerText();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      timerSeconds = 3600;
+      updateTimerText();
+      document.getElementById('timerToggleBtn').innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+    }
+
+    // =========================================================================
+    // 3. CHAPTER 00: LIVE SIMULATION (PORTAL + PRIORITY + BACKLOG)
+    // =========================================================================
+    const areaPresets = {
+      Comercial: { label: 'Campo Dinâmico: ID Oportunidade', val: 'OPP-9942 · R$ 180k/mês', title: 'Integração de proposta B2B Telecom no CRM' },
+      Atendimento: { label: 'Campo Dinâmico: Canal & Volume', val: 'WhatsApp/URA · 12k tickets/dia', title: 'Automação de 2ª via de fatura no autoatendimento' },
+      Financeiro: { label: 'Campo Dinâmico: Centro de Custo', val: 'CC-401 · Fechamento Fiscal', title: 'Conciliação automática de boletos e PIX ERP' },
+      Marketing: { label: 'Campo Dinâmico: Campanha', val: 'CAMP-2026 · Lançamento 15/01', title: 'Landing Page campanha Supernova Saúde Digital' },
+      Jurídico: { label: 'Campo Dinâmico: Processo / Prazo', val: 'OFICIO-ANS-88 · Sigilo Restrito', title: 'Trilha de consentimento LGPD em contratos digitais' },
+      Operações: { label: 'Campo Dinâmico: Regional / Link', val: 'SP-CORE-01 · Alta Disponibilidade', title: 'Dashboard NOC de latência em links corporativos' },
+      Saúde: { label: 'Campo Dinâmico: Dado Clínico (LGPD)', val: 'PRONTUARIO-IA · Anonimização PII', title: 'Criptografia KMS e isolamento ABAC em laudos clínicos' },
+      Telecom: { label: 'Campo Dinâmico: Circuito / Rede', val: 'BGP-BR-04 · Telemetria 5G', title: 'API de telemetria e alerta de queda de enlace' }
+    };
+
+    let selectedArea = 'Marketing';
+    let currentIdentity = { name:'Mariana Costa', email:'mariana.costa@supernova.com.br', area:'Marketing', manager:'Fernanda Almeida · Gerente de Marketing', role:'requester' };
+    let selectedRequesterTicketId = null;
+    let pendingFile = null;
+    let ticketCounter = 104;
+    const workflowStages = ['1. TRIAGEM', '2. BACKLOG PRIORIZADO', '3. EM DESENVOLVIMENTO', '4. HOMOLOGAÇÃO (UAT)', '5. PRODUÇÃO'];
+    const kanbanStages = ['TRIAGEM', 'BACKLOG', 'EM DESENVOLVIMENTO', 'HOMOLOGAÇÃO', 'PRODUÇÃO'];
+    let monitorIncidentActive = false;
+    let releaseItems = [{id:'PR-284',branch:'feature/DEV-0101',commit:'a81c9f2 · feat: proteção de dados clínicos',ticket:'DEV-2026-0101',status:'Aguardando Tech Lead',env:'develop'},{id:'PR-281',branch:'feature/DEV-0102',commit:'f12ab90 · feat: alerta de enlace BGP',ticket:'DEV-2026-0102',status:'Aprovado para merge',env:'homologacao'},{id:'PR-276',branch:'release/2026.12',commit:'c9d7e10 · release: portal 2.4.0',ticket:'DEV-2026-0103',status:'Aguardando aprovação',env:'produção'}];
+    let tiNotificationCount = 0;
+    let alertTicketId = null;
+    let returnToDashboardAfterInspector = false;
+
+    let tickets = [
+      {
+        id: 'DEV-2026-0101',
+        area: 'Saúde',
+        title: 'Criptografia KMS e sigilo ABAC em prontuários clínicos',
+        description: 'Proteger dados clínicos com criptografia e isolamento de acesso por perfil.', requiresApproval: false, approved: false,
+        customField: 'PRONTUARIO-IA · Anonimização PII',
+        prio: 'P1',
+        score: 6,
+        sla: '03h 15m',
+        stageIdx: 2,
+        fileName: 'parecer_juridico_lgpd.pdf',
+        fileSize: '3.8 MB',
+        comments: [
+          { author: 'Dra. Camila (Saúde/Jurídico)', text: 'Garantir isolamento ABAC apenas para equipe autorizada.', internal: false },
+          { author: 'Carlos (Tech Lead TI)', text: 'Configurado KMS + policy ABAC + Outbox no core.', internal: true }
+        ],
+        history: [
+          '10:02 · Aberto por Saúde (Score 6 → P1 · SLA 4h)',
+          '10:30 · Iniciado Desenvolvimento (branch feature/DEV-2026-0101)'
+        ]
+      },
+      {
+        id: 'DEV-2026-0102',
+        area: 'Telecom',
+        title: 'Alerta automático de queda de enlace BGP e telemetria',
+        description: 'Monitorar enlaces e alertar a operação quando houver degradação.', requiresApproval: true, approved: false,
+        customField: 'BGP-BR-04 · Alta Disponibilidade',
+        prio: 'P2',
+        score: 5,
+        sla: '19h 40m',
+        stageIdx: 1,
+        fileName: 'topologia_rede_sp.png',
+        fileSize: '6.2 MB',
+        comments: [
+          { author: 'Marcos (Telecom/Operações)', text: 'Validando aceite UAT no ambiente de homologação.', internal: false }
+        ],
+        history: [
+          '09:00 · Aberto por Telecom (Score 5 → P2 · SLA 24h)',
+          '11:20 · Solicitada aprovação do gestor antes do desenvolvimento'
+        ]
+      },
+      {
+        id: 'DEV-2026-0103',
+        area: 'Financeiro',
+        title: 'Exportação fiscal automatizada ERP',
+        description: 'Automatizar exportação fiscal e reduzir conciliação manual.', requiresApproval: false, approved: false,
+        customField: 'CC-401 · Fechamento Fiscal',
+        prio: 'P3',
+        score: 3,
+        sla: '68h 00m',
+        stageIdx: 1,
+        fileName: 'layout_remessa_cnab.xlsx',
+        fileSize: '1.1 MB',
+        comments: [
+          { author: 'Ana (Triagem TI)', text: 'Priorizado no backlog com SLA de 72h.', internal: false }
+        ],
+        history: [
+          '08:45 · Aberto por Financeiro (Score 3 → P3 · SLA 72h)'
+        ]
+      }
+    ];
+
+    let activeTicketId = 'DEV-2026-0101';
+
+    const demoIdentities = {
+      marketing:{name:'Mariana Costa',email:'mariana.costa@supernova.com.br',area:'Marketing',manager:'Fernanda Almeida · Gerente de Marketing',role:'requester'},
+      financeiro:{name:'Rafael Lima',email:'rafael.lima@supernova.com.br',area:'Financeiro',manager:'Paulo Mendes · Gerente Financeiro',role:'requester'},
+      saude:{name:'Camila Souza',email:'camila.souza@supernova.com.br',area:'Saúde',manager:'Dra. Helena Rocha · Diretora de Saúde',role:'requester'},
+      ti:{name:'André Martins',email:'andre.martins@supernova.com.br',area:'TI',manager:'—',role:'ti'}
+    };
+
+    function selectArea(area) {
+      // Área não é escolhida pelo colaborador: vem da identidade corporativa.
+      selectedArea = currentIdentity.area;
+      const cfg = areaPresets[selectedArea] || areaPresets.Marketing;
+      document.getElementById('dynamicFieldLabel').textContent = cfg.label;
+      document.getElementById('dynamicFieldInput').value = cfg.val;
+      document.getElementById('reqTitleInput').value = cfg.title;
+    }
+
+    function recalculatePriority() {
+      const imp = parseInt(document.getElementById('impactSelect').value, 10);
+      const urg = parseInt(document.getElementById('urgencySelect').value, 10);
+      const score = imp + urg;
+      const badge = document.getElementById('calcPriorityBadge');
+
+      let prio = 'P4', label = 'P4 · BAIXA (SLA 5d)', cls = 'bg-slate-800 text-slate-300 border-slate-600';
+      if (score >= 6) { prio = 'P1'; label = 'P1 · CRÍTICA (SLA 4h)'; cls = 'bg-rose-500/20 text-rose-300 border-rose-500/40'; }
+      else if (score >= 4) { prio = 'P2'; label = 'P2 · ALTA (SLA 24h)'; cls = 'bg-amber-500/20 text-amber-300 border-amber-500/40'; }
+      else if (score === 3) { prio = 'P3'; label = 'P3 · MÉDIA (SLA 72h)'; cls = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'; }
+
+      badge.textContent = '';
+      badge.className = 'hidden';
+      const rationale = document.getElementById('priorityRationale');
+      if (rationale) {
+        const impactText = imp === 3 ? 'Impacto alto na operação/receita ou risco regulatório' : imp === 2 ? 'Impacto moderado em equipe ou fluxo' : 'Impacto localizado e melhoria pontual';
+        const urgencyText = urg === 3 ? 'necessidade imediata' : urg === 2 ? 'prazo de curto prazo' : 'execução planejada';
+        rationale.textContent = `${impactText} + ${urgencyText}. A equipe de TI avaliará a prioridade e informará uma previsão de atendimento. Se precisar de mais informações, a TI falará com você por este canal.`;
+      }
+      return { prio, score };
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const f = input.files[0];
+        const sizeMB = (f.size / (1024 * 1024)).toFixed(2);
+        pendingFile = { name: f.name, size: `${sizeMB} MB` };
+        document.getElementById('fileInfoLabel').textContent = `✓ ${f.name} (${sizeMB} MB)`;
+      }
+    }
+
+    function renderTicketsUI() {
+      tickets.sort((a, b) => b.score - a.score);
+      document.getElementById('backlogCountBadge').textContent = `${tickets.length} tickets`;
+
+      document.getElementById('backlogList').innerHTML = tickets.map((t, idx) => {
+        const isSel = t.id === activeTicketId;
+        const badgeCls = t.prio === 'P1' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+          : t.prio === 'P2' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
+
+        return `
+          <div onclick="activeTicketId='${t.id}'; renderTicketsUI(); openTicketInspector();"
+            class="cursor-pointer rounded-xl p-3.5 border transition-all ${
+              isSel ? 'bg-indigo-950/50 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.12)]' : 'bg-slate-900/80 border-slate-800 hover:border-slate-600'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-slate-400">#${idx + 1}</span>
+                <span class="font-mono text-xs font-bold text-cyan-400">${t.id}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 font-semibold">${t.area}</span>
+              </div>
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md border ${badgeCls}">${t.prio} · Score ${t.score}</span>
+            </div>
+            <h4 class="font-semibold text-xs sm:text-sm text-white mt-1.5">${t.title}</h4>
+            <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
+              <span class="text-indigo-300">${workflowStages[t.stageIdx]}</span>
+              <span>SLA: ${t.sla}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const cur = tickets.find(t => t.id === activeTicketId) || tickets[0];
+      if (!cur) return;
+
+      document.getElementById('inspTitle').textContent = `${cur.id} · ${cur.title}`;
+      document.getElementById('inspStatusBadge').textContent = workflowStages[cur.stageIdx];
+      document.getElementById('inspMeta').innerHTML = `<p><strong>Solicitante:</strong> ${cur.requesterName || 'Usuário da área'}</p><p><strong>E-mail corporativo:</strong> ${cur.requesterEmail || '—'}</p><p><strong>Área:</strong> ${cur.area}</p><p><strong>Gestor responsável:</strong> ${cur.requesterManager || 'Não informado'}</p><p><strong>Tipo de demanda:</strong> ${cur.requestType || 'Não informado'}</p><p><strong>Campo específico da área:</strong> ${cur.customField || '—'}</p><p><strong>Prazo desejado:</strong> ${cur.desiredDate || 'Não informado'}</p><p><strong>Criticidade apontada pelo gestor:</strong> ${cur.managerCriticality || 'Não informada'}</p><p><strong>Informações adicionais:</strong> ${cur.extraInfo || '—'}</p><p class="mt-2 text-slate-400"><strong class="text-slate-200">Descrição:</strong> ${cur.description || 'Não informada.'}</p><p class="mt-2"><strong>Score / SLA:</strong> ${cur.score}/6 · ${cur.prio} · ${cur.sla}</p><p class="mt-1"><strong>Aprovação:</strong> ${cur.requiresApproval ? (cur.approved ? 'Aprovada pelo gestor' : 'Pendente de aprovação') : 'Não exigida'}</p>`;
+      const approveBtn = document.getElementById('approveTicketButton');
+      if (approveBtn) approveBtn.classList.toggle('hidden', !cur.requiresApproval || cur.approved);
+      const acceptBtn=document.getElementById('acceptTicketButton'); if(acceptBtn) acceptBtn.classList.toggle('hidden',cur.accepted===true);
+      const mc=document.getElementById('inspManagerCriticality'); if(mc) mc.value=cur.managerCriticality||'Aguardando avaliação do gestor';
+      const eta=document.getElementById('inspEstimatedDate'); if(eta) eta.value=cur.estimatedDate||'';
+      document.getElementById('inspFileName').textContent = cur.fileName;
+      document.getElementById('inspFileSize').textContent = cur.fileSize;
+
+      document.getElementById('inspComments').innerHTML = cur.comments.map(c => `
+        <div class="p-2 rounded-lg border ${c.internal ? 'bg-amber-950/25 border-amber-500/30' : 'bg-slate-950 border-slate-800'}">
+          <span class="font-mono text-[10px] text-cyan-300 font-bold block">${c.author}</span>
+          <span class="text-slate-200">${c.text}</span>
+        </div>
+      `).join('');
+
+      const histDate=document.getElementById('inspHistoryDate'); if(histDate && !histDate.value) histDate.value=new Date().toISOString().slice(0,10);
+      renderTicketHistory();
+    }
+
+
+    function recordTicketActivity(ticket, actor, action){
+      if(!ticket) return;
+      if(!Array.isArray(ticket.auditLog)) ticket.auditLog=[];
+      ticket.auditLog.unshift({date:new Date().toISOString().slice(0,10),time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),actor,action});
+    }
+    function renderTicketHistory(){
+      const cur=tickets.find(t=>t.id===activeTicketId); if(!cur)return;
+      const selected=document.getElementById('inspHistoryDate')?.value || new Date().toISOString().slice(0,10);
+      let rows=Array.isArray(cur.auditLog)?cur.auditLog:[];
+      if(!rows.length){
+        rows=cur.history.map(h=>({date:new Date().toISOString().slice(0,10),time:(h.split(' · ')[0]||''),actor:(h.includes('recebida de ')||h.includes('Solicitação recebida'))?(cur.requesterName||'Solicitante'):(h.toLowerCase().includes('gestor')?'Gestor responsável':'Equipe de TI'),action:h.split(' · ').slice(1).join(' · ')||h}));
+      }
+      rows=rows.filter(row=>row.date===selected);
+      document.getElementById('inspHistory').innerHTML=rows.map(row=>`<div class="p-2 rounded-lg bg-slate-950 border border-slate-800"><span class="block text-[10px] text-cyan-300">${row.actor}</span><span class="block mt-1 text-slate-300">${row.action}</span><span class="block mt-1 text-[9px] text-slate-500">${row.time}</span></div>`).join('') || '<p class="text-xs text-slate-500">Nenhuma atividade registrada nesta data.</p>';
+    }
+
+    function showDemoToast(message) {
+      let toast=document.getElementById('demoToast');
+      if(!toast){toast=document.createElement('div');toast.id='demoToast';toast.className='fixed top-24 right-5 z-[120] max-w-sm rounded-xl border border-cyan-400/40 bg-slate-950/95 p-4 text-xs text-white shadow-2xl';document.body.appendChild(toast);}
+      toast.innerHTML=`<div class="flex gap-2"><i class="fa-solid fa-bell text-cyan-300 mt-0.5"></i><span>${message}</span></div>`;
+      toast.classList.remove('hidden'); setTimeout(()=>toast.classList.add('hidden'),4200);
+    }
+
+    function enterApplicationMode(){
+      document.body.classList.add('app-mode');
+      document.body.classList.add('theme-dark');
+      const bar=document.getElementById('applicationTopbar');
+      if(bar) bar.classList.remove('hidden');
+      const identity=document.getElementById('applicationIdentity');
+      if(identity && currentIdentity) identity.textContent=`${currentIdentity.name} · ${currentIdentity.area}`;
+      const subtitle=document.getElementById('applicationTopbarSubtitle');
+      if(subtitle) subtitle.textContent=currentIdentity?.role==='ti'?'Central de Operações · TI':'Portal do colaborador';
+      const btn=document.getElementById('themeToggle');
+      if(btn) btn.remove();
+    }
+
+    function simulateCorporateLogin() {
+      const key=document.getElementById('demoIdentity').value;
+      currentIdentity={...demoIdentities[key]};
+      selectedArea=currentIdentity.area;
+      enterApplicationMode();
+      document.getElementById('requesterLoginGate').classList.add('hidden');
+      document.getElementById('requesterFormPanel').classList.add('hidden');
+      document.getElementById('requesterPanel').classList.add('hidden');
+      document.getElementById('backlogQueuePanel').classList.add('hidden');
+      if(currentIdentity.role==='ti'){ showTIDashboard(); return; }
+      document.getElementById('requesterIdentityLabel').textContent=`${currentIdentity.name} · ${currentIdentity.area}`;
+      document.getElementById('requesterNameInput').value=currentIdentity.name;
+      document.getElementById('requesterManagerInput').value=currentIdentity.manager;
+      document.getElementById('requesterEmailLabel')?.replaceChildren(document.createTextNode(currentIdentity.email));
+      const cfg=areaPresets[currentIdentity.area];
+      document.getElementById('dynamicFieldLabel').textContent=cfg.label;
+      document.getElementById('dynamicFieldInput').value=cfg.val;
+      document.getElementById('reqTitleInput').value=cfg.title;
+      showRequesterForm();
+    }
+
+    function showRequesterForm(){
+      if(!currentIdentity) currentIdentity={...demoIdentities.marketing};
+      enterApplicationMode();
+      document.getElementById('requesterLoginGate')?.classList.add('hidden');
+      closeTicketInspector(false);
+      document.getElementById('tiWorkspace').classList.add('hidden');
+      document.getElementById('requesterWorkspace').classList.add('hidden');
+      document.getElementById('requesterPanel').classList.remove('hidden');
+      document.getElementById('requesterPanel').classList.remove('lg:col-span-6');
+      document.getElementById('requesterPanel').classList.add('lg:col-span-12');
+      document.getElementById('requesterFormPanel').classList.remove('hidden');
+      document.getElementById('backlogQueuePanel').classList.add('hidden');
+      document.querySelector('#requesterPanel h2').textContent=`Nova solicitação · ${currentIdentity.area}`;
+      document.getElementById('requesterPanel').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function showRequesterPortal() {
+      if(!currentIdentity) currentIdentity={...demoIdentities.marketing};
+      enterApplicationMode();
+      document.getElementById('requesterLoginGate')?.classList.add('hidden');
+      document.getElementById('requesterFormPanel')?.classList.add('hidden');
+      closeTicketInspector(false);
+      if(currentIdentity.role==='ti'){ currentIdentity={...demoIdentities.marketing}; selectedArea=currentIdentity.area; selectedRequesterTicketId=null; }
+      document.getElementById('tiWorkspace').classList.add('hidden');
+      document.getElementById('requesterPanel').classList.add('hidden');
+      document.getElementById('requesterWorkspace').classList.remove('hidden');
+      renderRequesterWorkspace();
+      showRequesterTab('tickets');
+      document.getElementById('requesterWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function requesterStatusText(t){
+      const labels=['Solicitação recebida — aguardando análise da TI','Sua demanda foi aceita pela equipe de TI','O trabalho está em andamento','Estamos validando a solução','Demanda concluída'];
+      if(t.stageIdx===0 && t.accepted) return labels[1];
+      return labels[t.stageIdx] || 'Em acompanhamento';
+    }
+    function showRequesterTab(tab){
+      const ticketsView=document.getElementById('requesterTicketsView');
+      const chatView=document.getElementById('requesterChatView');
+      ticketsView?.classList.toggle('hidden',tab!=='tickets');
+      chatView?.classList.toggle('hidden',tab!=='chat');
+      document.getElementById('requesterTabTickets')?.classList.toggle('active',tab==='tickets');
+      document.getElementById('requesterTabChat')?.classList.toggle('active',tab==='chat');
+      if(tab==='chat') renderRequesterConversation();
+    }
+    function renderRequesterWorkspace(){
+      const mine=tickets.filter(t=>t.requesterEmail===currentIdentity.email);
+      document.getElementById('requesterWelcome').textContent=`Olá, ${currentIdentity.name}. Aqui aparecem somente os chamados abertos por você.`;
+      document.getElementById('myRequestsList').innerHTML=mine.length?mine.map(t=>`<button onclick="selectMyRequest('${t.id}')" class="text-left glass-card rounded-xl p-4 border ${selectedRequesterTicketId===t.id?'border-cyan-400':'border-slate-800'}"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] text-cyan-300">${t.id}</span><span class="text-[10px] text-emerald-300">${t.stageIdx===4?'Concluído':t.accepted?'Aceita pela TI':'Recebida'}</span></div><h3 class="text-sm font-semibold text-white mt-2">${t.title}</h3><p class="text-xs text-slate-300 mt-2">${requesterStatusText(t)}</p><div class="mt-3 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400" style="width:${(t.stageIdx+1)*20}%"></div></div><div class="grid grid-cols-2 gap-2 mt-3 text-[10px] text-slate-500"><span>Previsão: ${t.estimatedDate||'A definir pela TI'}</span><span class="text-right">Última atualização: ${t.history[0]||'Registrado'}</span></div><span class="inline-flex mt-3 text-[10px] text-cyan-300"><i class="fa-regular fa-comments mr-1"></i> Abrir chamado e falar com a TI</span></button>`).join(''):'<div class="glass-card rounded-xl p-6 text-sm text-slate-400">Você ainda não possui solicitações. Clique em “Novo chamado” para começar.</div>';
+      if(!selectedRequesterTicketId && mine.length) selectedRequesterTicketId=mine[0].id;
+      const active=mine.find(t=>t.id===selectedRequesterTicketId)||mine[0];
+      document.getElementById('requesterNotifications').innerHTML=active?`<div class="rounded-xl border ${active.prio==='P1'?'border-rose-500/60 bg-rose-950/30':'border-cyan-500/25 bg-cyan-950/20'} p-3 text-xs text-cyan-100"><i class="fa-solid fa-bell mr-2 text-cyan-300"></i><strong>Notificações deste chamado</strong><p class="mt-1">${active.history.slice(0,4).join(' · ')}</p>${active.estimatedDate?`<p class="mt-1">Previsão informada pela TI: ${active.estimatedDate}</p>`:''}</div>`:'';
+      renderRequesterConversation();
+    }
+    function renderRequesterConversation(){
+      const mine=tickets.filter(t=>t.requesterEmail===currentIdentity.email);
+      const active=mine.find(t=>t.id===selectedRequesterTicketId);
+      document.getElementById('requesterChatTitle').textContent=active?`${active.id} · ${active.title}`:'Fale conosco';
+      document.getElementById('requesterChatSubtitle').textContent=active?'Conversa privada com a equipe de TI sobre este chamado.':'Volte a “Meus chamados” e selecione uma solicitação para iniciar a conversa.';
+      document.getElementById('requesterChatMessages').innerHTML=active?active.comments.filter(c=>!c.internal).map(c=>`<div class="rounded-lg ${c.author.includes('TI')?'bg-indigo-950/50 border-indigo-500/25':'bg-slate-950 border-slate-800'} border p-3"><p class="text-[10px] text-cyan-300 font-semibold">${c.author}</p><p class="text-xs text-slate-200 mt-1">${c.text}</p></div>`).join(''):'<p class="text-xs text-slate-500">Nenhum chamado selecionado.</p>';
+      document.getElementById('requesterChatForm').classList.toggle('hidden',!active);
+    }
+    function selectMyRequest(id){selectedRequesterTicketId=id;activeTicketId=id;renderRequesterWorkspace();showRequesterTab('chat');}
+    function sendRequesterMessage(e){
+      if(e) e.preventDefault();
+      const t=tickets.find(x=>x.id===selectedRequesterTicketId);
+      const input=document.getElementById('requesterChatInput');
+      const msg=input?.value?.trim() || '';
+      if(!t || !msg){ input?.focus(); return; }
+      if(!Array.isArray(t.comments)) t.comments=[];
+      t.comments.push({author:`${currentIdentity.name} · ${currentIdentity.area}`,text:msg,internal:false});
+      recordTicketActivity(t,currentIdentity.name,'Enviou uma mensagem à equipe de TI.');
+      t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Mensagem recebida do solicitante`);
+      input.value='';
+      renderRequesterConversation();
+      showDemoToast('Mensagem registrada. A equipe de TI será notificada neste chamado.');
+    }
+
+    // Alternância direta entre os dois perfis, sem disparar a transição de encaminhamento.
+    let lastRequesterIdentity = null;
+    function switchDemoRole(role) {
+      if(role === 'ti') {
+        if(currentIdentity && currentIdentity.role === 'requester') lastRequesterIdentity = {...currentIdentity};
+        currentIdentity = {...demoIdentities.ti};
+        selectedArea = currentIdentity.area;
+        selectedRequesterTicketId = null;
+        closeTicketInspector(false);
+        showTIDashboard();
+        return;
+      }
+      currentIdentity = {...(lastRequesterIdentity || demoIdentities.marketing)};
+      selectedArea = currentIdentity.area;
+      selectedRequesterTicketId = null;
+      closeTicketInspector(false);
+      showRequesterPortal();
+    }
+
+    function showTIDashboard() {
+      enterApplicationMode();
+      closeTicketInspector(false);
+      document.getElementById('requesterPanel').classList.add('hidden');
+      document.getElementById('requesterWorkspace').classList.add('hidden');
+      document.getElementById('backlogQueuePanel').classList.add('hidden');
+      document.getElementById('tiWorkspace').classList.remove('hidden');
+      renderTicketsUI(); renderKanban(); updateTIMetrics(); renderReleaseApprovals();
+      document.getElementById('tiWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function updateTIMetrics() {
+      document.getElementById('tiMetricOpen').textContent = String(tickets.length).padStart(2,'0');
+      document.getElementById('tiMetricP1').textContent = String(tickets.filter(t=>t.prio==='P1').length).padStart(2,'0');
+      document.getElementById('tiMetricApproval').textContent = String(tickets.filter(t=>t.requiresApproval && !t.approved).length).padStart(2,'0');
+    }
+
+    function renderKanban() {
+      const board = document.getElementById('kanbanBoard');
+      if (!board) return;
+      board.innerHTML = kanbanStages.map((stage, idx) => {
+        const cards = tickets.filter(t => t.stageIdx === idx).sort((a,b)=>b.score-a.score);
+        const content = cards.map(t => `
+          <article draggable="true" ondragstart="kanbanDragStart(event,'${t.id}')" onclick="activeTicketId='${t.id}';renderTicketsUI();openTicketInspector();" class="kanban-ticket rounded-xl border border-slate-700/80 bg-slate-900 p-3 mb-2 hover:border-cyan-400/60 transition">
+            <div class="flex justify-between items-center gap-2"><span class="font-mono text-[9px] text-cyan-300">${t.id}</span><span class="text-[9px] font-bold ${t.prio==='P1'?'text-rose-300':t.prio==='P2'?'text-amber-300':'text-indigo-300'}">${t.prio==='P1'?'CRÍTICA':t.prio==='P2'?'ALTA':'NORMAL'} · ${t.score}/6</span></div>
+            <h4 class="text-[11px] font-semibold text-white mt-2">${t.title}</h4><p class="text-[9px] text-slate-500 mt-1">${t.area} · SLA ${t.sla}</p>
+            <div class="flex gap-1 mt-3"><button onclick="event.stopPropagation();moveTicketByButton('${t.id}',-1)" ${t.stageIdx===0?'disabled':''} class="rounded-md px-2 py-1 text-[10px] bg-slate-800 text-slate-200 disabled:opacity-30">←</button><button onclick="event.stopPropagation();moveTicketByButton('${t.id}',1)" ${t.stageIdx===4?'disabled':''} class="rounded-md px-2 py-1 text-[10px] bg-indigo-600 text-white disabled:opacity-30">Avançar →</button><button onclick="event.stopPropagation();activeTicketId='${t.id}';renderTicketsUI();openTicketInspector()" class="ml-auto rounded-md px-2 py-1 text-[10px] bg-slate-800 text-cyan-200">Detalhes</button></div>
+            ${t.requiresApproval && !t.approved ? '<div class="mt-2 text-[9px] rounded-md bg-amber-950/40 border border-amber-500/30 text-amber-200 px-2 py-1"><i class="fa-solid fa-lock mr-1"></i>Aprovação do gestor pendente</div>' : ''}
+          </article>`).join('');
+        return `<div class="kanban-lane" data-stage="${idx}" ondragover="kanbanDragOver(event)" ondragleave="kanbanDragLeave(event)" ondrop="kanbanDrop(event,${idx})"><div class="flex items-center justify-between gap-1 mb-3"><span class="font-mono text-[9px] font-bold tracking-wide text-slate-300">${stage}</span><span class="text-[9px] rounded-full bg-slate-800 px-2 py-0.5 text-slate-400">${cards.length}</span></div>${content || '<p class="text-[9px] text-slate-600 text-center py-8">Solte um cartão aqui</p>'}</div>`;
+      }).join('');
+    }
+
+    let draggedTicketId = null;
+    function kanbanDragStart(e,id) { draggedTicketId=id; e.dataTransfer.setData('text/plain',id); e.dataTransfer.effectAllowed='move'; e.currentTarget.classList.add('dragging'); }
+    function moveTicketByButton(id,delta){ const t=tickets.find(x=>x.id===id); if(!t)return; const target=t.stageIdx+delta; if(target<0||target>4)return; if(delta>0&&target>=2&&t.requiresApproval&&!t.approved){activeTicketId=id;renderTicketsUI();openTicketInspector();showDemoToast('Aprovação do gestor necessária antes do desenvolvimento.');return;} const old=kanbanStages[t.stageIdx];t.stageIdx=target;recordTicketActivity(t,'Equipe de TI',`Moveu a demanda de ${old} para ${kanbanStages[target]}.`);t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · ${old} → ${kanbanStages[target]}`);activeTicketId=id;renderKanban();renderTicketsUI();updateTIMetrics();if(t.requesterEmail)showDemoToast(`Atualização enviada ao solicitante: ${requesterStatusText(t)}.`); }
+    function kanbanDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+    function kanbanDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+    function kanbanDrop(e,targetIdx) {
+      e.preventDefault(); e.currentTarget.classList.remove('drag-over');
+      const id=e.dataTransfer.getData('text/plain') || draggedTicketId; const t=tickets.find(x=>x.id===id); if(!t) return;
+      if (Math.abs(targetIdx - t.stageIdx) !== 1) { alert('A máquina de estados permite avançar ou retornar apenas uma etapa por vez.'); return; }
+      if (targetIdx > t.stageIdx && targetIdx >= 2 && t.requiresApproval && !t.approved) {
+        t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Avanço bloqueado: aguardando aprovação do gestor`);
+        activeTicketId=t.id; renderTicketsUI(); openTicketInspector(); alert('Esta demanda exige aprovação do gestor. Aprove no painel do chamado antes de mover para desenvolvimento.'); return;
+      }
+      const old=kanbanStages[t.stageIdx]; t.stageIdx=targetIdx; recordTicketActivity(t,'Equipe de TI',`Moveu a demanda de ${old} para ${kanbanStages[targetIdx]}.`); t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Movido no Kanban: ${old} → ${kanbanStages[targetIdx]}`);
+      activeTicketId=t.id; renderTicketsUI(); renderKanban(); updateTIMetrics();
+      if(t.requesterEmail) showDemoToast(`Andamento atualizado para ${t.requesterName}: ${requesterStatusText(t)}.`);
+    }
+
+    function approveActiveTicket() {
+      const t=tickets.find(x=>x.id===activeTicketId); if(!t || !t.requiresApproval || t.approved) return;
+      t.approved=true; recordTicketActivity(t,t.requesterManager||'Gestor responsável','Aprovou a demanda.'); t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Aprovação registrada por Gestor responsável`);
+      renderTicketsUI(); renderKanban(); updateTIMetrics();
+      if(t.requesterEmail) showDemoToast(`Aprovação registrada. A solicitação de ${t.requesterName} seguirá o fluxo.`);
+    }
+
+
+    function renderReleaseApprovals(){
+      const el=document.getElementById('releaseApprovalBoard'); if(!el)return;
+      el.innerHTML=releaseItems.map((r,i)=>`<div class="rounded-xl border ${r.status.includes('Aguardando')?'border-amber-500/35 bg-amber-950/20':'border-emerald-500/25 bg-emerald-950/15'} p-3"><div class="flex justify-between gap-2"><strong class="text-xs text-white">${r.id}</strong><span class="text-[9px] text-slate-400">${r.env}</span></div><p class="text-[10px] text-cyan-300 mt-2">${r.branch}</p><p class="text-[10px] text-slate-300 mt-1 break-words">${r.commit}</p><p class="text-[10px] ${r.status.includes('Aguardando')?'text-amber-300':'text-emerald-300'} mt-2">${r.status}</p>${r.status.includes('Aguardando')?`<button onclick="approveRelease(${i})" class="mt-3 w-full rounded-lg bg-violet-600 px-3 py-2 text-[10px] font-bold text-white">Tech Lead · Aprovar</button>`:`<p class="text-[9px] text-slate-500 mt-3">Ação registrada na trilha de governança</p>`}</div>`).join('');
+    }
+    function approveRelease(i){const r=releaseItems[i];if(!r)return;r.status=r.env==='produção'?'Deploy aprovado pelo Tech Lead':'Merge aprovado pelo Tech Lead';r.approvedAt=new Date().toLocaleString('pt-BR');renderReleaseApprovals();showDemoToast(`${r.id}: ${r.status}. Registro adicionado à governança.`);}
+
+    function toggleMonitorIncident() {
+      monitorIncidentActive=!monitorIncidentActive;
+      document.getElementById('monitorAlert').classList.toggle('hidden',!monitorIncidentActive);
+      document.getElementById('monLatency').textContent=monitorIncidentActive?'684 ms':'92 ms';
+      document.getElementById('monErrors').textContent=monitorIncidentActive?'2,4%':'0,08%';
+      document.getElementById('monErrorsHint').textContent=monitorIncidentActive?'Acima do limite':'Sem anomalias';
+      document.getElementById('monErrorsHint').className=monitorIncidentActive?'text-[10px] text-rose-300':'text-[10px] text-emerald-300';
+      document.getElementById('monQueue').textContent=monitorIncidentActive?'248':'18';
+      document.getElementById('monHealth').textContent=monitorIncidentActive?'Degradado':'Operacional';
+      document.getElementById('monHealth').className=monitorIncidentActive?'font-mono text-xl text-rose-300 mt-2':'font-mono text-xl text-emerald-300 mt-2';
+      document.getElementById('monHealthDot').className=monitorIncidentActive?'w-2 h-2 rounded-full bg-rose-400 monitor-pulse':'w-2 h-2 rounded-full bg-emerald-400 monitor-pulse';
+      document.getElementById('monitorSimButton').textContent=monitorIncidentActive?'Limpar alerta':'Simular alerta';
+    }
+
+    function submitNewDemand(e) {
+      e.preventDefault();
+      if(!currentIdentity) currentIdentity={...demoIdentities.marketing};
+      const title = document.getElementById('reqTitleInput').value.trim();
+      if(!title){ showDemoToast('Informe um título para a solicitação antes de enviar.'); document.getElementById('reqTitleInput')?.focus(); return; }
+      const customField = document.getElementById('dynamicFieldInput').value.trim();
+      const description = document.getElementById('reqDescriptionInput').value.trim();
+      const extraInfo = document.getElementById('reqExtraInfoInput').value.trim();
+      const requesterName = document.getElementById('requesterNameInput').value.trim() || currentIdentity.name;
+      const requesterManager = document.getElementById('requesterManagerInput').value.trim() || currentIdentity.manager;
+      const requiresApproval = document.getElementById('approvalRequiredInput').checked;
+      const requestType = document.getElementById('requestTypeInput').value;
+      const desiredDate = document.getElementById('desiredDateInput').value;
+      const managerCriticality = 'Aguardando avaliação do gestor';
+      const { prio, score } = recalculatePriority();
+      const slaMap = { P1: '04h 00m', P2: '24h 00m', P3: '72h 00m', P4: '5d 00h' };
+      const id = `DEV-2026-0${ticketCounter++}`;
+      const fName = pendingFile ? pendingFile.name : `evidencia_${selectedArea.toLowerCase()}.pdf`;
+      const fSize = pendingFile ? pendingFile.size : '4.2 MB';
+      const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      tickets.unshift({
+        id,
+        area: selectedArea,
+        requesterName, requesterEmail: currentIdentity.email, requesterManager, extraInfo,
+        requestType, desiredDate, managerCriticality,
+        title,
+        description,
+        requiresApproval,
+        approved: false,
+        customField,
+        prio,
+        score,
+        sla: slaMap[prio],
+        stageIdx: 0,
+        fileName: fName,
+        fileSize: fSize,
+        comments: [{ author: `${requesterName} · ${selectedArea}`, text: 'Solicitação registrada no portal.', internal: false }],
+        history: [`${now} · Solicitação recebida de ${requesterName} (${selectedArea})`, ...(requiresApproval ? [`${now} · Marcado para aprovação de gestor`] : [])],
+        auditLog: [{date:new Date().toISOString().slice(0,10),time:now,actor:requesterName,action:'Abriu a solicitação no portal.'}, ...(requiresApproval?[{date:new Date().toISOString().slice(0,10),time:now,actor:requesterManager,action:'Solicitação encaminhada para avaliação do gestor.'}]:[])]
+      });
+
+      activeTicketId = id;
+      pendingFile = null;
+      document.getElementById('fileInfoLabel').textContent = 'Upload direto via S3 Presigned URL';
+      tiNotificationCount++;
+      renderTicketsUI();
+      const alertBox=document.getElementById('tiNewDemandAlert');
+      const critical=prio==='P1';
+      alertTicketId=id;
+      alertBox.classList.remove('hidden','ti-alert-critical','ti-alert-normal');
+      alertBox.classList.add(critical?'ti-alert-critical':'ti-alert-normal');
+      document.getElementById('tiNewDemandAlertTitle').textContent=critical?'ALERTA CRÍTICO · NOVA DEMANDA':'NOVA DEMANDA RECEBIDA';
+      document.getElementById('tiNewDemandAlertText').textContent=`${id} · ${requesterName} (${selectedArea}) · ${title}. ${critical?'Requer análise imediata.':'Aguardando triagem da equipe.'}`;
+      showDemoToast(critical?`ALERTA CRÍTICO: nova demanda de ${selectedArea} recebida.`:`Nova demanda recebida de ${selectedArea}.`);
+      const transition=document.getElementById('handoffTransition');
+      document.getElementById('handoffTitle').textContent='Central de TI · Backlog';
+      document.getElementById('handoffSubtitle').textContent='Nova solicitação encaminhada para triagem. A equipe de TI está recebendo o chamado.';
+      transition.classList.remove('hidden'); transition.classList.add('handoff-transition');
+      setTimeout(()=>{transition.classList.add('hidden');showTIDashboard();openTicketInspector();},1350);
+    }
+
+    function openTicketInspector() {
+      const panel=document.getElementById('ticketInspectorPanel');
+      const dashboard=document.getElementById('tiWorkspace');
+      if(dashboard) dashboard.classList.add('hidden');
+      if(panel){
+        // Keep the fixed inspector outside the animated presentation section.
+        if(panel.parentElement !== document.body) document.body.appendChild(panel);
+        panel.classList.add('is-open');
+        document.body.classList.add('inspector-open');
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+    }
+
+    function closeTicketInspector(returnToDashboard=true) {
+      const panel=document.getElementById('ticketInspectorPanel');
+      if(panel) panel.classList.remove('is-open');
+      document.body.classList.remove('inspector-open');
+      if(returnToDashboard) document.getElementById('tiWorkspace')?.classList.remove('hidden');
+    }
+
+    function acceptActiveTicket(){const t=tickets.find(x=>x.id===activeTicketId);if(!t||t.accepted)return;t.accepted=true;recordTicketActivity(t,'Equipe de TI','Aceitou a demanda.');if(alertTicketId===t.id){document.getElementById('tiNewDemandAlert')?.classList.add('hidden');alertTicketId=null;}t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Demanda aceita pela equipe de TI`);renderTicketsUI();renderRequesterWorkspaceIfVisible();renderTicketHistory();showDemoToast(`Demanda ${t.id} aceita. O solicitante será notificado.`);}
+    function renderRequesterWorkspaceIfVisible(){const el=document.getElementById('requesterWorkspace');if(el&&!el.classList.contains('hidden'))renderRequesterWorkspace();}
+
+    function saveTicketAssessment(){const t=tickets.find(x=>x.id===activeTicketId);if(!t)return;t.managerCriticality=document.getElementById('inspManagerCriticality').value;t.estimatedDate=document.getElementById('inspEstimatedDate').value.trim()||'A definir';t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · TI atualizou avaliação de criticidade / previsão de entrega`);recordTicketActivity(t,'Equipe de TI','Atualizou a avaliação e a previsão de entrega.');if(t.managerCriticality==='Operação crítica / parada'){t.prio='P1';t.score=6;t.sla='04h 00m';}renderTicketsUI();renderKanban();updateTIMetrics();renderTicketHistory();showDemoToast(`Avaliação e previsão atualizadas. ${t.requesterName||'Solicitante'} será notificado.`);}
+    function requestMoreInfoFromRequester(){const t=tickets.find(x=>x.id===activeTicketId);if(!t)return;const question=prompt('Qual informação a TI precisa receber do solicitante?');if(!question||!question.trim())return;t.comments.push({author:'Engenharia TI · Informação necessária',text:question.trim(),internal:false});recordTicketActivity(t,'Equipe de TI','Solicitou informações adicionais ao solicitante.');t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · TI solicitou informação ao solicitante`);renderTicketsUI();showDemoToast(`Solicitação de informação enviada para ${t.requesterName||'o solicitante'}.`);}
+
+    function advanceTicketStage() {
+      const cur = tickets.find(t => t.id === activeTicketId);
+      if (!cur || cur.stageIdx >= workflowStages.length - 1) return;
+      if (cur.stageIdx < 2 && cur.requiresApproval && !cur.approved) { alert('Aprovação do gestor necessária antes de iniciar o desenvolvimento.'); return; }
+      const oldStage = workflowStages[cur.stageIdx];
+      cur.stageIdx++;
+      recordTicketActivity(cur,'Equipe de TI',`Moveu a demanda de ${oldStage} para ${workflowStages[cur.stageIdx]}.`);
+      const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      cur.history.unshift(`${now} · ${oldStage} → ${workflowStages[cur.stageIdx]}`);
+      renderTicketsUI();
+      renderKanban(); updateTIMetrics(); renderTicketHistory();
+      if(cur.requesterEmail){ showDemoToast(`Atualização enviada para ${cur.requesterName}: ${requesterStatusText(cur)}.`); }
+    }
+
+    function addTicketComment(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('newCommentInput');
+      const visibility = document.getElementById('commentVisibility');
+      const text = input?.value?.trim() || '';
+      if (!text) { input?.focus(); return; }
+
+      // Resolve sempre o chamado atualmente aberto, inclusive quando a tela foi
+      // aberta a partir do alerta ou de um cartão do Kanban.
+      const cur = tickets.find(t => t.id === activeTicketId) || tickets[0];
+      if (!cur) { showDemoToast('Não foi possível localizar o chamado para enviar a mensagem.'); return; }
+      activeTicketId = cur.id;
+      const isInternal = visibility?.value === 'internal';
+      if (!Array.isArray(cur.comments)) cur.comments = [];
+      cur.comments.push({
+        author: isInternal ? 'Engenharia TI (Nota Interna)' : 'Engenharia TI (Resposta ao solicitante)',
+        text,
+        internal: isInternal
+      });
+      recordTicketActivity(cur,'Equipe de TI',isInternal?'Registrou uma nota interna.':'Respondeu ao solicitante.');
+      const stamp = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      cur.history.unshift(`${stamp} · ${isInternal ? 'Nota interna registrada pela TI' : 'Nova resposta da TI'}`);
+      input.value = '';
+      renderTicketsUI();
+      renderTicketHistory();
+      if(!isInternal && cur.requesterEmail){
+        renderRequesterWorkspaceIfVisible();
+        showDemoToast(`Resposta enviada e notificação registrada para ${cur.requesterName || 'o solicitante'}.`);
+      } else {
+        showDemoToast('Nota interna registrada no chamado.');
+      }
+    }
+
+    // =========================================================================
+    // 4. CHAPTER 01: REQUIREMENTS (12 RF/RNF) WITH SMOOTH DRAWER
+    // =========================================================================
+    const requirementsList = [
+      { id: 'RF-01', type: 'rf', title: 'SSO Corporativo & RBAC', short: 'Login corporativo (ex.: Microsoft) e papéis por área.', how: 'Integra com o provedor de identidade corporativo via OIDC/SAML2 (ex.: Microsoft Entra ID) e define papéis: Solicitante, Triador, Analista TI, Gestor e Auditor. O protótipo simula a tela de entrada; a autenticação real ocorre no IdP da empresa.', why: 'Elimina acessos manuais e alinha permissões às áreas de negócio da Supernova.' },
+      { id: 'RF-02', type: 'rf', title: 'Máquina de Estados Rígida', short: 'Transições controladas até produção.', how: 'Fluxo validado: Triagem → Backlog → aprovação do gestor quando exigida → Desenvolvimento → Code Review → Homologação (UAT) → Produção. A máquina de estados impede saltos de etapa.', why: 'Impede que demandas pulem etapas de qualidade ou aceite da área solicitante.' },
+      { id: 'RF-03', type: 'rf', title: 'Priorização & Motor de SLA', short: 'Score P1–P4 e pausa automática de prazo.', how: 'Calcula prioridade por impacto e urgência e pausa o relógio de SLA quando aguarda resposta do solicitante.', why: 'Garante transparência na fila da TI e evita falsos estouros de prazo.' },
+      { id: 'RF-04', type: 'rf', title: 'Formulários Dinâmicos por Área', short: 'Campos específicos via JSON Schema.', how: 'Adapta campos por área: Saúde exige flag de dado clínico/LGPD; Telecom exige circuito; Jurídico exige prazo legal.', why: 'Coleta dados ricos na abertura sem sobrecarregar formulários genéricos.' },
+      { id: 'RF-05', type: 'rf', title: 'Anexos S3 & Comentários', short: 'Upload seguro e notas públicas vs. TI.', how: 'Envia anexos direto ao S3 via URLs assinadas com hash SHA-256/scan e separa notas públicas de notas internas.', why: 'Centraliza evidências dispersas em e-mails e mensagens informais.' },
+      { id: 'RF-06', type: 'rf', title: 'Auditoria & Lead Time', short: 'Histórico imutável antes/depois.', how: 'Registra autor, timestamp, diff antes/depois e duração em cada etapa para cálculo de Lead Time.', why: 'Atende auditorias regulatórias e revela gargalos operacionais.' },
+      { id: 'RF-07', type: 'rf', title: 'Aprovação Hierárquica & Alçadas', short: 'Aprovação de gestor antes de mudanças controladas.', how: 'Permite exigir aprovação conforme área, impacto, custo ou risco. A demanda fica bloqueada na etapa de backlog até um gestor autorizado aprovar; autor, data e decisão entram na trilha de auditoria.', why: 'Evita execução de mudanças sensíveis sem autorização e deixa explícito quem tomou a decisão.' },
+      { id: 'RNF-01', type: 'rnf', title: 'Performance (p95 < 200ms)', short: 'Paginação por cursor e cache Redis.', how: 'Usa índices compostos, paginação Keyset e cache Redis para consultas e permissões.', why: 'Mantém a navegação fluida mesmo com alto volume de tickets.' },
+      { id: 'RNF-02', type: 'rnf', title: 'Disponibilidade 99,9% Multi-AZ', short: 'Resiliência AWS com RPO <5m / RTO <15m.', how: 'Opera em múltiplas zonas de disponibilidade com failover automático de banco (<30s).', why: 'Sustenta operações críticas de Telecom e Saúde com alta continuidade.' },
+      { id: 'RNF-03', type: 'rnf', title: 'Escala 100 → 50.000+ Usuários', short: 'Crescimento elástico sem reescrita.', how: 'Combina pods stateless com HPA, filas SQS, Read Replicas e particionamento mensal.', why: 'Acompanha a expansão nacional da Supernova com custo proporcional.' },
+      { id: 'RNF-04', type: 'rnf', title: 'Segurança Zero Trust & OWASP', short: 'TLS 1.3, AES-256 KMS e WAF.', how: 'Aplica criptografia em trânsito e repouso, WAF na borda, JWT de curta duração e scan de anexos.', why: 'Protege contra ameaças da web e protege ativos críticos da plataforma.' },
+      { id: 'RNF-05', type: 'rnf', title: 'Conformidade LGPD & Sigilo ABAC', short: 'Mascaramento PII e isolamento por sigilo.', how: 'Isola demandas sensíveis de Saúde/Jurídico via ABAC, mascara PII nos logs e aplica retenção WORM.', why: 'Assegura conformidade com a LGPD e proteção de dados sensíveis.' },
+      { id: 'RNF-06', type: 'rnf', title: 'Observabilidade & Tracing', short: 'OpenTelemetry, métricas e alertas SLO.', how: 'Propaga X-Correlation-ID com tracing distribuído, logs estruturados e painéis de SLO.', why: 'Reduz o tempo de diagnóstico (MTTR) em incidentes e gargalos.' }
+    ];
+
+    function renderRequirements() {
+      const grid = document.getElementById('reqGrid');
+      grid.innerHTML = requirementsList.map((r, idx) => `
+        <div onclick="openReqDrawer(${idx}, this)" data-type="${r.type}"
+          class="req-card glass-card glass-card-interactive cursor-pointer rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold ${r.type === 'rf' ? 'text-indigo-400' : 'text-cyan-400'}">${r.id}</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">${r.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">${r.short}</p>
+          </div>
+          <span class="font-mono text-[11px] text-cyan-400/90 pt-2 border-t border-slate-800/80">Clique para expandir →</span>
+        </div>
+      `).join('');
+    }
+
+    function openReqDrawer(idx, cardEl) {
+      const r = requirementsList[idx];
+      const drawer = document.getElementById('reqDrawer');
+      const alreadySelected = cardEl.classList.contains('selected');
+
+      document.querySelectorAll('.req-card').forEach(c => c.classList.remove('selected'));
+      if (alreadySelected) {
+        drawer.classList.remove('open');
+        return;
+      }
+
+      cardEl.classList.add('selected');
+      document.getElementById('reqDrawerTag').textContent = `${r.id} · ${r.type === 'rf' ? 'REQUISITO FUNCIONAL' : 'REQUISITO NÃO FUNCIONAL'}`;
+      document.getElementById('reqDrawerTitle').textContent = r.title;
+      document.getElementById('reqDrawerHow').textContent = r.how;
+      document.getElementById('reqDrawerWhy').textContent = r.why;
+      drawer.classList.add('open');
+    }
+
+    function filterRequirements(type, btn) {
+      document.querySelectorAll('.req-filter-btn').forEach(b => {
+        b.className = 'req-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition';
+      });
+      btn.className = 'req-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#5850EC] text-white transition';
+
+      document.querySelectorAll('.req-card').forEach(c => {
+        c.style.display = (type === 'all' || c.dataset.type === type) ? 'flex' : 'none';
+      });
+    }
+
+    // =========================================================================
+    // 5. CHAPTERS 02 & 03: ANIMATED SVG WIRES + SMOOTH DRAWERS
+    // =========================================================================
+    function renderBoardWires(boardId, svgId, connections) {
+      const board = document.getElementById(boardId);
+      const svg = document.getElementById(svgId);
+      if (!board || !svg) return;
+
+      const rect = board.getBoundingClientRect();
+      if (rect.width === 0) return;
+      svg.innerHTML = '';
+
+      connections.forEach(([idFrom, idTo, variant], idx) => {
+        const elFrom = document.getElementById(idFrom);
+        const elTo = document.getElementById(idTo);
+        if (!elFrom || !elTo) return;
+
+        const r1 = elFrom.getBoundingClientRect();
+        const r2 = elTo.getBoundingClientRect();
+
+        const x1 = r1.right - rect.left;
+        const y1 = r1.top + r1.height / 2 - rect.top;
+        const x2 = r2.left - rect.left;
+        const y2 = r2.top + r2.height / 2 - rect.top;
+
+        const midX = (x1 + x2) / 2;
+        const d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+
+        const track = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        track.setAttribute('d', d);
+        track.setAttribute('class', 'wire-track');
+
+        const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pulse.setAttribute('d', d);
+        pulse.setAttribute('class', `wire-pulse ${variant === 'indigo' ? 'wire-pulse-indigo' : ''}`);
+
+        svg.appendChild(track);
+        svg.appendChild(pulse);
+
+        for (let offset = 0; offset < 2; offset++) {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('r', '4');
+          dot.setAttribute('fill', variant === 'indigo' ? '#A5B4FC' : '#67E8F9');
+          dot.setAttribute('class', variant === 'indigo' ? 'diagram-dot-indigo' : 'diagram-dot');
+
+          const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+          anim.setAttribute('dur', '1.8s');
+          anim.setAttribute('repeatCount', 'indefinite');
+          anim.setAttribute('begin', `${(idx * 0.25 + offset * 0.9).toFixed(2)}s`);
+          anim.setAttribute('path', d);
+
+          dot.appendChild(anim);
+          svg.appendChild(dot);
+        }
+      });
+    }
+
+    function drawAllDiagramWires() {
+      renderBoardWires('archBoard', 'svgArchWires', [
+        ['arch-n1', 'arch-n2', 'cyan'],
+        ['arch-n2', 'arch-n3', 'indigo'],
+        ['arch-n2', 'arch-n4', 'cyan'],
+        ['arch-n3', 'arch-n5', 'indigo'],
+        ['arch-n4', 'arch-n5', 'cyan']
+      ]);
+
+      renderBoardWires('modelBoard', 'svgModelWires', [
+        ['mod-n1', 'mod-n2', 'cyan'],
+        ['mod-n2', 'mod-n3', 'indigo']
+      ]);
+    }
+
+    function selectDiagramNode(group, el) {
+      const selector = group === 'arch' ? '.arch-node' : '.model-node';
+      const drawerId = group === 'arch' ? 'archDrawer' : 'modelDrawer';
+      const drawer = document.getElementById(drawerId);
+      const isSame = el.classList.contains('selected');
+
+      document.querySelectorAll(selector).forEach(n => n.classList.remove('selected'));
+      if (isSame) {
+        drawer.classList.remove('open');
+        return;
+      }
+
+      el.classList.add('selected');
+      document.getElementById(`${group}DrawerTag`).textContent = el.getAttribute('data-tag');
+      document.getElementById(`${group}DrawerTitle`).textContent = el.getAttribute('data-title');
+      document.getElementById(`${group}DrawerDesc`).textContent = el.getAttribute('data-desc');
+
+      if (group === 'arch') {
+        document.getElementById('archDrawerTradeoff').textContent = el.getAttribute('data-tradeoff');
+      } else if (group === 'model') {
+        document.getElementById('modelDrawerDdl').textContent = el.getAttribute('data-ddl');
+      }
+
+      drawer.classList.add('open');
+    }
+
+    function closeDrawer(drawerId, nodeSelector) {
+      document.getElementById(drawerId).classList.remove('open');
+      document.querySelectorAll(nodeSelector).forEach(n => n.classList.remove('selected'));
+    }
+
+    window.addEventListener('resize', drawAllDiagramWires);
+
+    // =========================================================================
+    // 6. CHAPTER 05: DEVOPS PIPELINE SIMULATION (DEPLOY + ROLLBACK)
+    // =========================================================================
+    function runDevOpsSimulation(simulateFailure) {
+      const consoleEl = document.getElementById('ciConsole');
+      consoleEl.innerHTML = '';
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById(`ci-step-${i}`).classList.remove(
+          'border-emerald-400',
+          'shadow-[0_0_25px_rgba(16,185,129,0.2)]',
+          'border-rose-500',
+          'shadow-[0_0_25px_rgba(244,63,94,0.25)]'
+        );
+      }
+
+      const steps = [
+        { stage: 1, msg: '[1/6] Commit & Lint: ESLint, tipagem TypeScript e build determinístico concluídos (0 erros).', ok: true },
+        { stage: 2, msg: '[2/6] Testes Automatizados: Vitest (312 testes), Testcontainers PG e Playwright E2E aprovados (86,4% cobertura).', ok: true },
+        { stage: 3, msg: '[3/6] DevSecOps: SonarQube SAST, análise de dependências e Trivy scan sem vulnerabilidades críticas.', ok: true },
+        { stage: 4, msg: '[4/6] Registry & Assinatura: Imagem enviada ao AWS ECR e assinada criptograficamente com Cosign.', ok: true },
+        { stage: 5, msg: '[5/6] Staging GitOps: ArgoCD sincronizou Staging · Teste de carga k6 p95 = 92ms · Aceite UAT registrado.', ok: true },
+        simulateFailure
+          ? { stage: 6, msg: '[6/6] ALERTA CANARY (10%): Pico de HTTP 5xx (2,4%) detectado! Rollback automático executado para versão anterior estável.', ok: false }
+          : { stage: 6, msg: '[6/6] Canary Deploy: Tráfego promovido (10% → 50% → 100%) em Produção com zero erros e auditoria gravada!', ok: true }
+      ];
+
+      steps.forEach((step, idx) => {
+        setTimeout(() => {
+          const card = document.getElementById(`ci-step-${step.stage}`);
+          const line = document.createElement('p');
+          if (step.ok) {
+            card.classList.add('border-emerald-400', 'shadow-[0_0_25px_rgba(16,185,129,0.2)]');
+            line.className = 'text-emerald-300';
+          } else {
+            card.classList.add('border-rose-500', 'shadow-[0_0_25px_rgba(244,63,94,0.25)]');
+            line.className = 'text-rose-400 font-bold';
+          }
+          line.textContent = `$ ${step.msg}`;
+          consoleEl.appendChild(line);
+        }, idx * 550);
+      });
+    }
+
+    // =========================================================================
+    // 7. CHAPTER 06: SECURITY INTERACTIVE SWITCHER
+    // =========================================================================
+    const securitySnippets = {
+      sso: {
+        tag: 'EXEMPLO TÉCNICO · 01 IDENTIDADE',
+        title: 'Payload JWT Curto + SSO Corporativo (OIDC/SAML2)',
+        desc: 'O API Gateway valida MFA/SSO e propaga claims de curta duração (15 min) com revogação imediata via Redis:',
+        code: '{\n  "sub": "usr_8492_camila",\n  "departamento": "JURIDICO",\n  "perfil": "SOLICITANTE_APROVADOR",\n  "nivel_sigilo": 3,\n  "exp": 1796830800\n}'
+      },
+      abac: {
+        tag: 'EXEMPLO TÉCNICO · 02 CONTROLE DE ACESSO',
+        title: 'Isolamento Híbrido RBAC + ABAC (Saúde & Jurídico)',
+        desc: 'Mesmo com papel válido, políticas ABAC bloqueiam leitura de demandas confidenciais fora do contexto autorizado:',
+        code: 'if (demanda.sigilosa && !autorizadoAbac(user, demanda)) {\n  throw new ForbiddenException("Acesso bloqueado pela política ABAC/LGPD.");\n}'
+      },
+      kms: {
+        tag: 'EXEMPLO TÉCNICO · 03 CRIPTOGRAFIA',
+        title: 'TLS 1.3 & Armazenamento Cifrado com AWS KMS',
+        desc: 'Anexos no Amazon S3 utilizam chaves KMS gerenciadas com rotação automática e upload via URLs assinadas:',
+        code: 'await s3.send(new PutObjectCommand({\n  Bucket: "supernova-devflow-anexos",\n  Key: "2026/01/DEV-0101-parecer.pdf",\n  ServerSideEncryption: "aws:kms"\n}));'
+      },
+      lgpd: {
+        tag: 'EXEMPLO TÉCNICO · 04 PRIVACIDADE LGPD',
+        title: 'Mascaramento PII, Hash Encadeado & Retenção WORM',
+        desc: 'Anonimiza CPF/e-mail nos logs de aplicação e grava trilhas de auditoria imutáveis com Object Lock (WORM):',
+        code: '// Log de aplicação: { "cpf": "***.456.***-00", "email": "c***@supernova.com.br" }\n// Auditoria: particionada por mês + hash encadeado + S3 Object Lock (WORM)'
+      }
+    };
+
+    function setSecurityView(key) {
+      const item = securitySnippets[key];
+      document.getElementById('secPanelTag').textContent = item.tag;
+      document.getElementById('secPanelTitle').textContent = item.title;
+      document.getElementById('secPanelDesc').textContent = item.desc;
+      document.getElementById('secPanelCode').textContent = item.code;
+    }
+
+    // =========================================================================
+    // 8. CHAPTER 07: NEON BAR + TRENDLINE CHART
+    // =========================================================================
+    const growthMilestones = [
+      {
+        tag: 'FASE 01 · MÊS 1 (100 – 1.000 USUÁRIOS · PILOTO & FUNDAÇÃO)',
+        title: 'Monólito Modular Stateless + PostgreSQL Multi-AZ (FinOps)',
+        desc: 'Validação inicial com 2 pods API + 1 worker, Redis Single Shard e custo enxuto (~45 req/s), garantindo base ACID e auditoria desde o Dia 1.',
+        latency: '65ms',
+        sla: '99,90%'
+      },
+      {
+        tag: 'FASE 02 · MÊS 2 (1.000 – 15.000 USUÁRIOS · EXPANSÃO DAS ÁREAS)',
+        title: 'Workers SQS Escaláveis + Read Replicas + Redis Cluster',
+        desc: 'Extração do processamento assíncrono de SLA/notificações para filas SQS, réplicas de leitura para consultas/dashboards e cache distribuído (~650 req/s).',
+        latency: '110ms',
+        sla: '99,92%'
+      },
+      {
+        tag: 'FASE 03 · MÊS 4 (15.000 – 30.000 USUÁRIOS · ESCALA NACIONAL)',
+        title: 'Auto-Scaling HPA + Integrações & Triagem Inteligente',
+        desc: 'Escalonamento horizontal elástico nos picos comerciais e de fechamento mensal, com integrações externas e otimização contínua de consultas.',
+        latency: '125ms',
+        sla: '99,95%'
+      },
+      {
+        tag: 'FASE 04 · MÊS 6 (50.000+ USUÁRIOS · ESCALA ENTERPRISE)',
+        title: 'Particionamento Mensal + CQRS / OpenSearch + Edge Cache',
+        desc: 'Auto-scaling no Kubernetes EKS suportando 3.200+ req/s com latência p95 < 145ms, particionamento mensal de audit_logs, leitura CQRS e disponibilidade 99,95%.',
+        latency: '< 145ms',
+        sla: '99,95%'
+      }
+    ];
+
+    function buildNeonGrowthChart() {
+      const barsLayer = document.getElementById('neonBarsLayer');
+      const lineLayer = document.getElementById('neonLineLayer');
+      if (!barsLayer || !lineLayer) return;
+
+      const barValues = [
+        22, 26, 24, 32, 38, 35,
+        46, 54, 62, 58, 72, 84,
+        96, 108, 124, 138, 152, 144,
+        166, 182, 196, 188, 212, 222
+      ];
+
+      const baseY = 265;
+      const startX = 85;
+      const barWidth = 24;
+      const gap = 14;
+
+      let barsHtml = '';
+      const linePoints = [];
+
+      barValues.forEach((h, i) => {
+        const x = startX + i * (barWidth + gap);
+        const y = baseY - h;
+        const phaseIdx = Math.min(3, Math.floor(i / 6));
+
+        let gradId = 'gradPink';
+        if (i >= 6 && i < 12) gradId = 'gradPurple';
+        else if (i >= 12 && i < 18) gradId = 'gradCyan';
+        else if (i >= 18) gradId = 'gradEmerald';
+
+        barsHtml += `
+          <g onclick="selectGrowthMilestone(${phaseIdx})" class="chart-bar-group cursor-pointer" data-phase="${phaseIdx}">
+            <rect x="${x}" y="${y}" width="${barWidth}" height="${h}" rx="4" fill="url(#${gradId})" class="chart-bar-glow" />
+          </g>
+        `;
+
+        if (i % 2 === 0 || i === barValues.length - 1) {
+          linePoints.push({ x: x + barWidth / 2, y: y - 10, phaseIdx });
+        }
+      });
+
+      const phaseMarkers = [
+        { x: 165, label: 'FASE 1 · 100-1K USR' },
+        { x: 395, label: 'FASE 2 · 1K-15K USR' },
+        { x: 625, label: 'FASE 3 · 15K-30K USR' },
+        { x: 865, label: 'FASE 4 · 50K+ USR' }
+      ];
+
+      phaseMarkers.forEach((m, idx) => {
+        barsHtml += `
+          <text onclick="selectGrowthMilestone(${idx})" x="${m.x}" y="295" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" class="cursor-pointer hover:fill-cyan-400">
+            ${m.label}
+          </text>
+        `;
+      });
+
+      barsLayer.innerHTML = barsHtml;
+
+      const polylineStr = linePoints.map(p => `${p.x},${p.y}`).join(' ');
+      let lineHtml = `
+        <polyline points="${polylineStr}" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#whiteLineGlow)" />
+      `;
+
+      linePoints.forEach((p, idx) => {
+        const isLast = idx === linePoints.length - 1;
+        lineHtml += `
+          <circle onclick="selectGrowthMilestone(${p.phaseIdx})" cx="${p.x}" cy="${p.y}" r="${isLast ? 7 : 4.5}" fill="#FFFFFF" stroke="#22D3EE" stroke-width="2.5" class="cursor-pointer" />
+        `;
+      });
+
+      lineLayer.innerHTML = lineHtml;
+      selectGrowthMilestone(3);
+    }
+
+    function selectGrowthMilestone(idx) {
+      const m = growthMilestones[idx];
+      if (!m) return;
+
+      document.getElementById('msTag').textContent = m.tag;
+      document.getElementById('msTitle').textContent = m.title;
+      document.getElementById('msDesc').textContent = m.desc;
+      document.getElementById('msLatency').textContent = m.latency;
+      document.getElementById('msSla').textContent = m.sla;
+
+      document.querySelectorAll('.growth-pill').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'growth-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#5850EC] text-white transition shadow-md'
+          : 'growth-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition';
+      });
+
+      document.querySelectorAll('.chart-bar-group').forEach(g => {
+        const p = parseInt(g.getAttribute('data-phase'), 10);
+        g.classList.toggle('active-bar', p === idx);
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      renderTopNav();
+      renderTicketsUI();
+      document.getElementById('requesterWorkspace')?.classList.add('hidden');
+      document.getElementById('tiWorkspace')?.classList.add('hidden');
+      renderRequirements();
+      buildNeonGrowthChart();
+      drawAllDiagramWires();
+    };
+  </script>
+</body>
+</html>
