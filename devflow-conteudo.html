@@ -414,34 +414,33 @@
         <div class="erd-canvas">
           <svg class="erd-lines" viewBox="0 0 1160 740" aria-label="Relacionamentos entre tabelas">
             <defs><marker id="crowfoot-many" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 4 0 8 M0 4 7 4" fill="none" stroke="#64748b" stroke-width="1"/></marker></defs>
-            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios departamentos" d="M250 92 L475 92"/>
-            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios perfis" d="M250 56 C450 22 710 22 910 56"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios demandas" d="M210 156 C270 212 375 235 475 268"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios perfis" d="M250 69 C450 12 710 12 910 69"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="departamentos usuarios" d="M475 89 L250 89"/>
             <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="departamentos demandas" d="M580 144 L580 230"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status demandas" d="M250 282 L475 282"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="prioridades demandas" d="M910 282 L685 282"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas comentarios" d="M475 322 C410 365 325 395 250 438"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas anexos" d="M580 356 L580 420"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios comentarios" d="M40 105 C14 210 14 355 40 450"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios anexos" d="M250 135 C315 215 335 355 475 455"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios logs_auditoria" d="M40 120 C8 300 18 655 475 675"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas logs_auditoria" d="M685 305 C718 365 718 550 718 655 C718 675 700 675 685 675"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas historico_status" d="M685 322 C765 362 840 398 910 448"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status historico_status" d="M250 315 C345 430 695 455 910 475"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios historico_status" d="M250 48 C520 6 1090 6 1140 180 L1140 455 C1140 480 1130 485 1120 485"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios demandas" d="M221 144 C250 180 350 185 475 248"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status demandas" d="M475 280 L250 280"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="prioridades demandas" d="M685 280 L910 280"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios comentarios" d="M40 107 C4 190 4 360 40 437"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas comentarios" d="M475 342 C440 372 350 405 250 433"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas anexos" d="M580 345 L580 420"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas historico_status" d="M685 342 C750 372 840 410 910 443"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status historico_status" d="M910 466 Q506 392 250 310"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas logs_auditoria" d="M685 325 L740 325 Q770 325 770 355 L770 630 Q770 655 745 655 L685 655"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="logs_auditoria usuarios" d="M475 655 L30 655 Q-12 655 -12 613 L-12 167 Q-12 125 30 125 L40 125"/>
             <g class="erd-cardinality">
               <rect class="erd-card-pill" x="564" y="18" width="32" height="16" rx="8"/><text x="580" y="29" text-anchor="middle">1:1</text>
-              <rect class="erd-card-pill" x="346" y="84" width="32" height="16" rx="8"/><text x="362" y="95" text-anchor="middle">0:N</text>
-              <rect class="erd-card-pill" x="564" y="178" width="32" height="16" rx="8"/><text x="580" y="189" text-anchor="middle">0:N</text>
-              <rect class="erd-card-pill" x="328" y="218" width="32" height="16" rx="8"/><text x="344" y="229" text-anchor="middle">0:N</text>
-              <rect class="erd-card-pill" x="346" y="274" width="32" height="16" rx="8"/><text x="362" y="285" text-anchor="middle">1:1</text>
-              <rect class="erd-card-pill" x="782" y="274" width="32" height="16" rx="8"/><text x="798" y="285" text-anchor="middle">1:1</text>
-              <rect class="erd-card-pill" x="4" y="274" width="32" height="16" rx="8"/><text x="20" y="285" text-anchor="middle">0:N</text>
-              <rect class="erd-card-pill" x="356" y="378" width="32" height="16" rx="8"/><text x="372" y="389" text-anchor="middle">1:N</text>
+              <rect class="erd-card-pill" x="347" y="81" width="32" height="16" rx="8"/><text x="363" y="92" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="564" y="180" width="32" height="16" rx="8"/><text x="580" y="191" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="336" y="190" width="32" height="16" rx="8"/><text x="352" y="201" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="347" y="272" width="32" height="16" rx="8"/><text x="363" y="283" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="784" y="272" width="32" height="16" rx="8"/><text x="800" y="283" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="4" y="271" width="32" height="16" rx="8"/><text x="20" y="282" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="347" y="385" width="32" height="16" rx="8"/><text x="363" y="396" text-anchor="middle">1:N</text>
               <rect class="erd-card-pill" x="564" y="380" width="32" height="16" rx="8"/><text x="580" y="391" text-anchor="middle">0:N</text>
-              <rect class="erd-card-pill" x="782" y="378" width="32" height="16" rx="8"/><text x="798" y="389" text-anchor="middle">0:N</text>
-              <rect class="erd-card-pill" x="504" y="424" width="32" height="16" rx="8"/><text x="520" y="435" text-anchor="middle">1:1</text>
-              <rect class="erd-card-pill" x="634" y="640" width="32" height="16" rx="8"/><text x="650" y="651" text-anchor="middle">1:N</text>
+              <rect class="erd-card-pill" x="784" y="384" width="32" height="16" rx="8"/><text x="800" y="395" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="527" y="382" width="32" height="16" rx="8"/><text x="543" y="393" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="754" y="492" width="32" height="16" rx="8"/><text x="770" y="503" text-anchor="middle">1:N</text>
+              <rect class="erd-card-pill" x="224" y="647" width="32" height="16" rx="8"/><text x="240" y="658" text-anchor="middle">1:1</text>
             </g>
           </svg>
           <button class="erd-node" data-table="usuarios" data-domain="people" style="left:40px;top:40px"><header><i data-lucide="users"></i> usuarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> departamento_id <em>uuid</em></span><span><b>FK</b> perfil_id <em>uuid</em></span><span>email <em>varchar</em></span></div></button>
@@ -453,7 +452,7 @@
           <button class="erd-node" data-table="comentarios" data-domain="work" style="left:40px;top:420px"><header><i data-lucide="message-square"></i> comentarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span><b>FK</b> autor_id <em>uuid</em></span><span>criado_em <em>timestamp</em></span></div></button>
           <button class="erd-node" data-table="anexos" data-domain="work" style="left:475px;top:420px"><header><i data-lucide="paperclip"></i> anexos</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>storage_key <em>varchar</em></span></div></button>
           <button class="erd-node" data-table="historico_status" data-domain="control" style="left:910px;top:420px"><header><i data-lucide="history"></i> historico_status</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span><b>FK</b> status_id <em>int</em></span><span><b>FK</b> alterado_por <em>uuid</em></span><span>alterado_em <em>timestamp</em></span></div></button>
-          <button class="erd-node" data-table="logs_auditoria" data-domain="control" style="left:475px;top:610px"><header><i data-lucide="scroll-text"></i> logs_auditoria</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> usuario_id <em>uuid</em></span><span>evento <em>jsonb</em></span></div></button>
+          <button class="erd-node" data-table="logs_auditoria" data-domain="control" style="left:475px;top:610px"><header><i data-lucide="scroll-text"></i> logs_auditoria</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> usuario_id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>evento <em>jsonb</em></span></div></button>
         </div>
         <div class="erd-legend"><span class="tag"><b style="color:#fbbf24">PK</b> Chave primária</span><span class="tag"><b style="color:#fbbf24">FK</b> Chave estrangeira</span><span class="tag cyan">1:N · pé-de-galinha no lado N</span><span class="tag violet">1:1 · FK exclusiva (UNIQUE)</span></div>
       </div></div>
@@ -688,12 +687,12 @@
         usuarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","departamento_id UUID REFERENCES departamentos(id)","perfil_id UUID REFERENCES perfis(id)","email VARCHAR(254) UNIQUE NOT NULL","nome VARCHAR(160) NOT NULL","senha_hash VARCHAR(255)","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'perfis 1:1 usuarios · departamentos 0:N usuarios · usuarios 0:N demandas'},
         departamentos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(120) NOT NULL UNIQUE","ativo INT NOT NULL DEFAULT 1","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'departamentos 0:N usuarios · departamentos 0:N demandas'},
         perfis:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(80) NOT NULL UNIQUE","permissoes JSONB NOT NULL DEFAULT '{}'::jsonb","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'perfis 1:1 usuarios'},
-        demandas:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","solicitante_id UUID NOT NULL REFERENCES usuarios(id)","status_id INT NOT NULL REFERENCES status(id)","prioridade_id INT NOT NULL REFERENCES prioridades(id)","departamento_id UUID REFERENCES departamentos(id)","titulo VARCHAR(180) NOT NULL","descricao TEXT","dados_extras JSONB","criada_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios · demandas 0:N anexos, historico_status e logs_auditoria'},
+        demandas:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","solicitante_id UUID NOT NULL REFERENCES usuarios(id)","status_id INT NOT NULL REFERENCES status(id)","prioridade_id INT NOT NULL REFERENCES prioridades(id)","departamento_id UUID REFERENCES departamentos(id)","titulo VARCHAR(180) NOT NULL","descricao TEXT","dados_extras JSONB","criada_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios e logs_auditoria · demandas 0:N anexos e historico_status'},
         status:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","ordem INT NOT NULL","ativo INT NOT NULL DEFAULT 1"],relations:'status 1:1 demandas · status 1:1 historico_status'},
         prioridades:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","peso INT NOT NULL","prazo_horas INT NOT NULL"],relations:'prioridades 1:1 demandas'},
         comentarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","autor_id UUID NOT NULL REFERENCES usuarios(id)","corpo TEXT NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios · usuarios 0:N comentarios'},
         anexos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","usuario_id UUID NOT NULL REFERENCES usuarios(id)","storage_key VARCHAR(500) NOT NULL","nome_arquivo VARCHAR(255) NOT NULL","enviado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 0:N anexos · usuarios 0:N anexos'},
-        logs_auditoria:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","usuario_id UUID REFERENCES usuarios(id)","demanda_id UUID REFERENCES demandas(id)","evento JSONB NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'usuarios 1:N logs_auditoria · demandas 1:N logs_auditoria'},
+        logs_auditoria:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","usuario_id UUID REFERENCES usuarios(id)","demanda_id UUID REFERENCES demandas(id)","evento JSONB NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'logs_auditoria 1:1 usuarios · demandas 1:N logs_auditoria'},
         historico_status:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","status_id INT NOT NULL REFERENCES status(id)","alterado_por UUID REFERENCES usuarios(id)","alterado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 0:N historico_status · status 1:1 historico_status · usuarios 0:N historico_status'}
       };
       function highlightTable(name){document.querySelectorAll('.erd-link').forEach(path=>path.classList.toggle('active',path.dataset.rel.split(' ').includes(name)));document.querySelectorAll('.erd-node').forEach(node=>node.classList.toggle('selected',node.dataset.table===name))}
