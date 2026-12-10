@@ -1,667 +1,289 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b19">
-  <meta name="description" content="Apresentação executiva do DevFlow, portal de gestão de demandas de TI da Supernova.">
-  <title>DevFlow · Supernova | Apresentação executiva</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{color-scheme:dark;--bg:#070b19;--panel:#0d1426;--panel2:#111b31;--line:rgba(148,163,184,.16);--muted:#91a0b8;--blue:#3b82f6;--cyan:#22d3ee;--violet:#8b5cf6;--green:#34d399;--ease:cubic-bezier(.2,.8,.2,1)}
-    *{box-sizing:border-box}
-    [hidden]{display:none!important}
-    html,body{height:100%;margin:0}
-    body{overflow:hidden;background:var(--bg);color:#f8fafc;font-family:Inter, sans-serif}
-    button,input,select{font:inherit}
-    button{cursor:pointer}
-    .deck{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 14%,rgba(37,99,235,.12),transparent 35%),radial-gradient(ellipse at 10% 85%,rgba(124,58,237,.1),transparent 36%),var(--bg);animation:deckEnter .6s ease-out both}
-    @keyframes deckEnter{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
-    .slide{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(20px,3.2vw,48px) clamp(20px,5vw,76px) 20px;opacity:0;visibility:hidden;transform:translateX(28px) scale(.99);transition:opacity .42s var(--ease),transform .5s var(--ease),visibility .5s;overflow:hidden}
-    .slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
-    .slide-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;min-height:74px}
-    .brand-lockup{display:flex;align-items:center;gap:10px;flex:none;padding-top:1px;color:#f8fafc}
-    .brand-lockup svg{width:34px;height:34px;flex:none}
-    .brand-lockup .brand-name{font:500 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em}
-    .brand-lockup .brand-divider{height:20px;width:1px;background:#64748b66;margin:0 2px}
-    .brand-lockup .product-name{font:700 12px "Plus Jakarta Sans",sans-serif;color:#cbd5e1}
-    .slide-intro{flex:1;min-width:0}
-    .eyebrow{display:flex;align-items:center;gap:9px;color:#8da5ca;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:20px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:8px}
-    h1,h2,h3,p{margin-top:0}
-    h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif}
-    .slide-title{font-size:clamp(25px,3.2vw,42px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 0;font-weight:750}
-    .slide-subtitle{color:#9baac0;font-size:clamp(12px,1vw,14px);margin:9px 0 0;max-width:680px;line-height:1.55}
-    .timer{display:flex;align-items:center;gap:8px;background:rgba(13,20,38,.85);border:1px solid var(--line);border-radius:13px;padding:7px 9px;white-space:nowrap;box-shadow:0 12px 30px #0002}
-    .timer-face{display:flex;align-items:center;gap:7px;min-width:76px;color:#dce7f8;font:500 13px "DM Mono",monospace}
-    .timer-face i{color:var(--cyan);width:15px;height:15px}
-    .timer button{display:grid;place-items:center;width:30px;height:30px;border:1px solid transparent;background:transparent;color:#9eacc1;border-radius:8px;transition:.2s}
-    .timer button:hover{background:#1b2942;color:white;border-color:#33425b}
-    .timer button svg{width:15px;height:15px}
-    .content{min-height:0;overflow:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#293852 transparent;padding:8px 2px 6px}
-    .content::-webkit-scrollbar{width:6px;height:6px}.content::-webkit-scrollbar-thumb{background:#293852;border-radius:8px}
-    .slide-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 150px 0 0;color:#71819a;font-size:10px}
-    .footer-brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .brand-mark{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 0 18px #3b82f655;color:white}
-    .nav{position:fixed;z-index:30;right:clamp(16px,3vw,42px);bottom:18px;display:flex;align-items:center;gap:9px}
-    .nav button{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#111b2dcc;border:1px solid #293852;color:#dce7f8;backdrop-filter:blur(12px);transition:.2s}
-    .nav button:hover:not(:disabled){background:#1d2c49;border-color:#3b82f6;transform:translateY(-2px)}
-    .nav button:disabled{opacity:.35;cursor:not-allowed}
-    .nav svg{width:17px;height:17px}
-    .progress{position:fixed;z-index:25;left:0;bottom:0;height:3px;background:linear-gradient(135deg,#8B2FC9 0%,#E11D48 50%,#F97316 100%);transition:width .45s var(--ease)}
-    .counter{position:fixed;z-index:30;right:clamp(115px,12vw,165px);bottom:30px;color:#91a0b8;font:11px "DM Mono",monospace;letter-spacing:.08em}
-    .panel{background:linear-gradient(145deg,rgba(17,27,49,.92),rgba(10,16,30,.9));border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0002}
-    .soft{color:#9baac0}
-    .mono{font-family:"DM Mono",monospace}
-    .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid #263853;background:#101b30;border-radius:999px;padding:5px 9px;color:#c5d5ec;font-size:10px;font-weight:600}
-    .tag.blue{border-color:#244b85;background:#102347;color:#93c5fd}.tag.cyan{border-color:#15536a;background:#0d2937;color:#67e8f9}.tag.violet{border-color:#49357e;background:#21183d;color:#c4b5fd}.tag.green{border-color:#17634d;background:#0d2b24;color:#6ee7b7}
-    .glow-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
-    @keyframes pulse{50%{opacity:.45;box-shadow:0 0 4px var(--cyan)}}
-    .cover-grid{height:100%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,6vw,90px)}
-    .cover-title{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.07em;margin:18px 0 14px}
-    .cover-title span{background:linear-gradient(100deg,#8B2FC9 4%,#E11D48 52%,#F97316 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .cover-copy{max-width:560px;color:#aab8cd;font-size:clamp(14px,1.35vw,17px);line-height:1.65}
-    .cover-visual{position:relative;min-height:390px;display:grid;place-items:center}
-    .orbit{position:absolute;border:1px solid rgba(96,165,250,.15);border-radius:50%;animation:spin 24s linear infinite}
-    .orbit.one{width:min(35vw,390px);height:min(35vw,390px)}.orbit.two{width:min(27vw,300px);height:min(27vw,300px);animation-direction:reverse;animation-duration:19s;border-color:#a78bfa22}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);top:18%;left:10%}
-    .orbit:after{background:var(--violet);box-shadow:0 0 18px var(--violet);top:75%;left:83%}
-    .core{position:relative;z-index:2;width:150px;height:150px;display:grid;place-items:center;border:1px solid #3b82f677;border-radius:36px;background:linear-gradient(145deg,#10264a,#171537);box-shadow:0 0 90px #2563eb33,inset 0 0 30px #60a5fa12;transform:rotate(-8deg)}
-    .core-inner{transform:rotate(8deg);text-align:center}.core-inner svg{width:44px;height:44px;color:#67e8f9;margin-bottom:8px}
-    .float-node{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #263852;border-radius:13px;background:#0c1425ed;box-shadow:0 12px 28px #0005;font-size:11px;color:#d4deed}
-    .float-node svg{width:17px;height:17px;color:#67e8f9}.float-node.n1{top:12%;left:2%}.float-node.n2{right:1%;top:26%}.float-node.n3{bottom:13%;left:10%}.float-node.n4{bottom:17%;right:5%}
-    .compare{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;gap:14px;margin-top:22px}
-    .compare-card{padding:18px 20px;min-height:122px}.compare-card h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px}.compare-card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;color:#9eacc1;font-size:12px}
-    .compare-card li{display:flex;gap:8px;align-items:center}.compare-card li svg{width:14px;height:14px;flex:none}
-    .compare-arrow{display:grid;place-items:center;color:#67e8f9}.compare-arrow svg{width:23px}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;height:100%}
-    .requirements-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;padding-bottom:8px}
-    .req-panel{padding:18px}.req-panel h3{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 7px}.req-panel h3 svg{width:19px;height:19px;color:#67e8f9;flex:none}
-    .req-intro{font-size:10px;line-height:1.5;color:#91a0b8;margin:0 0 11px}
-    .req-list{display:grid;gap:7px}.req-row{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 11px;border:1px solid #1d2b42;background:#0a1221;border-radius:11px;text-align:left;color:inherit;transition:.2s}
-    button.req-row:hover,button.req-row:focus-visible{border-color:#e11d48;transform:translateY(-1px);outline:2px solid #e11d4866;outline-offset:1px}
-    .req-num{flex:none;color:#67e8f9;font:10px "DM Mono",monospace;padding-top:2px}.req-row strong{display:block;color:#e5edf8;font-size:11px;margin-bottom:3px}.req-row p{margin:0;color:#91a0b8;font-size:10px;line-height:1.45}
-    .req-row .req-open{display:block;margin-top:5px;color:#8aa2c1;font-size:9px}
-    .auth-callout{margin-top:13px;padding:12px 14px;border:1px solid #3a3670;border-radius:13px;background:linear-gradient(110deg,#161938,#11192b)}
-    .auth-callout h4{font-size:11px;color:#c4b5fd;margin:0 0 5px;display:flex;align-items:center;gap:7px}.auth-callout p{font-size:10px;color:#a6b0c5;line-height:1.5;margin:0}
-    .arch-diagram{height:100%;min-height:530px;padding:18px 16px;overflow:auto;background:radial-gradient(ellipse at 48% 45%,#35204c66,transparent 62%),linear-gradient(145deg,#10121b,#090a0f)}
-    .arch-map{position:relative;width:100%;min-width:1000px;min-height:465px;margin:0 auto}
-    .arch-grid{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.05fr 1.15fr 1.2fr;gap:clamp(24px,3vw,48px);min-width:1000px;min-height:465px;align-items:stretch}
-    .arch-layer{position:relative;display:flex;flex-direction:column;gap:13px;min-width:0;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:17px;background:linear-gradient(155deg,rgba(18,21,33,.93),rgba(10,13,22,.86));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 30px #0003}
-    .frontend-layer{border-color:#8b5cf655}.gateway-layer{border-color:#60a5fa55}.services-layer{border-color:#a78bfa55}.data-layer{border-color:#22d3ee55}
-    .arch-layer-heading{display:flex;align-items:center;gap:9px;min-height:43px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}
-    .arch-layer-heading>span{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:8px;background:#8b5cf622;color:#d8b4fe;font:10px "DM Mono",monospace}
-    .gateway-layer .arch-layer-heading>span{background:#60a5fa22;color:#93c5fd}.services-layer .arch-layer-heading>span{background:#a78bfa22;color:#c4b5fd}.data-layer .arch-layer-heading>span{background:#22d3ee22;color:#67e8f9}
-    .arch-layer-heading strong{display:block;color:#f8fafc;font-size:11px;line-height:1.3}.arch-layer-heading small{display:block;margin-top:3px;color:#91a0b8;font-size:8px;line-height:1.35}
-    .arch-grid .arch-component{position:relative;inset:auto;z-index:2;display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:5px 8px;width:100%;min-width:0;min-height:84px;height:auto;margin:0;padding:11px;border:1px solid #3b4b64;border-radius:13px;background:linear-gradient(145deg,#172238,#101827);color:#e5edf8;text-align:left;box-shadow:0 9px 22px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
-    .frontend-layer .arch-component,.gateway-layer .arch-component{margin:auto 0}
-    .arch-grid .arch-component:hover,.arch-grid .arch-component:focus-visible{z-index:3;transform:translateY(-2px);border-color:#c084fc;box-shadow:0 0 20px #8b5cf644;outline:none}
-    .arch-grid .arch-component>svg{grid-column:1;grid-row:1;width:17px;height:17px;color:#c4b5fd}
-    .arch-grid .arch-component strong{grid-column:2;color:#fff;font-size:10px;line-height:1.4}
-    .arch-grid .arch-component span,.arch-grid .arch-component small{grid-column:2;color:#aebbd0;font-size:8px;line-height:1.45}
-    .frontend-component{border-color:#8b5cf6aa!important;background:linear-gradient(145deg,#2c1f46,#151a2a)!important}
-    .gateway-component{border-color:#3b82f688!important}
-    .service-component{border-color:#8b5cf688!important;background:linear-gradient(145deg,#211b38,#121827)!important}
-    .async-component,.cache-component,.data-component{border-color:#22d3ee77!important;background:linear-gradient(145deg,#12303a,#131b28)!important}
-    .arch-wires{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-    .arch-edge{fill:none;stroke:#a78bfa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 7;animation:archFlow 2.2s linear infinite;opacity:.9}
-    .arch-edge:nth-of-type(even){stroke:#22d3ee;animation-duration:2.8s}
-    @keyframes archFlow{to{stroke-dashoffset:-24}}
-    .arch-particle{fill:#fff;filter:drop-shadow(0 0 5px #c084fc)}
-    .arch-wire-labels{position:absolute;z-index:3;inset:0;pointer-events:none}
-    .arch-wire-label{position:absolute;transform:translate(-50%,-50%);padding:4px 7px;border:1px solid rgba(192,132,252,.35);border-radius:999px;background:#090a0f;color:#e9d5ff;font:8px "DM Mono",monospace;white-space:nowrap;box-shadow:0 3px 12px #0008}
-    .arch-legend{display:flex;align-items:center;flex-wrap:wrap;gap:11px 20px;padding:12px 14px;color:#cbd5e1;font-size:10px}
-    .arch-legend>span{display:inline-flex;align-items:center;gap:6px}
-    .legend-line{display:inline-block;width:23px;border-top:2px solid #60a5fa}
-    .legend-line.async-line{border-top:2px dashed #a78bfa}.legend-line.live-line{border-top:2px dashed #67e8f9}
-    .erd-shell{height:100%;min-height:455px;overflow:auto;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,#13203a77,transparent 70%),#091120;border:1px solid var(--line)}
-    .erd-canvas{position:relative;width:1000px;height:490px;margin:0 auto}
-    .erd-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-    .erd-link{fill:none;stroke:#354760;stroke-width:2;transition:.22s}.erd-link.active{stroke:#22d3ee;stroke-width:3;filter:drop-shadow(0 0 5px #22d3ee)}
-    .erd-cardinality{font:10px "DM Mono",monospace;fill:#9baac0;pointer-events:none}
-    .erd-node{position:absolute;width:166px;min-height:100px;border-radius:12px;overflow:hidden;border:1px solid #2b3a51;background:#0d1729;box-shadow:0 10px 28px #0003;transition:.2s;cursor:pointer;text-align:left;padding:0;color:#dce7f5}
-    .erd-node:hover,.erd-node.selected{border-color:#22d3ee;transform:translateY(-3px);box-shadow:0 0 23px #22d3ee25}
-    .erd-node header{display:flex;align-items:center;gap:7px;padding:7px 9px;background:linear-gradient(90deg,#1d3b68,#192d4c);font-size:10px;font-weight:700}
-    .erd-node header svg{width:13px;height:13px;color:#7dd3fc}.erd-fields{display:grid;gap:3px;padding:6px 9px;font:8px "DM Mono",monospace;color:#93a4bc}
-    .erd-fields span{display:flex;justify-content:space-between;gap:5px}.erd-fields b{font-size:7px;color:#fbbf24}
-    .erd-node[data-domain="people"] header{background:linear-gradient(90deg,#174b58,#163445)}.erd-node[data-domain="work"] header{background:linear-gradient(90deg,#49357b,#2c2552)}.erd-node[data-domain="control"] header{background:linear-gradient(90deg,#65421d,#44301c)}
-    .erd-legend{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line)}
-    .erd-note{font-size:10px;color:#8192a9;padding:9px 12px 0}
-    .governance-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;height:100%}
-    .sprint-panel,.git-panel{padding:18px}.sprint-panel h3,.git-panel h3{font-size:14px;margin:0 0 14px}
-    .sprint-loop{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:relative;margin:20px 0}
-    .sprint-step{min-height:76px;border:1px solid #273650;background:#0b1424;border-radius:12px;padding:10px 7px;text-align:center;position:relative}
-    .sprint-step svg{width:17px;height:17px;color:#67e8f9;margin-bottom:6px}.sprint-step strong{display:block;font-size:9px}.sprint-step:after{content:"›";position:absolute;right:-8px;top:24px;color:#5b7ca9;font-size:16px;z-index:2}.sprint-step:last-child:after{display:none}
-    .delivery-loop{border-top:1px solid #263650;padding-top:14px;display:grid;gap:9px}
-    .delivery-item{display:flex;align-items:center;gap:10px;font-size:10px;color:#afbdd0}.delivery-item svg{width:15px;height:15px;color:#a78bfa;flex:none}
-    .gitflow{display:grid;gap:12px}
-    .branch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .branch{padding:8px 11px;background:#0b1424;border:1px solid #293852;border-radius:10px;font:10px "DM Mono",monospace;color:#cbd5e1}
-    .branch.feature{border-color:#1d5b70;color:#67e8f9}.branch.review{border-color:#63521b;color:#fde68a}.branch.deploy{border-color:#3e3675;color:#c4b5fd}.branch.prod{border-color:#17634d;color:#6ee7b7}
-    .branch-arrow{position:relative;color:#667994;font-size:14px}.branch-arrow:after{content:"";position:absolute;left:2px;top:50%;width:4px;height:4px;border-radius:50%;background:#c084fc;box-shadow:0 0 9px #c084fc;animation:branchCommit 1.4s ease-in-out infinite}.gate-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:5px}
-    .gate{padding:10px;border:1px solid #25334b;background:#0b1424;border-radius:11px}.gate strong{display:block;font-size:10px;color:#dce7f5;margin-bottom:4px}.gate span{font-size:9px;color:#91a0b8;line-height:1.4}
-    @keyframes branchCommit{0%{transform:translateX(-4px) scale(.7);opacity:.4}50%{opacity:1}100%{transform:translateX(10px) scale(1.25);opacity:.25}}
-    .governance-change-note{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 10px;border:1px solid rgba(148,163,184,.16);border-radius:10px;background:#0a1221;color:#aebbd0;font-size:8px;line-height:1.45}.governance-change-note svg{width:14px;height:14px;flex:none;color:#c084fc}.governance-change-note strong{color:#f8fafc}
-    .cicd-panel{padding:22px 18px;overflow:hidden}
-    .pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative;margin:20px 0 18px}
-    .pipeline:before{content:"";position:absolute;height:2px;left:5%;right:5%;top:25px;background:linear-gradient(90deg,#2563eb,#22d3ee,#7c3aed,#34d399);opacity:.48}
-    .pipe-step{position:relative;z-index:1;text-align:center}
-    .pipe-icon{width:50px;height:50px;margin:0 auto 10px;border-radius:15px;border:1px solid #31425e;background:#101c32;display:grid;place-items:center;color:#67e8f9;box-shadow:0 0 22px #2563eb20}
-    .pipe-icon svg{width:20px;height:20px}.pipe-step strong{display:block;font-size:10px;line-height:1.4}.pipe-step small{display:block;color:#8292a9;font-size:9px;line-height:1.4;margin-top:5px}
-    .pipe-pulse{position:absolute;z-index:2;top:21px;left:5%;width:10px;height:10px;border-radius:50%;background:#a5f3fc;box-shadow:0 0 15px #22d3ee;animation:travel 4s linear infinite}
-    @keyframes travel{to{left:94%}}
-    .demo-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-    .action-btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:10px 15px;border:1px solid #334662;background:#14213a;color:#e5edf8;font-size:11px;font-weight:700;transition:.2s}
-    .action-btn:hover{transform:translateY(-2px);border-color:#fb7185}.action-btn.primary{background:linear-gradient(135deg,#8B2FC9 0%,#E11D48 55%,#F97316 100%);border:0;color:white;box-shadow:0 6px 20px #e11d4833}.action-btn.danger{background:#301821;border-color:#723044;color:#fda4af}
-    .pipeline-status{text-align:center;min-height:18px;margin:11px 0 0;color:#9baac0;font-size:11px}
-    .security-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-    .security-card{padding:16px 14px;min-height:200px;transition:.2s}.security-card:hover{transform:translateY(-3px);border-color:#38557e}
-    .security-card .sec-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid #294269;background:#10203a;border-radius:12px;color:#67e8f9;margin-bottom:17px}
-    .security-card svg{width:18px;height:18px}.security-card h3{font-size:13px;margin:0 0 8px}.security-card p{color:#9baac0;font-size:10px;line-height:1.55;margin:0}
-    .privacy-strip{margin-top:15px;padding:14px 16px;display:flex;align-items:center;gap:13px}.privacy-strip svg{color:#a78bfa;width:20px;flex:none}.privacy-strip strong{font-size:11px}.privacy-strip p{font-size:10px;color:#9baac0;margin:3px 0 0}
-    .security-example{display:grid;grid-template-columns:.75fr 1fr 1.15fr;align-items:stretch;gap:12px;margin-top:14px;padding:13px 15px}
-    .security-example-intro{display:flex;align-items:center;gap:10px}.security-example-intro>svg{width:25px;height:25px;flex:none;color:#c084fc}.security-example-intro strong{font-size:10px}.security-example-intro p{font-size:8px;line-height:1.45;color:#9baac0}
-    .security-example-code{display:grid;align-content:center;gap:5px;padding:8px 10px;border:1px solid rgba(148,163,184,.15);border-radius:10px;background:#090d17;min-width:0}
-    .security-example-code small{color:#a78bfa;font:7px "DM Mono",monospace;letter-spacing:.08em}.security-example-code code{color:#cbd5e1;font:8px/1.45 "DM Mono",monospace;overflow-wrap:anywhere}
-    .roadmap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
-    .roadmap-line{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;padding-top:18px}
-    .roadmap-line:before{content:"";position:absolute;left:8%;right:8%;top:29px;height:2px;background:linear-gradient(90deg,#2563eb,#7c3aed,#22d3ee)}
-    .quarter{position:relative;padding-top:32px}.quarter:before{content:"";position:absolute;width:12px;height:12px;top:5px;left:15px;border-radius:50%;background:#67e8f9;box-shadow:0 0 13px #22d3ee}
-    .quarter-card{padding:14px;min-height:155px;transition:border-color .2s,box-shadow .2s,transform .2s}.quarter-card .q{font:11px "DM Mono",monospace;color:#67e8f9}.quarter-card h3{font-size:13px;margin:8px 0}.quarter-card p{font-size:10px;line-height:1.55;color:#9baac0;margin:0}
-    .quarter-card.phase-active{border-color:#c084fc;box-shadow:0 0 25px #8b5cf644, inset 0 0 20px #8b5cf611;transform:translateY(-3px)}
-    .scale-panel{padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.scale-panel h3{font-size:13px;margin:0}
-    .scale-track{height:8px;border-radius:10px;background:#1a2840;overflow:hidden;margin:12px 0 14px}.scale-track span{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2563eb,#22d3ee,#8b5cf6);transform-origin:left;animation:grow 1.7s var(--ease) both}
-    @keyframes grow{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
-    .scale-list{display:grid;gap:9px}.scale-list div{display:flex;gap:8px;align-items:center;color:#aebbd0;font-size:10px}.scale-list svg{width:14px;height:14px;color:#67e8f9;flex:none}
-    .demo-launch{max-width:1120px;width:100%;height:100%;min-height:320px;margin:auto;display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,5vw,68px);padding:clamp(22px,4vw,56px);overflow:hidden}
-    .demo-visual{position:relative;display:grid;place-items:center;min-height:310px;isolation:isolate}
-    .demo-orbit{position:absolute;border:1px solid rgba(148,163,184,.2);border-radius:50%;animation:demoOrbit 18s linear infinite}
-    .demo-orbit-one{width:min(27vw,300px);height:min(27vw,300px);border-style:dashed}.demo-orbit-two{width:min(20vw,220px);height:min(20vw,220px);animation-direction:reverse;animation-duration:24s}
-    @keyframes demoOrbit{to{transform:rotate(360deg)}}
-    .demo-visual-core{width:102px;height:102px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:30px;background:linear-gradient(135deg,#8B2FC9,#E11D48 58%,#F97316);box-shadow:0 20px 70px rgba(225,29,72,.25);color:#fff}.demo-visual-core svg{width:42px;height:42px}
-    .demo-visual-node{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(148,163,184,.22);border-radius:13px;background:#111827;color:#e2e8f0;font-size:11px;box-shadow:0 12px 32px #0005}.demo-visual-node svg{width:16px;height:16px;color:#c084fc}
-    .demo-node-user{top:12%;left:0}.demo-node-ti{right:0;bottom:13%}.demo-node-ti svg{color:#67e8f9}
-    .demo-signal{position:absolute;width:8px;height:8px;border-radius:50%;background:#fb923c;box-shadow:0 0 16px #f97316;animation:demoSignal 2s ease-in-out infinite alternate}.demo-signal-one{top:29%;right:22%}.demo-signal-two{bottom:27%;left:18%;animation-delay:.7s;background:#c084fc;box-shadow:0 0 16px #8b5cf6}
-    @keyframes demoSignal{to{transform:translate(12px,-12px) scale(1.5);opacity:.55}}
-    .demo-launch-copy{max-width:590px}.demo-launch-copy h3{margin:18px 0 12px;font-size:clamp(27px,3vw,42px);line-height:1.13;letter-spacing:-.045em}.demo-launch-copy h3 span{color:#f9a8d4}.demo-launch-copy p{max-width:560px;color:#aebbd0;font-size:13px;line-height:1.7}
-    .demo-flow-pills{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.demo-flow-pills span{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(148,163,184,.18);border-radius:11px;background:rgba(15,23,42,.65);color:#e2e8f0;font-size:11px}.demo-flow-pills span svg{width:15px;height:15px;color:#c084fc}.demo-flow-arrow{width:15px;height:15px;color:#94a3b8}
-    .demo-start-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:13px;background:linear-gradient(110deg,#8B2FC9,#E11D48 55%,#F97316);color:white;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 12px 32px rgba(225,29,72,.22);transition:transform .2s,box-shadow .2s}.demo-start-button:hover{transform:translateY(-2px);box-shadow:0 17px 38px rgba(225,29,72,.32)}.demo-start-button svg{width:16px;height:16px}
-    .demo-launch-hint{display:block;margin-top:12px;color:#8192a9;font-size:10px;line-height:1.5}.deck.is-leaving{opacity:0;transform:scale(.99);filter:blur(8px);transition:opacity .42s ease,transform .42s ease,filter .42s ease;pointer-events:none}
-    .toast{position:fixed;z-index:80;left:50%;bottom:82px;transform:translate(-50%,15px);opacity:0;pointer-events:none;border:1px solid #334662;border-radius:12px;padding:11px 16px;background:#111b2d;color:#e5edf8;font-size:11px;box-shadow:0 15px 40px #0008;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-    .drawer-backdrop{position:fixed;inset:0;z-index:60;background:#02061799;backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s}
-    .drawer{position:fixed;z-index:61;right:0;top:0;height:100dvh;width:min(460px,92vw);padding:26px;background:#0d1426;border-left:1px solid #293852;transform:translateX(105%);transition:transform .35s var(--ease);overflow:auto}
-    .drawer.open{transform:translateX(0)}.drawer-backdrop.open{opacity:1;visibility:visible}
-    .drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.drawer-head h2{font-size:18px;margin:0}.close-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid #293852;background:#111b2d;color:#dce7f5;border-radius:10px}.drawer-content{color:#aebbd0;font-size:12px;line-height:1.65}.drawer-content pre{white-space:pre-wrap;overflow:auto;background:#070c17;border:1px solid #25334b;padding:15px;border-radius:12px;color:#b7d5ff;font:10px/1.6 "DM Mono",monospace}
-    .toast.success{border-color:#17634d}.toast.error{border-color:#723044}
-    .slide[data-theme="dark"]{background:radial-gradient(ellipse at 75% 14%,rgba(37,99,235,.12),transparent 35%),radial-gradient(ellipse at 10% 85%,rgba(124,58,237,.1),transparent 36%),linear-gradient(135deg,#090A0F,#12141D);color:#f8fafc}
-    .slide[data-theme="light"]{background:radial-gradient(ellipse at 100% 0%,rgba(225,29,72,.035),transparent 32%),linear-gradient(145deg,#fff,#F8FAFC);color:#0F172A}
-    .slide[data-theme="light"] .brand-lockup{color:#0F172A}
-    .slide[data-theme="light"] .brand-lockup .product-name{color:#475569}
-    .slide[data-theme="light"] .brand-lockup .brand-divider{background:#94a3b866}
-    .slide[data-theme="light"] .eyebrow{color:#64748b}
-    .slide[data-theme="light"] .slide-title{color:#0F172A}
-    .slide[data-theme="light"] .slide-subtitle,.slide[data-theme="light"] .soft{color:#64748b}
-    .slide[data-theme="light"] .slide-footer{color:#64748b}
-    .slide[data-theme="light"] .panel{background:linear-gradient(145deg,#fff,#f8fafc);border-color:#e2e8f0;box-shadow:0 14px 40px rgba(15,23,42,.06)}
-    .slide[data-theme="light"] .tag{background:#fff;border-color:#cbd5e1;color:#334155}
-    .slide[data-theme="light"] .tag.blue{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
-    .slide[data-theme="light"] .tag.cyan{background:#ecfeff;border-color:#a5f3fc;color:#0e7490}
-    .slide[data-theme="light"] .tag.violet{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
-    .slide[data-theme="light"] .tag.green{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-    .slide[data-theme="light"] .timer{background:#fff;border-color:#e2e8f0;box-shadow:0 8px 22px #0f172a0b}
-    .slide[data-theme="light"] .timer-face{color:#0f172a}
-    .slide[data-theme="light"] .timer button{color:#475569}
-    .slide[data-theme="light"] .timer button:hover{background:#f1f5f9;color:#0f172a;border-color:#cbd5e1}
-    .slide[data-theme="light"] .req-row,.slide[data-theme="light"] .sprint-step,.slide[data-theme="light"] .delivery-item,.slide[data-theme="light"] .branch,.slide[data-theme="light"] .gate,.slide[data-theme="light"] .quarter-card,.slide[data-theme="light"] .scale-list div{background:#fff;border-color:#e2e8f0}
-    .slide[data-theme="light"] .req-row strong{color:#0f172a}.slide[data-theme="light"] .req-row p,.slide[data-theme="light"] .req-intro{color:#64748b}
-    .slide[data-theme="light"] .req-num{color:#be123c}
-    .slide[data-theme="light"] .req-row strong,.slide[data-theme="light"] .sprint-panel h3,.slide[data-theme="light"] .git-panel h3,.slide[data-theme="light"] .gate strong,.slide[data-theme="light"] .quarter-card h3,.slide[data-theme="light"] .scale-panel h3{color:#0f172a}
-    .slide[data-theme="light"] .req-row p,.slide[data-theme="light"] .auth-callout p,.slide[data-theme="light"] .gate span,.slide[data-theme="light"] .delivery-item,.slide[data-theme="light"] .quarter-card p,.slide[data-theme="light"] .scale-list div{color:#64748b}
-    .slide[data-theme="light"] .auth-callout{background:linear-gradient(110deg,#faf5ff,#fff);border-color:#e9d5ff}
-    .slide[data-theme="light"] .auth-callout h4{color:#7e22ce}
-    .slide[data-theme="light"] .sprint-step strong{color:#334155}
-    .slide[data-theme="light"] .branch{color:#334155}
-    .slide[data-theme="light"] .branch.feature{background:#ecfeff;border-color:#a5f3fc;color:#0e7490}
-    .slide[data-theme="light"] .branch.review{background:#fffbeb;border-color:#fde68a;color:#a16207}
-    .slide[data-theme="light"] .branch.deploy{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
-    .slide[data-theme="light"] .branch.prod{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-    .slide[data-theme="light"] .branch-arrow{color:#64748b}
-    .slide[data-theme="light"] .erd-shell{background:radial-gradient(ellipse at 50% 50%,#e0e7ff66,transparent 70%),#f8fafc;border-color:#e2e8f0}
-    .slide[data-theme="light"] .erd-link{stroke:#94a3b8}
-    .slide[data-theme="light"] .erd-link.active{stroke:#0891b2}
-    .slide[data-theme="light"] .erd-cardinality{fill:#475569}
-    .slide[data-theme="light"] .erd-node{background:#fff;border-color:#cbd5e1;box-shadow:0 7px 20px #0f172a0b;color:#0f172a}
-    .slide[data-theme="light"] .erd-node header{color:#fff}
-    .slide[data-theme="light"] .erd-fields{color:#475569}
-    .slide[data-theme="light"] .erd-note{color:#64748b}
-    .slide[data-theme="light"] .security-card .sec-icon{background:#fff;border-color:#cbd5e1;color:#be123c}
-    .slide[data-theme="light"] .security-card h3{color:#0f172a}
-    .slide[data-theme="light"] .security-card p,.slide[data-theme="light"] .privacy-strip p{color:#64748b}
-    .slide[data-theme="light"] .privacy-strip strong{color:#0f172a}
-    .slide[data-theme="light"] .scale-count span{color:#64748b}
-    .slide[data-theme="light"] .quarter-card .q{color:#be123c}
-    .slide[data-theme="light"] .phase-title strong{color:#0f172a}
-    .slide[data-theme="light"] .phase-title span{color:#64748b}
-    .slide[data-theme="light"] .scale-indicators div{background:#fff;border-color:#e2e8f0}
-    .slide[data-theme="light"] .scale-indicators small{color:#64748b}
-    .slide[data-theme="light"] .scale-indicators strong{color:#0f172a}
-    .slide[data-theme="light"] .growth-phases button{background:#fff;border-color:#e2e8f0;color:#475569}
-    .slide[data-theme="light"] .growth-phases button.active{background:#f5f3ff;border-color:#c084fc;color:#6d28d9}
-    .slide[data-theme="light"] .growth-phases small{color:#64748b}
-    .slide[data-theme="light"] .security-example-code{background:#090d17}
-    .brand-mark{background:linear-gradient(135deg,#8B2FC9 0%,#E11D48 50%,#F97316 100%);box-shadow:0 0 18px #e11d4844}
-    @media(max-width:900px){.brand-lockup{gap:7px}.brand-lockup .brand-name{font-size:15px}.brand-lockup svg{width:30px;height:30px}}
-    @media(max-width:900px){.architecture{grid-template-columns:1fr;min-height:0}.arch-canvas{min-height:360px}.arch-side{display:none}.security-grid{grid-template-columns:repeat(3,1fr)}.roadmap{grid-template-columns:1fr}.scale-panel{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.scale-panel h3{grid-column:1/-1}.scale-count{margin:5px 0}.scale-track{align-self:center}.scale-list{grid-column:1/-1;grid-template-columns:1fr 1fr}.demo-layout{grid-template-columns:220px minmax(0,1fr)}}
-    @media(max-width:650px){body{overflow:hidden}.slide{padding:16px 16px 16px;grid-template-rows:auto minmax(0,1fr) auto}.slide-header{min-height:72px;gap:8px}.brand-lockup{gap:5px}.brand-lockup svg{width:25px;height:25px}.brand-lockup .brand-name{font-size:12px}.brand-lockup .brand-divider{height:16px;margin:0}.brand-lockup .product-name{font-size:10px}.eyebrow{font-size:8px}.slide-title{font-size:25px}.slide-subtitle{font-size:11px}.timer{gap:2px;padding:5px}.timer-face{min-width:62px;font-size:11px}.timer button{width:27px;height:27px}.content{padding-top:2px}.slide-footer{font-size:9px;padding-right:98px}.nav{right:12px;bottom:12px;gap:5px}.nav button{width:34px;height:34px;border-radius:11px}.counter{right:94px;bottom:24px;font-size:9px}.cover-grid{grid-template-columns:1fr;align-content:center;gap:4px}.cover-title{font-size:clamp(44px,14vw,68px);margin:12px 0}.cover-copy{font-size:13px}.cover-visual{min-height:210px}.orbit.one{width:205px;height:205px}.orbit.two{width:155px;height:155px}.core{width:95px;height:95px;border-radius:25px}.core-inner svg{width:30px;height:30px}.float-node{font-size:8px;padding:7px 9px}.float-node svg{width:14px;height:14px}.float-node.n1{top:2%;left:0}.float-node.n2{right:0;top:18%}.float-node.n3{bottom:1%;left:2%}.float-node.n4{bottom:3%;right:0}.compare{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:5px;margin-top:6px}.compare-card{min-width:0;padding:11px 9px;min-height:110px}.compare-card h3{font-size:8px}.compare-card ul{font-size:8px;gap:5px}.compare-card li svg{width:11px}.two-col{grid-template-columns:1fr;gap:10px;height:auto}.requirements-layout{grid-template-columns:1fr;gap:9px}.req-panel{padding:13px}.req-panel h3{font-size:13px;margin-bottom:7px}.req-list{gap:6px}.req-row{padding:8px}.req-row strong{font-size:10px}.req-row p{font-size:9px}.req-intro{font-size:9px;margin-bottom:7px}.auth-callout{padding:9px;margin-top:8px}.architecture{display:block}.arch-canvas{min-height:440px;padding:8px}.arch-lanes{gap:7px}.arch-lane{padding:8px}.arch-lane h3{font-size:8px}.arch-node{padding:8px}.arch-node .node-head{font-size:9px;gap:5px}.arch-node svg{width:14px}.arch-node small{font-size:8px;padding-left:19px}.arch-flow{display:none}.erd-shell{min-height:440px}.governance-grid{grid-template-columns:1fr;height:auto;gap:10px}.sprint-panel,.git-panel{padding:12px}.sprint-panel h3,.git-panel h3{font-size:12px;margin-bottom:8px}.sprint-loop{gap:4px;margin:10px 0}.sprint-step{padding:7px 3px;min-height:64px}.sprint-step strong{font-size:7px}.sprint-step svg{width:14px;height:14px}.sprint-step:after{right:-6px;top:20px}.delivery-loop{padding-top:9px;gap:6px}.delivery-item{font-size:8px}.branch{font-size:8px;padding:6px 7px}.gate-row{gap:5px}.gate{padding:7px}.gate strong{font-size:8px}.gate span{font-size:7px}.cicd-panel{padding:15px 10px}.pipeline{grid-template-columns:repeat(3,1fr);row-gap:15px;margin:10px 0}.pipeline:before,.pipe-pulse{display:none}.pipe-icon{width:40px;height:40px;margin-bottom:5px}.pipe-step strong{font-size:8px}.pipe-step small{font-size:7px}.action-btn{font-size:9px;padding:8px 10px}.security-grid{grid-template-columns:repeat(2,1fr);gap:7px}.security-card{min-height:145px;padding:11px}.security-card .sec-icon{width:30px;height:30px;margin-bottom:10px}.security-card h3{font-size:10px}.security-card p{font-size:8px}.privacy-strip{padding:10px;margin-top:9px}.privacy-strip strong{font-size:9px}.privacy-strip p{font-size:8px}.roadmap{gap:9px}.roadmap-line{gap:6px;padding-top:14px}.quarter{padding-top:23px}.quarter:before{top:3px;left:10px;width:10px;height:10px}.roadmap-line:before{top:16px}.quarter-card{padding:9px;min-height:130px}.quarter-card h3{font-size:10px;margin:5px 0}.quarter-card p{font-size:8px}.quarter-card .q{font-size:9px}.scale-panel{padding:12px;display:block}.scale-panel h3{font-size:12px}.scale-count{margin:8px 0}.scale-count strong{font-size:28px}.scale-list{grid-template-columns:1fr 1fr;gap:6px}.scale-list div{font-size:8px}.demo-layout{grid-template-columns:1fr;height:auto;min-height:0;gap:8px}.demo-login{padding:12px;gap:8px}.demo-login h3{font-size:12px}.demo-login p{font-size:9px}.demo-note{display:none!important}.demo-form{grid-template-columns:1fr 1fr;align-items:end}.demo-form label{font-size:8px}.demo-form input,.demo-form select{padding:7px;font-size:9px}.demo-form .action-btn{grid-column:1/-1}.demo-app{padding:10px;min-height:270px;gap:8px}.app-top h3{font-size:11px}.app-top p{font-size:8px}.app-user{font-size:8px;padding:6px}.metric{padding:7px}.metric small{font-size:7px}.metric strong{font-size:12px}.board{gap:4px}.board-col{padding:4px}.board-col h4{font-size:6px}.ticket{padding:5px}.ticket strong{font-size:7px}.ticket small{font-size:6px}}
-    @media(max-width:650px){.slide-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand timer" "intro intro";align-items:start;min-height:0}.slide-header .brand-lockup{grid-area:brand}.slide-header .slide-intro{grid-area:intro;padding-top:8px}.slide-header .timer{grid-area:timer}.requester-form{grid-template-columns:1fr}.requester-form .action-btn{grid-column:auto}.requester-welcome{padding:10px}.requester-ticket{padding:8px}.demo-view-toggle button{font-size:8px;padding:7px 4px}}
-    @media(max-height:620px) and (min-width:651px){.slide{padding-top:20px;padding-bottom:12px}.slide-header{min-height:60px}.cover-visual{min-height:270px}.orbit.one{width:280px;height:280px}.orbit.two{width:220px;height:220px}.core{width:115px;height:115px}.cover-title{font-size:clamp(42px,5vw,64px)}.compare-card{min-height:100px;padding:12px 14px}}
-    .erd-canvas{position:relative;width:1160px;height:740px;margin:0 auto}
-    .erd-lines{z-index:0;pointer-events:none}.erd-lines .erd-link{pointer-events:stroke;stroke-width:2.2}
-    .erd-particle{fill:#fff;filter:drop-shadow(0 0 5px #22d3ee)}
-    .erd-node{z-index:2;width:210px;min-height:104px}
-    .erd-shell{height:100%;min-height:0;scroll-behavior:smooth}
-    .growth-chart{position:relative;height:172px;margin:4px 0 0;padding:6px 2px 0;border-bottom:1px solid #293852;overflow:hidden}
-    .efficiency-curve{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 6px #e11d4866)}
-    .efficiency-curve path{stroke-dasharray:12 6;animation:curveFlow 4s linear infinite}
-    @keyframes curveFlow{to{stroke-dashoffset:-72}}
-    .growth-bars{position:absolute;inset:0 0 1px;z-index:1;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:end;gap:4px;padding:6px 4px 0}
-    .growth-point{position:relative;display:block;width:100%;height:100%;min-width:0;border:0;background:transparent;padding:0;cursor:pointer}
-    .growth-bar{position:absolute;bottom:0;left:50%;width:min(17px,75%);height:var(--bar-height);max-height:91%;transform:translateX(-50%);transform-origin:bottom;border:1px solid #e879f955;border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#F97316 0%,#E11D48 52%,#8B2FC9 100%);opacity:.48;transition:opacity .2s,filter .2s}
-    .growth-point:hover .growth-bar,.growth-point.active .growth-bar{opacity:.95;filter:drop-shadow(0 0 7px #e11d48aa)}
-    .growth-point:focus-visible{outline:2px solid #f9a8d4;outline-offset:1px;border-radius:4px}
-    .growth-milestones{display:grid;grid-template-columns:repeat(5,1fr);margin-top:-2px;color:#dce7f5;font:8px "DM Mono",monospace;text-align:center}
-    .growth-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-    .growth-phases button{padding:6px 4px;border:1px solid #293852;border-radius:8px;background:#0b1424;color:#aebbd0;font-size:7px;line-height:1.35}
-    .growth-phases button.active{border-color:#c084fc;color:#f5d0fe;background:linear-gradient(110deg,#8b2fc922,#e11d4822);box-shadow:0 0 13px #8b5cf633}
-    .growth-phases small{color:#91a0b8;font-size:7px}
-    .scale-phase{display:grid;gap:7px}.phase-title{display:grid;gap:3px}.phase-title strong{color:#f8fafc;font-size:10px}.phase-title span{color:#aebbd0;font-size:8px;line-height:1.4}
-    .scale-indicators{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-    .scale-indicators div{display:grid;gap:3px;padding:7px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:linear-gradient(145deg,#141827,#0e121e)}
-    .scale-indicators small{color:#91a0b8;font-size:7px}.scale-indicators strong{color:#f8fafc;font-size:9px;line-height:1.35}
-    .scale-phase .scale-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-    .pipeline-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .pipeline-terminal{margin:10px 0 0;border:1px solid #293852;border-radius:11px;background:#060a12;overflow:hidden}
-    .pipeline-terminal>div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #202b3d;color:#cbd5e1;font-size:9px}
-    .pipeline-terminal .glow-dot{width:6px;height:6px;background:#34d399}.pipeline-terminal>div small{margin-left:auto;color:#71819a;font:7px "DM Mono",monospace;letter-spacing:.1em}
-    .pipeline-terminal pre{max-height:105px;overflow:auto;white-space:pre-wrap;margin:0;padding:9px 11px;color:#a7f3d0;font:8px/1.55 "DM Mono",monospace}
-    .tool-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
-    .tool-cards article{display:grid;align-content:start;gap:4px;padding:9px;border:1px solid #293852;border-radius:9px;background:#0a1221}
-    .tool-cards strong{color:#e5edf8;font-size:9px}.tool-cards span{color:#91a0b8;font-size:8px;line-height:1.45}
-    .pipe-step.running .pipe-icon{border-color:#e11d48;color:#fda4af;box-shadow:0 0 20px #e11d4855;animation:pulse 1s infinite}
-    .pipe-step.done .pipe-icon{border-color:#34d399;color:#6ee7b7;box-shadow:0 0 16px #34d39933}
-    .pipe-step.failed .pipe-icon{border-color:#fb7185;color:#fda4af;box-shadow:0 0 18px #fb718555}
-    .pipeline-status{min-height:18px}
-    .merge-block-notice{display:flex;align-items:flex-start;gap:7px;margin:12px 0 0;padding:9px 10px;border:1px solid #783b3b;border-radius:9px;background:#2a1519;color:#fecaca;font-size:9px;line-height:1.45}
-    .merge-block-notice svg{width:14px;height:14px;flex:none;color:#fb7185}
-    .growth-bar{transform-origin:bottom;animation:growBar .85s var(--ease) both}
-    @keyframes growBar{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
-    .ticket-select{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
-    .ticket-select:focus-visible{outline:2px solid #e11d48;outline-offset:2px;border-radius:4px}
-    .ticket-actions button:disabled,.demo-actions button:disabled{opacity:.55;cursor:wait}
-    #submitTicketButton:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.45)}
-    @media(max-width:900px){.requirements-layout{grid-template-columns:1fr}.arch-labels,.arch-chain,.arch-caption{min-width:1080px}.tool-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:650px){.requirements-layout{grid-template-columns:1fr}.arch-diagram{padding:16px 10px;min-height:320px}.erd-shell{height:100%;min-height:0}.erd-canvas{margin-left:0}.pipeline-heading{align-items:flex-start;flex-direction:column}.pipeline-terminal pre{max-height:130px}.tool-cards{grid-template-columns:1fr 1fr}.growth-chart{height:125px;gap:2px;padding:6px 2px 0}.growth-point strong{font-size:7px}.growth-point small{font-size:7px}.growth-bar{bottom:36px;width:24px}.scale-indicators{gap:4px}.scale-indicators div{padding:5px}.scale-indicators strong{font-size:7px}.requester-view-grid{grid-template-columns:1fr}.requester-side{min-height:160px}.requester-side .requester-tickets{max-height:210px}.work-form{padding:9px}.work-form-fields{gap:6px}.work-form-fields input,.work-form-fields select,.work-form-fields textarea{padding:7px}.demo-layout{height:auto}.demo-app{max-height:calc(100dvh - 230px);min-height:350px}.ti-detail-grid{grid-template-columns:1fr}.ops-side{grid-template-columns:1fr 1fr}.board{grid-template-columns:repeat(5,130px);min-height:170px}.board-col{min-height:145px}.ticket-actions button{font-size:7px}.demo-view-toggle button{font-size:8px}.demo-login{display:grid;grid-template-columns:1fr}.work-form-heading .tag{font-size:7px;padding:4px 6px}.slide-footer>span{display:none}}
-    @media(max-height:700px) and (min-width:651px){.demo-layout{min-height:360px}.demo-app{padding:10px}.requester-view-grid{grid-template-columns:1fr .8fr}.work-form{gap:7px;padding:9px}.work-form-fields{gap:5px}.work-form-fields input,.work-form-fields select,.work-form-fields textarea{padding:6px}.board{min-height:150px}.board-col{min-height:130px}.ti-detail-grid{margin-top:3px}.pipeline-terminal pre{max-height:75px}}
-    @media(max-width:900px){.security-example{grid-template-columns:1fr 1fr}.security-example-intro{grid-column:1/-1}.roadmap{grid-template-columns:1fr}.arch-diagram{min-height:500px}.scale-panel{display:flex;flex-direction:column;align-items:stretch}}
-    @media(max-width:650px){.arch-diagram{min-height:500px}.arch-map,.arch-grid{min-width:1000px}.security-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.security-example{grid-template-columns:1fr}.security-example-intro{grid-column:auto}.security-example-code{min-width:0}.scale-panel{display:flex;padding:12px}.demo-launch{grid-template-columns:1fr;gap:6px;padding:16px}.demo-visual{min-height:180px}.demo-orbit-one{width:170px;height:170px}.demo-orbit-two{width:130px;height:130px}.demo-visual-core{width:68px;height:68px;border-radius:22px}.demo-visual-core svg{width:30px;height:30px}.demo-visual-node{font-size:8px;padding:7px}.demo-launch-copy h3{font-size:25px;margin:6px 0}.demo-launch-copy p{font-size:10px}.demo-flow-pills{margin:10px 0 14px}.growth-chart{height:130px}.growth-phases button{font-size:6px}.growth-milestones{font-size:6px}.scale-indicators strong{font-size:8px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevFlow - Abertura</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:linear-gradient(135deg,#8B2FC9 0%,#E11D48 50%,#F97316 100%);--p:#8B2FC9;--m:#E11D48;--o:#F97316;--ink:#0F172A;--dk:#090A0F;--dk2:#12141D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--dk);font-family:Outfit,system-ui,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform-origin:center;transition:opacity .55s ease,filter .55s ease}
+body.leaving #stage{opacity:0;filter:blur(10px)}
+body.leaving:after{content:"";position:fixed;inset:0;z-index:100;background:#090A0F;animation:cover .55s ease both}
+@keyframes cover{from{opacity:0}to{opacity:1}}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;background:var(--dk);color:#fff}
+.slide.light{background:#F8FAFC;color:var(--ink)}
+.slide.active{opacity:1;visibility:visible}
+h1{font-size:76px;line-height:1.08;font-weight:700;letter-spacing:-1.5px}
+h2{font-size:52px;line-height:1.12;font-weight:700;letter-spacing:-1px}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-size:17px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--m);margin-bottom:14px}
+.sub{font-size:23px;font-weight:300;opacity:.72;margin-top:16px;line-height:1.45}
+.abs{position:absolute}
+.active .in{animation:in .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes in{from{opacity:0;translate:0 34px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+
+header{position:absolute;left:56px;top:38px;z-index:20;display:flex;align-items:center;gap:16px;color:#fff;font-size:25px}
+body.light header,body.light .ctrl{color:var(--ink)}
+header img{height:36px;display:none}
+header svg{width:36px;height:36px;display:block;flex:none}
+header i{width:1px;height:26px;background:currentColor;opacity:.25}
+header b{font-weight:700}
+.ctrl{position:absolute;right:48px;bottom:30px;z-index:20;display:flex;gap:10px;align-items:center;color:#fff}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer;opacity:.4}
+.ctrl button:hover,.ctrl button:focus-visible{opacity:1;border-color:var(--m)}
+.ctrl span{font-size:15px;opacity:.5;margin-right:8px}
+#bar{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--g);z-index:21;clip-path:inset(0 100% 0 0);transition:clip-path .6s}
+
+/* 1 */
+canvas{position:absolute;inset:0}
+.hero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* 2 */
+.msg{position:absolute;width:330px;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px #0f172a14;font-size:18px;line-height:1.35}
+.msg small{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px;color:#64748B;text-transform:uppercase;letter-spacing:1px}
+.msg em{font-style:normal}.wa{color:#16a34a}.em{color:#2563eb}
+.active .msg{animation:pop .6s cubic-bezier(.2,1.5,.4,1) var(--d) both,float 3s ease-in-out calc(var(--d) + .6s) infinite alternate}
+@keyframes pop{from{opacity:0;scale:.3;rotate:0deg}to{opacity:1;scale:1;rotate:var(--r)}}
+@keyframes float{from{translate:0 0;rotate:var(--r)}to{translate:0 -12px;rotate:calc(var(--r) * -.4)}}
+.core{position:absolute;left:720px;top:430px;width:160px;height:160px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:46px;font-weight:800}
+.core:before,.core:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--m);animation:ping 1.6s ease-out infinite}
+.core:after{animation-delay:.8s}
+@keyframes ping{from{scale:1;opacity:.9}to{scale:2;opacity:0}}
+.wires{position:absolute;inset:0;width:1600px;height:900px}
+.wires path{fill:none;stroke:#E11D48;stroke-opacity:.35;stroke-width:2;stroke-dasharray:7 11;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.nos{position:absolute;left:56px;right:56px;bottom:100px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.no{border:2px solid var(--m);color:var(--m);border-radius:12px;padding:13px 6px;text-align:center;font-weight:600;font-size:18px;background:#fff}
+.active .no{animation:stamp .4s ease-in var(--d) both}
+@keyframes stamp{from{opacity:0;scale:2.2;rotate:-9deg}to{opacity:1;scale:1}}
+
+/* 3 */
+.dot{position:absolute;left:800px;top:450px;width:230px;height:54px;margin:-27px -115px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff30;display:grid;place-items:center;font-size:17px;opacity:0}
+.active .dot{animation:suck 2s cubic-bezier(.6,0,.9,.4) var(--d) both}
+@keyframes suck{0%{opacity:0;transform:translate(var(--x),var(--y))}20%{opacity:1;transform:translate(var(--x),var(--y))}100%{opacity:0;transform:translate(0,0) rotate(200deg) scale(0)}}
+.flash{position:absolute;left:800px;top:450px;width:100px;height:100px;margin:-50px;border-radius:50%;background:radial-gradient(#fff,#F97316 30%,#E11D48 50%,#8B2FC900 72%);opacity:0}
+.active .flash{animation:boom 1.7s ease-out 2.2s both}
+@keyframes boom{0%{opacity:0;scale:0}20%{opacity:1;scale:4}100%{opacity:.22;scale:13}}
+.ring{position:absolute;left:800px;top:450px;width:200px;height:200px;margin:-100px;border-radius:50%;border:3px solid #fff;opacity:0}
+.active .ring{animation:wave 1.6s ease-out var(--d) both}
+@keyframes wave{from{opacity:.9;scale:0}to{opacity:0;scale:9}}
+.big{font-size:180px;font-weight:800;letter-spacing:-6px;line-height:1}
+
+/* 4 */
+.col{position:absolute;top:340px;height:430px;border-radius:26px;background:var(--dk2);border:1px solid #ffffff16;padding:28px}
+.lbl{font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:.55;margin-bottom:20px}
+.bubble{background:#134e3a;border-radius:18px 18px 4px 18px;padding:18px;font-size:21px;line-height:1.45;min-height:150px}
+.orb{position:absolute;left:62px;top:105px;width:150px;height:150px;border-radius:50%;background:var(--g);box-shadow:0 0 70px #e11d4888;animation:orb 3s ease-in-out infinite}
+.orb:before{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px dashed #ffffff40;animation:spin 9s linear infinite}
+@keyframes orb{50%{scale:1.09}}@keyframes spin{to{rotate:360deg}}
+.step{position:absolute;left:0;right:0;bottom:42px;text-align:center;font-size:19px;min-height:26px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:19px;opacity:0;translate:30px 0;transition:.45s}
+.row span{opacity:.55}.row.on{opacity:1;translate:0 0}
+.tag{background:var(--o);color:#1c0a00;border-radius:8px;padding:1px 10px;font-weight:700}
+.ok{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--m);color:#fff;font:600 19px Outfit,sans-serif;opacity:0;transition:.4s}
+.ok.on{opacity:1}.ok.done{background:#15803d}
+.beam{position:absolute;top:550px;width:56px;height:3px;background:var(--g);overflow:hidden}
+.beam:after{content:"";position:absolute;width:20px;height:3px;background:#fff;animation:beam 1s linear infinite}
+@keyframes beam{from{left:-20px}to{left:56px}}
+
+/* 5 */
+.track{position:absolute;left:150px;width:1300px;top:410px;height:8px;border-radius:8px;background:#E2E8F0}
+.fill{height:100%;width:0;border-radius:8px;background:var(--g);transition:width .8s}
+.node{position:absolute;top:-22px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#fff;border:4px solid #CBD5E1;display:grid;place-items:center;font-weight:700;transition:.4s}
+.node.on{border-color:var(--m);background:var(--m);color:#fff;scale:1.15}
+.node p{position:absolute;top:64px;width:200px;text-align:center;color:var(--ink);font-size:20px;font-weight:600}
+.node p small{display:block;font-size:15px;font-weight:400;color:#64748B;margin-top:4px}
+.log{position:absolute;left:150px;width:1300px;top:565px;height:230px;background:var(--ink);color:#cbd5e1;border-radius:20px;padding:22px 30px;font:16px/1.75 ui-monospace,Consolas,monospace;overflow:hidden}
+.log b{color:#fb923c;font-weight:400}
+
+/* 6 */
+.ba{position:absolute;left:200px;width:1200px;top:300px}
+.line{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;margin-bottom:11px;font-size:22px}
+.line>div{padding:13px 24px;border-radius:12px;background:var(--dk2)}
+.line .a{text-align:right;opacity:.55;text-decoration:line-through var(--m)}
+.line .c{border-left:4px solid var(--m)}
+.handoff{position:absolute;left:50%;bottom:102px;z-index:10;display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border:0;border-radius:14px;background:var(--g);box-shadow:0 12px 36px #e11d4844;color:#fff;text-decoration:none;font:600 20px Outfit,sans-serif;transform:translateX(-50%);transition:transform .25s,box-shadow .25s}
+.handoff:hover,.handoff:focus-visible{transform:translateX(-50%) translateY(-3px);box-shadow:0 18px 48px #e11d4866;outline:2px solid #fff;outline-offset:3px}
+.handoff span{font-size:24px;line-height:1}
+.line .s{background:none;text-align:center;color:var(--o)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
 </head>
 <body>
-  <main class="deck" id="deck" aria-label="Apresentação DevFlow">
-    <section class="slide active" id="requisitos" data-title="Levantamento de Requisitos" data-time="600" data-theme="light">
-      <header class="slide-header"><div><div class="eyebrow">01 · Descoberta</div><h2 class="slide-title">Requisitos que resolvem o dia a dia</h2><p class="slide-subtitle">Uma experiência simples para quem solicita e critérios claros para quem entrega.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">10:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><div class="requirements-layout">
-        <article class="panel req-panel"><h3><i data-lucide="square-check-big"></i> Requisitos funcionais <span class="tag blue">O que o DevFlow faz</span></h3><p class="req-intro">São as ações que o sistema oferece. Clique em cada item para ver um exemplo cotidiano e o problema que ele evita.</p><div class="req-list" id="functionalRequirements"></div></article>
-        <article class="panel req-panel"><h3><i data-lucide="sliders-horizontal"></i> Requisitos não funcionais <span class="tag violet">Como deve funcionar</span></h3><p class="req-intro">São as garantias de segurança, clareza e continuidade que tornam o serviço confiável.</p><div class="req-list" id="qualityRequirements"></div><div class="auth-callout"><h4><i data-lucide="key-round" style="width:14px;height:14px"></i> Duas formas de entrar, com a mesma proteção</h4><p>O SSO corporativo Microsoft ou Google agiliza o acesso da equipe. O login manual — e-mail e senha protegida — atende usuários externos e contingência, com recuperação de senha e MFA opcional. Em ambos os casos, cada pessoa só vê o que sua função permite.</p></div></article>
-      </div></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Prioridades claras · fluxo de status automatizado</span></footer>
-    </section>
+<div id="stage">
+<header><svg id="brandMark" viewBox="0 0 64 64" role="img" aria-label="Símbolo Supernova"><defs><linearGradient id="opening-brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B2FC9"/><stop offset=".5" stop-color="#E11D48"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><path fill="url(#opening-brand-gradient)" d="M31 2 50 8q7 2 9 10l3 19q1 7-5 12L40 61q-6 4-12 1L9 52q-7-3-7-11l1-20q0-7 7-10L26 3q2-1 5-1Z"/><path fill="#fff" d="m32 12 4.7 14.8L52 32l-15.3 5.2L32 52l-4.7-14.8L12 32l15.3-5.2L32 12Z" transform="rotate(18 32 32)"/></svg><img id="logo" alt="Logo Supernova"><span id="nome">Supernova</span><i></i><b>DevFlow</b></header>
 
-    <section class="slide" data-title="Arquitetura da Solução" data-time="600" data-theme="dark">
-      <header class="slide-header"><div><div class="eyebrow">02 · Arquitetura</div><h2 class="slide-title">Arquitetura modular desacoplada</h2><p class="slide-subtitle">Interface e serviços evoluem de forma independente, conectados por contratos claros e eventos.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">10:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><div class="arch-diagram panel">
-        <div class="arch-map" id="archMap" aria-label="Diagrama de arquitetura em quatro camadas, conectadas por fluxos de dados">
-          <svg class="arch-wires" id="archWires" aria-hidden="true"><defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c084fc"/></marker></defs></svg>
-          <div class="arch-grid" id="archGrid">
-            <section class="arch-layer frontend-layer">
-              <div class="arch-layer-heading"><span>01</span><div><strong>Front-End</strong><small>Experiência da pessoa usuária</small></div></div>
-              <button class="arch-component frontend-component" data-arch-node="frontend" data-info="Front-End (Next.js + Tailwind + CloudFront)"><i data-lucide="panels-top-left"></i><strong>Portal Web</strong><span>Next.js + Tailwind</span><small>CloudFront CDN · conteúdo rápido</small></button>
-            </section>
-            <section class="arch-layer gateway-layer">
-              <div class="arch-layer-heading"><span>02</span><div><strong>Entrada &amp; Auth</strong><small>Identidade e proteção</small></div></div>
-              <button class="arch-component gateway-component" data-arch-node="gateway" data-info="API Gateway & Auth (SSO + Login Manual)"><i data-lucide="shield-check"></i><strong>API Gateway</strong><span>SSO Corporativo + Login Manual</span><small>JWT · controle de acesso · rate limit</small></button>
-            </section>
-            <section class="arch-layer services-layer">
-              <div class="arch-layer-heading"><span>03</span><div><strong>Back-End Modular</strong><small>Serviços desacoplados</small></div></div>
-              <button class="arch-component service-component" data-arch-node="api" data-info="Back-End Modular (API REST + WebSockets)"><i data-lucide="boxes"></i><strong>API REST</strong><span>Regras de negócio &amp; SLA</span></button>
-              <button class="arch-component service-component" data-arch-node="websocket" data-info="Back-End Modular (API REST + WebSockets)"><i data-lucide="radio"></i><strong>WebSockets</strong><span>Atualizações em tempo real</span></button>
-              <button class="arch-component service-component" data-arch-node="workers" data-info="Workers Assíncronos"><i data-lucide="cpu"></i><strong>Workers Assíncronos</strong><span>Notificações &amp; processamento de jobs</span></button>
-            </section>
-            <section class="arch-layer data-layer">
-              <div class="arch-layer-heading"><span>04</span><div><strong>Dados &amp; Mensageria</strong><small>Persistência e processamento</small></div></div>
-              <button class="arch-component cache-component" data-arch-node="redis" data-info="Mensageria & Cache (SQS/RabbitMQ + Redis)"><i data-lucide="zap"></i><strong>Redis Cache</strong><span>Dados frequentes em memória</span></button>
-              <button class="arch-component async-component" data-arch-node="queue" data-info="Mensageria & Cache (SQS/RabbitMQ + Redis)"><i data-lucide="list-ordered"></i><strong>Fila SQS / RabbitMQ</strong><span>Eventos · retentativas · picos</span></button>
-              <button class="arch-component data-component" data-arch-node="postgres" data-info="Persistência (PostgreSQL Multi-AZ + Storage S3)"><i data-lucide="database"></i><strong>PostgreSQL Multi-AZ</strong><span>Transações · histórico consistente</span></button>
-              <button class="arch-component data-component" data-arch-node="storage" data-info="Persistência (PostgreSQL Multi-AZ + Storage S3)"><i data-lucide="hard-drive"></i><strong>Storage S3</strong><span>Anexos criptografados com KMS</span></button>
-            </section>
-          </div>
-          <div class="arch-wire-labels" id="archWireLabels" aria-hidden="true"></div>
-        </div>
-        <div class="arch-legend"><span><i class="legend-line sync-line"></i> Requisição / resposta</span><span><i class="legend-line async-line"></i> Eventos e tarefas assíncronas</span><span><i class="legend-line live-line"></i> Atualização em tempo real</span><span class="soft">Clique em um componente para ver justificativa e trade-off (ADR).</span></div>
-      </div></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Selecione qualquer bloco para explorar a decisão técnica</span></footer>
-    </section>
+<section class="slide">
+  <canvas id="sky" width="1600" height="900"></canvas>
+  <div class="hero">
+    <h1 class="in" style="--d:1.2s">Toda demanda importa.</h1>
+    <h1 class="in gt" style="--d:2.4s">Quantas deixam rastro?</h1>
+  </div>
+</section>
 
-    <section class="slide" data-title="Modelagem de Dados" data-time="600" data-theme="light">
-      <header class="slide-header"><div><div class="eyebrow">03 · Dados</div><h2 class="slide-title">Modelo de dados que conta a história</h2><p class="slide-subtitle">Dez tabelas, relações explícitas e trilha completa de cada demanda. Selecione uma tabela para abrir o SQL.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">10:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><div class="erd-shell">
-        <div class="erd-canvas">
-          <svg class="erd-lines" viewBox="0 0 1160 740" aria-label="Relacionamentos entre tabelas">
-            <defs><marker id="crowfoot-many" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 4 0 8 M0 4 7 4" fill="none" stroke="#64748b" stroke-width="1"/></marker></defs>
-            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios departamentos" d="M250 90 C320 90 400 90 475 90"/>
-            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios perfis" d="M910 70 C790 10 370 10 250 70"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios demandas" d="M220 144 C285 188 390 190 475 250"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="departamentos demandas" d="M580 144 L580 230"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status demandas" d="M250 280 C320 280 400 280 475 280"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="prioridades demandas" d="M910 280 C835 280 760 280 685 280"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas comentarios" d="M475 320 C410 365 325 385 250 435"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas anexos" d="M580 334 L580 420"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios comentarios" d="M40 105 C15 180 15 355 40 445"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios anexos" d="M250 130 C310 205 330 350 475 455"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios logs_auditoria" d="M40 110 C10 280 15 650 475 680"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas logs_auditoria" d="M685 280 C720 340 720 540 720 650 C720 680 700 680 685 680"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas historico_status" d="M685 315 C770 355 850 390 910 445"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status historico_status" d="M250 305 C300 390 300 530 350 550 C535 595 755 535 910 475"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios historico_status" d="M250 55 C500 5 1080 5 1140 170 L1140 450 C1140 475 1130 480 1120 480"/>
-            <g class="erd-cardinality"><text x="320" y="81">1:N</text><text x="500" y="185">1:N</text><text x="335" y="270">1:N</text><text x="780" y="270">1:N</text><text x="355" y="375">1:N</text><text x="590" y="385">1:N</text><text x="750" y="355">1:N</text><text x="650" y="640">1:N</text></g>
-          </svg>
-          <button class="erd-node" data-table="usuarios" data-domain="people" style="left:40px;top:40px"><header><i data-lucide="users"></i> usuarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> departamento_id <em>uuid</em></span><span>email <em>varchar</em></span></div></button>
-          <button class="erd-node" data-table="departamentos" data-domain="people" style="left:475px;top:40px"><header><i data-lucide="building-2"></i> departamentos</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span>nome <em>varchar</em></span><span>ativo <em>int</em></span></div></button>
-          <button class="erd-node" data-table="perfis" data-domain="people" style="left:910px;top:40px"><header><i data-lucide="badge-check"></i> perfis</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span>nome <em>varchar</em></span><span>permissoes <em>jsonb</em></span></div></button>
-          <button class="erd-node" data-table="status" data-domain="work" style="left:40px;top:230px"><header><i data-lucide="list-checks"></i> status</header><div class="erd-fields"><span><b>PK</b> id <em>int</em></span><span>nome <em>varchar</em></span><span>ordem <em>int</em></span></div></button>
-          <button class="erd-node" data-table="demandas" data-domain="work" style="left:475px;top:230px"><header><i data-lucide="clipboard-list"></i> demandas</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> solicitante_id <em>uuid</em></span><span>criada_em <em>timestamp</em></span></div></button>
-          <button class="erd-node" data-table="prioridades" data-domain="work" style="left:910px;top:230px"><header><i data-lucide="signal"></i> prioridades</header><div class="erd-fields"><span><b>PK</b> id <em>int</em></span><span>nome <em>varchar</em></span><span>peso <em>int</em></span></div></button>
-          <button class="erd-node" data-table="comentarios" data-domain="work" style="left:40px;top:420px"><header><i data-lucide="message-square"></i> comentarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>criado_em <em>timestamp</em></span></div></button>
-          <button class="erd-node" data-table="anexos" data-domain="work" style="left:475px;top:420px"><header><i data-lucide="paperclip"></i> anexos</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>storage_key <em>varchar</em></span></div></button>
-          <button class="erd-node" data-table="historico_status" data-domain="control" style="left:910px;top:420px"><header><i data-lucide="history"></i> historico_status</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>alterado_em <em>timestamp</em></span></div></button>
-          <button class="erd-node" data-table="logs_auditoria" data-domain="control" style="left:475px;top:610px"><header><i data-lucide="scroll-text"></i> logs_auditoria</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> usuario_id <em>uuid</em></span><span>evento <em>jsonb</em></span></div></button>
-        </div>
-        <div class="erd-legend"><span class="tag"><b style="color:#fbbf24">PK</b> Chave primária</span><span class="tag"><b style="color:#fbbf24">FK</b> Chave estrangeira</span><span class="tag cyan">1:N · pé-de-galinha no lado N</span><span class="tag violet">1:1 · FK exclusiva (UNIQUE)</span></div>
-      </div></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Hover ou clique destaca relações · clique abre o SQL</span></footer>
-    </section>
+<section class="slide light">
+  <div class="abs in" style="left:56px;top:110px"><div class="kicker">O problema hoje</div><h2>A TI virou uma <span class="gt">caixa de entrada.</span></h2></div>
+  <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+    <path d="M260 340Q500 350 730 490"/><path d="M290 580Q500 640 730 530"/><path d="M640 300Q700 380 770 440"/>
+    <path d="M1330 330Q1100 340 870 490"/><path d="M1310 590Q1100 650 870 530"/><path d="M1040 270Q920 330 830 440"/>
+  </svg>
+  <div class="core">TI</div>
+  <div class="msg" style="left:80px;top:290px;--r:-5deg;--d:.4s"><small>Comercial <em class="wa">WhatsApp</em></small>"Consegue ver isso hoje? É urgente!!"</div>
+  <div class="msg" style="left:150px;top:540px;--r:4deg;--d:.9s"><small>Financeiro <em class="em">E-mail</em></small>"RE: RE: FW: relatório de faturamento"</div>
+  <div class="msg" style="left:470px;top:255px;--r:3deg;--d:1.3s"><small>Atendimento <em class="wa">WhatsApp</em></small>"O sistema caiu de novo 😩"</div>
+  <div class="msg" style="left:850px;top:240px;--r:-3deg;--d:1.7s"><small>Jurídico <em class="em">E-mail</em></small>"Quem aprovou essa mudança?"</div>
+  <div class="msg" style="left:1180px;top:315px;--r:5deg;--d:2.1s"><small>Marketing <em class="wa">WhatsApp</em></small>"A campanha sobe amanhã..."</div>
+  <div class="msg" style="left:1120px;top:555px;--r:-4deg;--d:2.5s"><small>Operações <em class="wa">WhatsApp</em></small>"E aquele pedido do mês passado?"</div>
+  <div class="nos">
+    <div class="no" style="--d:3.2s">Sem backlog</div><div class="no" style="--d:3.45s">Sem prioridade</div><div class="no" style="--d:3.7s">Sem SLA</div>
+    <div class="no" style="--d:3.95s">Sem histórico</div><div class="no" style="--d:4.2s">Sem rastreio</div><div class="no" style="--d:4.45s">Sem canal único</div>
+  </div>
+</section>
 
-    <section class="slide" data-title="Governança de Desenvolvimento" data-time="600" data-theme="light">
-      <header class="slide-header"><div><div class="eyebrow">04 · Governança</div><h2 class="slide-title">Ritmo ágil, qualidade sem atalhos</h2><p class="slide-subtitle">Ciclos curtos de feedback, revisão obrigatória e critérios claros para cada ambiente.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">10:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><div class="governance-grid">
-        <article class="panel sprint-panel"><h3><i data-lucide="repeat-2" style="width:17px;color:#67e8f9;vertical-align:middle"></i> Ciclo de Sprints Ágeis</h3><div class="sprint-loop">
-          <div class="sprint-step"><i data-lucide="list-plus"></i><strong>Planning</strong></div><div class="sprint-step"><i data-lucide="message-circle"></i><strong>Daily</strong></div><div class="sprint-step"><i data-lucide="code-2"></i><strong>Execução</strong></div><div class="sprint-step"><i data-lucide="presentation"></i><strong>Review</strong></div><div class="sprint-step"><i data-lucide="refresh-cw"></i><strong>Retrospectiva</strong></div>
-        </div><div class="delivery-loop"><div class="delivery-item"><i data-lucide="target"></i> Backlog priorizado com área solicitante</div><div class="delivery-item"><i data-lucide="git-pull-request"></i> Incremento revisado e integrado</div><div class="delivery-item"><i data-lucide="check-check"></i> Feedback retorna ao backlog da próxima Sprint</div></div></article>
-        <article class="panel git-panel"><h3><i data-lucide="git-branch" style="width:17px;color:#a78bfa;vertical-align:middle"></i> GitFlow · caminho da mudança</h3><div class="gitflow">
-          <div class="branch-row"><span class="branch feature">feature/*</span><span class="branch-arrow">→</span><span class="branch review">Code Review · 2 aprovações</span><span class="branch-arrow">→</span><span class="branch">develop</span></div>
-          <div class="branch-row"><span class="branch">develop</span><span class="branch-arrow">→</span><span class="branch deploy">homologacao · UAT</span><span class="branch-arrow">→</span><span class="branch prod">main · produção</span></div>
-          <div class="branch-row"><span class="branch feature">hotfix/*</span><span class="branch-arrow">→</span><span class="branch review">Revisão + teste urgente</span><span class="branch-arrow">→</span><span class="branch prod">main</span></div>
-          <div class="gate-row"><div class="gate"><strong>2 Code Reviews</strong><span>Merge bloqueado até duas pessoas aprovarem a mudança.</span></div><div class="gate"><strong>Cobertura &gt; 80%</strong><span>Testes automatizados aprovados e lint sem erros.</span></div><div class="gate"><strong>Aceite UAT obrigatório</strong><span>A área solicitante valida o cenário antes da produção.</span></div></div>
-          <p class="merge-block-notice"><i data-lucide="shield-check"></i> Os três controles precisam estar verdes para liberar a promoção à produção.</p>
-          <div class="governance-change-note"><i data-lucide="clipboard-check"></i><span><strong>Mudança formal</strong> · registro, janela aprovada, plano de retorno e comunicação antes do deploy.</span></div>
-        </div></article>
-      </div></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Revisão, testes e aceite em cada entrega</span></footer>
-    </section>
+<section class="slide">
+  <div class="dot" style="--x:-600px;--y:-270px;--d:0s">"É urgente!!"</div>
+  <div class="dot" style="--x:560px;--y:-290px;--d:.1s">"Quem aprovou?"</div>
+  <div class="dot" style="--x:-650px;--y:90px;--d:.2s">"RE: RE: FW:"</div>
+  <div class="dot" style="--x:620px;--y:130px;--d:.15s">"Caiu de novo"</div>
+  <div class="dot" style="--x:-320px;--y:310px;--d:.3s">"Alguma novidade?"</div>
+  <div class="dot" style="--x:300px;--y:300px;--d:.05s">"Sobe amanhã..."</div>
+  <div class="dot" style="--x:0px;--y:-340px;--d:.25s">planilha_v7_final</div>
+  <div class="flash"></div><div class="ring" style="--d:2.3s"></div><div class="ring" style="--d:2.6s"></div>
+  <div class="hero">
+    <div class="big in" style="--d:2.8s">DevFlow</div>
+    <p class="sub in" style="--d:3.4s;opacity:1;font-size:32px">Um fluxo único: do pedido à produção, com rastro em cada passo.</p>
+  </div>
+</section>
 
-    <section class="slide" data-title="DevOps e Esteira CI/CD" data-time="600" data-theme="dark">
-      <header class="slide-header"><div><div class="eyebrow">05 · Entrega contínua</div><h2 class="slide-title">Do commit à produção, com confiança</h2><p class="slide-subtitle">Cada mudança passa pelos mesmos controles, com estratégia segura de liberação e retorno.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">10:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><article class="panel cicd-panel">
-        <div class="pipeline-heading"><span class="tag cyan"><span class="glow-dot"></span> Esteira automatizada · DevSecOps</span><span class="tag">git push → produção protegida</span></div>
-        <div class="pipeline"><div class="pipe-pulse"></div>
-          <div class="pipe-step" data-pipe-step="0"><div class="pipe-icon"><i data-lucide="git-commit-horizontal"></i></div><strong>1 · Commit &amp; Lint</strong><small>Estilo, padrões e revisão</small></div>
-          <div class="pipe-step" data-pipe-step="1"><div class="pipe-icon"><i data-lucide="flask-conical"></i></div><strong>2 · Build &amp; testes</strong><small>Unitários, integração e E2E</small></div>
-          <div class="pipe-step" data-pipe-step="2"><div class="pipe-icon"><i data-lucide="scan-eye"></i></div><strong>3 · Scans de segurança</strong><small>SAST, dependências e container</small></div>
-          <div class="pipe-step" data-pipe-step="3"><div class="pipe-icon"><i data-lucide="package-check"></i></div><strong>4 · Registry &amp; assinatura</strong><small>Imagem identificada e assinada</small></div>
-          <div class="pipe-step" data-pipe-step="4"><div class="pipe-icon"><i data-lucide="flask-conical"></i></div><strong>5 · Staging / UAT</strong><small>Deploy e aceite da área</small></div>
-          <div class="pipe-step" data-pipe-step="5"><div class="pipe-icon"><i data-lucide="rocket"></i></div><strong>6 · Produção</strong><small>Canary 10% → 50% → 100%</small></div>
-        </div>
-        <div class="demo-actions"><button class="action-btn primary" id="deploySuccess"><i data-lucide="circle-check"></i> Simular Deploy Completo</button><button class="action-btn danger" id="deployFailure"><i data-lucide="shield-alert"></i> Simular Falha &amp; Rollback Automático</button></div>
-        <div class="pipeline-terminal"><div><span class="glow-dot"></span><strong>Terminal da esteira</strong><small>SIMULAÇÃO LOCAL</small></div><pre id="pipelineLogs" aria-live="polite">Aguardando simulação. Escolha um cenário para acompanhar cada etapa.</pre></div>
-        <p class="pipeline-status" id="pipelineStatus" aria-live="polite">Sem alterações em execução.</p>
-        <div class="tool-cards">
-          <article><strong>Lint + CI</strong><span>Padroniza o código e encontra erros antes de integrar a mudança.</span></article>
-          <article><strong>Testes Unit / Integration / E2E</strong><span>Verificam regras isoladas, integração dos serviços e o caminho completo da pessoa usuária.</span></article>
-          <article><strong>SAST + dependências + container</strong><span>Procura falhas no código, bibliotecas desatualizadas e configuração insegura da imagem.</span></article>
-          <article><strong>Registry + assinatura</strong><span>Guarda a imagem versionada e permite verificar sua origem antes de implantá-la.</span></article>
-          <article><strong>Staging / UAT</strong><span>Replica o ambiente de produção para testes e aceite da área solicitante.</span></article>
-          <article><strong>Canary + rollback</strong><span>Libera tráfego gradualmente; se as métricas piorarem, retorna à versão estável.</span></article>
-        </div>
-      </article></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Liberação progressiva · reversão automática quando necessário</span></footer>
-    </section>
+<section class="slide">
+  <div class="abs in" style="left:56px;top:110px"><div class="kicker">A proposta inovadora: triagem assistida por IA</div>
+    <h2>A área escreve como fala. <span class="gt">O DevFlow organiza.</span></h2>
+    <p class="sub">O WhatsApp deixa de ser o caos e vira porta de entrada. A IA sugere, uma pessoa decide.</p></div>
+  <div class="col in" style="left:56px;width:410px;--d:.3s"><div class="lbl">1. Pedido em linguagem natural</div><div class="bubble" id="typed"></div><p class="sub" style="font-size:17px">WhatsApp ou portal<br>Financeiro</p></div>
+  <div class="beam" style="left:466px"></div>
+  <div class="col in" style="left:522px;width:330px;--d:.5s"><div class="lbl">2. Motor de triagem</div><div class="orb" style="left:90px"></div><div class="step" id="step"></div></div>
+  <div class="beam" style="left:852px"></div>
+  <div class="col in" style="left:908px;width:636px;height:430px;padding:22px 30px;--d:.7s"><div class="lbl" style="margin-bottom:6px">3. Demanda estruturada: DF-0142 (exemplo)</div>
+    <div class="row"><span>Tipo</span>Incidente em Faturamento</div>
+    <div class="row"><span>Prioridade</span><div><b class="tag">P1</b> impacto alto × urgência alta</div></div>
+    <div class="row"><span>SLA proposto</span>resposta 15 min, solução 4 h</div>
+    <div class="row"><span>Duplicidade</span>nenhuma demanda similar aberta</div>
+    <div class="row"><span>LGPD</span>dados pessoais mascarados antes da IA</div>
+    <button class="ok" id="ok" tabindex="-1">Analista confirma a triagem</button>
+  </div>
+</section>
 
-    <section class="slide" data-title="Segurança e LGPD" data-time="300" data-theme="light">
-      <header class="slide-header"><div><div class="eyebrow">06 · Confiança</div><h2 class="slide-title">Segurança e privacidade desde a origem</h2><p class="slide-subtitle">Controles técnicos e operacionais acompanham a identidade, o dado e cada mudança.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">05:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><div class="security-grid">
-        <article class="panel security-card"><div class="sec-icon"><i data-lucide="fingerprint"></i></div><h3>Autenticação</h3><p>SSO corporativo ou login manual. MFA disponível e tokens JWT com validade controlada.</p></article>
-        <article class="panel security-card"><div class="sec-icon"><i data-lucide="lock-keyhole"></i></div><h3>Autorização</h3><p>RBAC por perfil e ABAC por contexto para restringir áreas sensíveis, como Jurídico e Saúde.</p></article>
-        <article class="panel security-card"><div class="sec-icon"><i data-lucide="file-clock"></i></div><h3>Auditoria</h3><p>Logs imutáveis: quem alterou o quê, quando e em qual demanda, com trilha consultável.</p></article>
-        <article class="panel security-card"><div class="sec-icon"><i data-lucide="shield"></i></div><h3>Criptografia</h3><p>TLS 1.3 em trânsito e AES-256 em repouso, com gestão de chaves via KMS.</p></article>
-        <article class="panel security-card"><div class="sec-icon"><i data-lucide="badge-check"></i></div><h3>LGPD</h3><p>Minimização, mascaramento de dados sensíveis e política de retenção e descarte.</p></article>
-      </div><div class="panel privacy-strip security-example">
-        <div class="security-example-intro"><i data-lucide="shield-check"></i><div><strong>Proteção aplicada na prática</strong><p>O token identifica permissões; os dados sensíveis aparecem mascarados para quem não precisa vê-los.</p></div></div>
-        <div class="security-example-code"><small>JWT · EXEMPLO FICTÍCIO</small><code>eyJhbGciOi... .eyJzdWIiOi... .[assinatura]</code><code>sub: usr_7f2a · role: analista · exp: 15 min</code><code>scope: demandas:read · area: marketing</code></div>
-        <div class="security-example-code"><small>RESPOSTA COM MASCARAMENTO LGPD</small><code>CPF: ***.***.***-42 · e-mail: m***@empresa.com</code><code>Registro de acesso incluído na trilha de auditoria</code></div>
-      </div></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Segurança é um atributo transversal, não uma etapa final</span></footer>
-    </section>
+<section class="slide light">
+  <div class="abs in" style="left:56px;top:110px"><div class="kicker">Ciclo de entrega</div><h2>Cada passo visível. <span class="gt">Cada mudança registrada.</span></h2>
+    <p class="sub">O solicitante acompanha sozinho e a trilha de auditoria se escreve automaticamente.</p></div>
+  <div class="track" id="track"><div class="fill" id="fill"></div></div>
+  <div class="log" id="log"></div>
+</section>
 
-    <section class="slide" data-title="Escalabilidade e Roadmap" data-time="300" data-theme="light">
-      <header class="slide-header"><div><div class="eyebrow">07 · Evolução</div><h2 class="slide-title">Preparado para crescer com a Supernova</h2><p class="slide-subtitle">Roadmap incremental: validar valor cedo, automatizar o que funciona e escalar com segurança.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">05:00</span></div><button data-timer="toggle" aria-label="Iniciar cronômetro"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Reiniciar cronômetro"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><div class="roadmap">
-        <div class="roadmap-line">
-          <div class="quarter"><article class="panel quarter-card" data-roadmap-phase="pilot"><span class="q">Q1 · MVP</span><h3>Centralizar e dar visibilidade</h3><p>Portal do solicitante, fila da TI, status e SLA básico, autenticação e auditoria essencial.</p></article></div>
-          <div class="quarter"><article class="panel quarter-card" data-roadmap-phase="areas"><span class="q">Q2 · Automação &amp; IA</span><h3>Reduzir trabalho repetitivo</h3><p>Regras de priorização, notificações, automações de fluxo e apoio inteligente à triagem.</p></article></div>
-          <div class="quarter"><article class="panel quarter-card" data-roadmap-phase="national"><span class="q">Q3 · Escala nacional</span><h3>Expandir com resiliência</h3><p>Mais áreas e unidades, observabilidade avançada, alta disponibilidade e otimização contínua.</p></article></div>
-        </div>
-        <aside class="panel scale-panel">
-          <h3>Crescimento de usuários e capacidade</h3>
-          <div class="growth-chart" id="growthChart" aria-label="Projeção de crescimento de 100 a 50 mil usuários">
-            <svg class="efficiency-curve" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="efficiency-gradient" x1="0" x2="1"><stop offset="0" stop-color="#8B2FC9"/><stop offset=".55" stop-color="#E11D48"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><path d="M22 202 C170 194 228 179 330 157 S510 121 610 92 S820 49 978 18" fill="none" stroke="url(#efficiency-gradient)" stroke-width="4" stroke-linecap="round"/><circle cx="130" cy="195" r="6" fill="#c084fc"/><circle cx="375" cy="143" r="6" fill="#e879f9"/><circle cx="650" cy="81" r="6" fill="#fb7185"/><circle cx="940" cy="26" r="6" fill="#fb923c"/></svg>
-            <div class="growth-bars" id="growthBars" role="group" aria-label="Barras selecionáveis por fase"></div>
-          </div>
-          <div class="growth-milestones"><span>100</span><span>2.500</span><span>15.000</span><span>25.000</span><span>50.000+</span></div>
-          <div class="growth-phases" role="tablist" aria-label="Fases de crescimento">
-            <button type="button" class="active" role="tab" aria-selected="true" data-growth-phase="pilot">Fase 1 · Piloto<br><small>100–1k</small></button>
-            <button type="button" role="tab" aria-selected="false" data-growth-phase="areas">Fase 2 · Áreas<br><small>1k–15k</small></button>
-            <button type="button" role="tab" aria-selected="false" data-growth-phase="national">Fase 3 · Nacional<br><small>15k–30k</small></button>
-            <button type="button" role="tab" aria-selected="false" data-growth-phase="scale">Fase 4 · Scale<br><small>50k+</small></button>
-          </div>
-          <div class="scale-phase"><div class="phase-title"><strong id="phaseName">Fase 1 · Piloto · 100–1k</strong><span id="phaseSummary">Validar o fluxo e estabelecer a linha de base.</span></div>
-            <div class="scale-indicators"><div><small>Latência p95</small><strong id="phaseLatency">&lt; 260 ms</strong></div><div><small>Disponibilidade</small><strong id="phaseAvailability">99,9%</strong></div><div><small>Throughput</small><strong id="phaseCapacity">250 req/s</strong></div></div>
-            <div class="scale-list"><div><i data-lucide="server"></i> Auto-scaling horizontal</div><div><i data-lucide="zap"></i> Cache distribuído Redis</div><div><i data-lucide="database"></i> Read replicas PostgreSQL</div><div><i data-lucide="globe-2"></i> CDN global</div><div><i data-lucide="list-ordered"></i> Filas SQS para picos</div></div>
-          </div>
-        </aside>
-      </div></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">✦</span> DevFlow</div><span>Escala horizontal e evolução guiada por uso real</span></footer>
-    </section>
+<section class="slide">
+  <div class="abs in" style="left:0;width:1600px;top:130px;text-align:center"><h2>Do ruído à <span class="gt">entrega rastreável.</span></h2><p class="sub">Agora, como construir: requisitos, arquitetura, dados, governança, DevOps, segurança e escala.</p></div>
+  <div class="ba" id="ba"></div>
+  <a class="handoff" id="startDeck" href="devflow-conteudo.html#requisitos">Começar apresentação <span aria-hidden="true">→</span></a>
+</section>
 
-    <section class="slide" data-title="Demonstra&ccedil;&atilde;o Pr&aacute;tica" data-time="0" data-theme="dark">
-      <header class="slide-header"><div><div class="eyebrow">08 &middot; Demonstra&ccedil;&atilde;o pr&aacute;tica</div><h2 class="slide-title">Da solicita&ccedil;&atilde;o &agrave; Central de TI</h2><p class="slide-subtitle">Acompanhe a jornada completa no portal DevFlow original, em uma tela separada e pronta para explorar.</p></div><div class="timer"><div class="timer-face"><i data-lucide="timer"></i><span class="time-display">00:00</span></div><button data-timer="toggle" aria-label="Iniciar contador"><i data-lucide="play"></i></button><button data-timer="reset" aria-label="Zerar contador"><i data-lucide="rotate-ccw"></i></button></div></header>
-      <div class="content"><section class="demo-launch panel" aria-labelledby="demoLaunchTitle">
-        <div class="demo-visual" aria-hidden="true"><div class="demo-orbit demo-orbit-one"></div><div class="demo-orbit demo-orbit-two"></div><div class="demo-visual-core"><i data-lucide="workflow"></i></div><div class="demo-visual-node demo-node-user"><i data-lucide="user-round"></i><span>Solicitante</span></div><div class="demo-visual-node demo-node-ti"><i data-lucide="headset"></i><span>Central TI</span></div><span class="demo-signal demo-signal-one"></span><span class="demo-signal demo-signal-two"></span></div>
-        <div class="demo-launch-copy"><span class="tag violet">DEMONSTRA&Ccedil;&Atilde;O INTERATIVA &middot; DEVFLOW</span><h3 id="demoLaunchTitle">Do pedido ao atendimento, <span>sem perder o contexto.</span></h3><p>Abra uma demanda como solicitante e acompanhe sua chegada &agrave; equipe de TI. Explore o Kanban, as aprova&ccedil;&otilde;es, a conversa p&uacute;blica ou interna, o hist&oacute;rico de auditoria e a observabilidade.</p><div class="demo-flow-pills" aria-label="Etapas da demonstra&ccedil;&atilde;o"><span><i data-lucide="file-plus-2"></i> Portal do usu&aacute;rio</span><i data-lucide="arrow-right" class="demo-flow-arrow"></i><span><i data-lucide="kanban"></i> Central de TI</span></div><a class="demo-start-button" id="launchDemo" href="devflow-demonstracao.html"><i data-lucide="play"></i> Iniciar demonstra&ccedil;&atilde;o</a><small class="demo-launch-hint">A experi&ecirc;ncia abre em um arquivo pr&oacute;prio. Use Voltar no navegador para retornar a esta apresenta&ccedil;&atilde;o.</small></div>
-      </section></div>
-      <footer class="slide-footer"><div class="footer-brand"><span class="brand-mark">&#10022;</span> DevFlow</div><span>Portal do solicitante &rarr; Central de Opera&ccedil;&otilde;es da TI</span></footer>
-    </section>
-  </main>
-  <div class="progress" id="progress"></div><div class="counter" id="counter" aria-live="polite">01 / 09</div>
-  <nav class="nav" aria-label="Navegação dos slides"><button id="prevSlide" aria-label="Slide anterior"><i data-lucide="arrow-left"></i></button><button id="nextSlide" aria-label="Próximo slide"><i data-lucide="arrow-right"></i></button></nav>
-  <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="drawer" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle">Detalhes</h2><button class="close-btn" id="closeDrawer" aria-label="Fechar painel"><i data-lucide="x"></i></button></div><div class="drawer-content" id="drawerContent"></div></aside>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    (function(){
-      const slides=[...document.querySelectorAll('.slide')];
-      const counter=document.getElementById('counter'), progress=document.getElementById('progress');
-      const prev=document.getElementById('prevSlide'),next=document.getElementById('nextSlide');
-      let current=0, timerRemaining=120, timerInterval=null, timerRunning=false, toastTimeout, drawerReturnFocus=null;
-      const timerValues=slides.map(s=>Number(s.dataset.time));
-      const requestedSlide=slides.findIndex(slide=>slide.id===decodeURIComponent(location.hash.slice(1)));
-      if(requestedSlide>0)current=requestedSlide;
-      timerRemaining=timerValues[current];
-      slides.forEach((slide,index)=>{const header=slide.querySelector('.slide-header'),intro=header.firstElementChild;intro.classList.add('slide-intro');header.insertAdjacentHTML('afterbegin',`<div class="brand-lockup" aria-label="Supernova DevFlow"><svg viewBox="0 0 64 64" role="img" aria-label="Símbolo Supernova"><defs><linearGradient id="supernova-gradient-${index}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B2FC9"/><stop offset=".5" stop-color="#E11D48"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><path fill="url(#supernova-gradient-${index})" d="M31 2 50 8q7 2 9 10l3 19q1 7-5 12L40 61q-6 4-12 1L9 52q-7-3-7-11l1-20q0-7 7-10L26 3q2-1 5-1Z"/><path fill="#fff" d="m32 12 4.7 14.8L52 32l-15.3 5.2L32 52l-4.7-14.8L12 32l15.3-5.2L32 12Z" transform="rotate(18 32 32)"/></svg><span class="brand-name">supernova</span><span class="brand-divider"></span><span class="product-name">DevFlow</span></div>`)});
-      const formatTime=n=>{const v=Math.max(0,Math.floor(n));return `${String(Math.floor(v/60)).padStart(2,'0')}:${String(v%60).padStart(2,'0')}`};
-      function updateTimer(){slides[current].querySelector('.time-display').textContent=formatTime(timerRemaining);const toggle=slides[current].querySelector('[data-timer="toggle"]'),icon=timerRunning?'pause':'play';toggle.setAttribute('aria-label',timerRunning?'Pausar cronômetro':'Iniciar cronômetro');if(toggle.dataset.timerIcon!==icon){toggle.dataset.timerIcon=icon;toggle.innerHTML=`<i data-lucide="${icon}"></i>`;icons()}}
-      function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}timerRunning=false}
-      function resetTimer(){stopTimer();timerRemaining=timerValues[current];updateTimer()}
-      function startTimer(){if(timerRunning)return;timerRunning=true;updateTimer();timerInterval=setInterval(()=>{if(timerValues[current]===0){timerRemaining++;}else if(timerRemaining>0){timerRemaining--;}else{stopTimer();showToast('Tempo desta etapa concluído.', 'success')}updateTimer()},1000)}
-      function showSlide(index){if(index<0||index>=slides.length||index===current)return;stopTimer();slides[current].classList.remove('active');slides[current].querySelector('.content').scrollTop=0;current=index;slides[current].classList.add('active');slides[current].querySelector('.content').scrollTop=0;timerRemaining=timerValues[current];counter.textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;progress.style.width=`${((current+1)/slides.length)*100}%`;prev.disabled=false;prev.setAttribute('aria-label',current===0?'Voltar para a apresentação inicial':'Slide anterior');next.disabled=current===slides.length-1;updateTimer();closeDrawer();if(slides[current].querySelector('#archMap'))requestAnimationFrame(drawArchitectureConnections)}
-      function returnToOpening(){stopTimer();closeDrawer();location.href='devflow-abertura.html'}
-      prev.addEventListener('click',()=>{if(current===0)returnToOpening();else showSlide(current-1)});next.addEventListener('click',()=>showSlide(current+1));
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();return}if(document.getElementById('drawer').classList.contains('open'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();showSlide(current+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(current===0)returnToOpening();else showSlide(current-1)}});
-      document.querySelectorAll('[data-timer="toggle"]').forEach(btn=>btn.addEventListener('click',()=>{if(timerRunning){stopTimer();updateTimer()}else startTimer()}));
-      document.querySelectorAll('[data-timer="reset"]').forEach(btn=>btn.addEventListener('click',resetTimer));
-      const launchDemo=document.getElementById('launchDemo');
-      launchDemo.addEventListener('click',event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();document.querySelector('.deck').classList.add('is-leaving');const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;window.setTimeout(()=>{window.location.href=launchDemo.href},delay)});
-      function icons(){if(window.lucide)window.lucide.createIcons()}
-      const drawer=document.getElementById('drawer'),backdrop=document.getElementById('drawerBackdrop');
-      function openDrawer(title,content){drawerReturnFocus=document.activeElement;document.getElementById('drawerTitle').textContent=title;document.getElementById('drawerContent').innerHTML=content;drawer.setAttribute('aria-hidden','false');drawer.classList.add('open');backdrop.classList.add('open');document.getElementById('closeDrawer').focus();icons()}
-      function closeDrawer(){if(drawer.contains(document.activeElement)){const target=drawerReturnFocus&&drawerReturnFocus.closest('.slide.active')?drawerReturnFocus:(next.disabled?prev:next);target.focus()}drawer.setAttribute('aria-hidden','true');drawer.classList.remove('open');backdrop.classList.remove('open');drawerReturnFocus=null}
-      document.getElementById('closeDrawer').addEventListener('click',closeDrawer);backdrop.addEventListener('click',closeDrawer);
-      const requirements=[
-        {group:'functionalRequirements',code:'RF 01',title:'Entrar com a conta adequada a cada pessoa',summary:'Acesso corporativo por Microsoft/Google (login único) ou login manual para externos e contingência.',how:'A equipe entra com a conta corporativa por um login único (SSO). Um parceiro ou usuário sem essa conta pode usar e-mail e senha, recuperar o acesso e, se necessário, confirmar com uma verificação extra (MFA). Depois do login, a pessoa vê apenas as demandas permitidas para seu perfil.',why:'A solicitação não depende de encontrar uma conversa antiga nem de compartilhar contas. A Supernova mantém uma porta de entrada única mesmo quando alguém não tem identidade corporativa.'},
-        {group:'functionalRequirements',code:'RF 02',title:'Abrir uma demanda com contexto suficiente',summary:'Formulário orientado por área, tipo, descrição e evidências anexadas.',how:'A pessoa escolhe a área e o tipo de pedido, explica o que aconteceu, descreve o resultado esperado e pode anexar uma evidência. O sistema registra quem pediu, quando pediu e os dados necessários para a triagem.',why:'A TI deixa de reconstruir o pedido a partir de mensagens espalhadas e de perguntar várias vezes as mesmas informações. O chamado já chega com contexto e histórico.'},
-        {group:'functionalRequirements',code:'RF 03',title:'Calcular prioridade e acompanhar o prazo',summary:'Impacto e urgência orientam a prioridade inicial e o prazo de atendimento (SLA).',how:'O solicitante descreve, em linguagem simples, quantas pessoas ou operações foram afetadas e quando precisa de retorno. O sistema sugere uma prioridade e inicia o acompanhamento do prazo de atendimento; a TI pode validar a classificação.',why:'Uma mensagem que chega mais alto no WhatsApp não ganha prioridade automaticamente. A fila passa a usar critérios visíveis e o solicitante consegue entender o prazo esperado.'},
-        {group:'functionalRequirements',code:'RF 04',title:'Mover cada pedido por etapas com regras claras',summary:'A esteira de prioridades e o fluxo de status automatizado orientam o trabalho.',how:'Após a triagem, a demanda passa por etapas como backlog, execução e conclusão. O sistema registra cada mudança e pode bloquear o avanço enquanto uma aprovação de gestor estiver pendente.',why:'Todos conseguem saber se o pedido está sendo avaliado, planejado ou executado. Isso evita demandas esquecidas, mudanças de etapa sem explicação e trabalho iniciado sem a aprovação necessária.'},
-        {group:'functionalRequirements',code:'RF 05',title:'Conversar e compartilhar evidências no próprio pedido',summary:'Comentários, anexos e atualizações ficam ligados à demanda certa.',how:'A equipe e o solicitante registram perguntas, respostas e arquivos no histórico do pedido. A TI pode manter notas internas separadas das mensagens públicas, sem expor conversas operacionais ao solicitante.',why:'Decisões e arquivos deixam de ficar presos ao e-mail pessoal de alguém. Quem assume a demanda depois encontra o contexto no mesmo lugar.'},
-        {group:'functionalRequirements',code:'RF 06',title:'Administrar acesso e enxergar o resultado do trabalho',summary:'Perfis, áreas, indicadores e trilha de auditoria apoiam a gestão.',how:'Administradores mantêm usuários, departamentos e permissões. Gestores acompanham volume, prioridade, prazo e mudanças; o histórico registra quem fez cada ação e quando.',why:'A liderança substitui planilhas montadas manualmente por uma visão consistente da fila. Também consegue responder com evidências quando surge uma dúvida sobre uma alteração.'},
-        {group:'qualityRequirements',code:'RNF 01',title:'Proteger o acesso e as credenciais',summary:'Login corporativo único (SSO), senha protegida e verificação extra (MFA) opcional.',how:'A aplicação encaminha o login corporativo ao provedor Microsoft/Google. No login manual, não guarda a senha original: guarda somente um código protegido (hash), oferece recuperação controlada e permite uma verificação extra (MFA). As permissões são conferidas depois de qualquer forma de entrada.',why:'Se alguém descobrir o código armazenado, não consegue ler a senha original. E usar o login manual não dá acesso a informações que a pessoa não deveria consultar.'},
-        {group:'qualityRequirements',code:'RNF 02',title:'Manter o serviço disponível durante falhas pontuais',summary:'Componentes redundantes, filas e tentativas controladas reduzem interrupções.',how:'A infraestrutura pode distribuir o serviço por zonas de disponibilidade. Tarefas demoradas, como notificações, entram em uma fila e podem ser tentadas novamente sem obrigar a pessoa a reenviar o pedido.',why:'Um pico de solicitações ou a falha temporária de uma integração não deve apagar demandas nem travar o formulário para todo mundo.'},
-        {group:'qualityRequirements',code:'RNF 03',title:'Responder rápido e crescer sem perder desempenho',summary:'Entrega de conteúdo perto da pessoa, memória rápida (Redis) e mais capacidade quando necessário.',how:'Uma rede de distribuição (CDN) entrega arquivos perto de cada pessoa. Redis mantém dados consultados com frequência em memória, e novas instâncias de serviço podem ser adicionadas conforme a procura. Métricas de resposta mostram quando é preciso ampliar capacidade.',why:'O portal deve continuar utilizável tanto para o piloto quanto quando mais áreas e milhares de pessoas passarem a usá-lo.'},
-        {group:'qualityRequirements',code:'RNF 04',title:'Respeitar privacidade e a LGPD',summary:'Coletar o necessário, limitar acesso e controlar retenção e descarte.',how:'Cada dado tem uma finalidade e um prazo definido. Informações sensíveis podem ser mascaradas, e regras por perfil e área restringem, por exemplo, demandas de Saúde ou Jurídico.',why:'Uma fila central não significa que todos podem ler tudo. A informação necessária para resolver o pedido fica disponível apenas a quem tem motivo para acessá-la.'},
-        {group:'qualityRequirements',code:'RNF 05',title:'Ser simples de usar em diferentes telas',summary:'Interface responsiva, linguagem direta, acessibilidade e estados compreensíveis.',how:'Formulários e quadros se adaptam a computador e celular, apresentam rótulos claros e dão retorno visível ao salvar, enviar ou encontrar um erro.',why:'Quando pedir ajuda é difícil, as pessoas voltam ao WhatsApp. Uma experiência compreensível facilita a adoção e reduz erros no preenchimento.'},
-        {group:'qualityRequirements',code:'RNF 06',title:'Permitir evolução e suporte com segurança',summary:'Partes independentes, combinações claras entre elas, testes e registros técnicos facilitam mudanças.',how:'A aplicação separa responsabilidades em partes menores, define como elas conversam, valida mudanças com testes e acompanha erros e tempos de resposta.',why:'A equipe pode corrigir ou ampliar uma parte do produto sem precisar refazer tudo, e tem informação para investigar um problema em vez de depender de suposições.'}
-      ];
-      requirements.forEach(item=>{const container=document.getElementById(item.group);container.insertAdjacentHTML('beforeend',`<button class="req-row" type="button" data-requirement="${item.code}"><span class="req-num">${item.code}</span><span><strong>${item.title}</strong><p>${item.summary}</p><small class="req-open">Clique para ver exemplo e benefício</small></span></button>`)});
-      document.querySelectorAll('[data-requirement]').forEach(button=>button.addEventListener('click',()=>{const item=requirements.find(requirement=>requirement.code===button.dataset.requirement);openDrawer(`${item.code} · ${item.title}`,`<p><span class="tag blue">${item.code.startsWith('RF')?'Requisito funcional':'Requisito não funcional'}</span></p><h3>Como funciona na prática</h3><p>${item.how}</p><h3>Qual problema resolve</h3><p>${item.why}</p>`)}));
-      const archInfo={
-        'Front-End (Next.js + Tailwind + CloudFront)':{role:'Entrega o portal que o solicitante e a equipe de TI usam. Next.js organiza a aplicação, Tailwind mantém a interface consistente e o CloudFront distribui os arquivos por uma CDN.',tradeoff:'A interface pode ser publicada sem esperar por uma mudança na API e fica próxima das pessoas usuárias. Em contrapartida, os contratos entre tela e serviços precisam ser versionados e testados.'},
-        'API Gateway & Auth (SSO + Login Manual)':{role:'É a entrada controlada do sistema: recebe as chamadas, valida tokens e encaminha pedidos. Aceita identidade corporativa SSO e login manual de acordo com a política definida.',tradeoff:'Centraliza autenticação, limites e observabilidade das chamadas. Adiciona uma camada que precisa de configuração e monitoramento, mas evita espalhar essas regras por toda a aplicação.'},
-        'Back-End Modular (API REST + WebSockets)':{role:'Serviços modulares cuidam das regras de negócio por domínio. A API REST atende operações como criar uma demanda; WebSockets notificam mudanças de status sem recarregar a tela.',tradeoff:'Separar responsabilidades permite testar e evoluir cada domínio com clareza. O custo é coordenar contratos, monitorar integrações e tratar falhas entre serviços.'},
-        'Workers Assíncronos':{role:'Workers executam tarefas que não precisam bloquear a resposta da API, como notificações, processamento de anexos e rotinas demoradas.',tradeoff:'A execução em segundo plano melhora a resposta percebida e absorve picos. Exige retentativas, monitoramento da fila e tratamento de tarefas que falham.'},
-        'Mensageria & Cache (SQS/RabbitMQ + Redis)':{role:'A fila recebe tarefas demoradas — como avisos e processamento de anexos — para serem executadas em segundo plano. Redis acelera dados consultados com frequência.',tradeoff:'Fila e cache ajudam a absorver picos e reduzem consultas repetidas. Exigem política de retentativa, monitoramento de mensagens pendentes e invalidação cuidadosa do cache.'},
-        'Persistência (PostgreSQL Multi-AZ + Storage S3)':{role:'PostgreSQL guarda demandas, usuários, estados e relações com consistência. S3 guarda arquivos fora das tabelas transacionais. Multi-AZ mantém cópias em zonas distintas.',tradeoff:'O banco relacional oferece integridade e consultas confiáveis; o armazenamento de objetos é adequado a anexos. A equipe precisa administrar backups, permissões, custos e recuperação.'}
-      };
-      const architectureLinks=[
-        {from:'frontend',to:'gateway',label:'HTTPS / JSON'},
-        {from:'gateway',to:'api',label:'REST / JWT'},
-        {from:'gateway',to:'websocket',label:'Tempo real'},
-        {from:'api',to:'redis',label:'Cache'},
-        {from:'api',to:'queue',label:'Eventos'},
-        {from:'api',to:'postgres',label:'SQL'},
-        {from:'workers',to:'storage',label:'Anexos'}
-      ];
-      function drawArchitectureConnections(){
-        const map=document.getElementById('archMap'),svg=document.getElementById('archWires'),labels=document.getElementById('archWireLabels');
-        if(!map||!svg||!labels||!map.clientWidth)return;
-        const bounds=map.getBoundingClientRect(),width=map.clientWidth,height=map.clientHeight;
-        svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-        svg.innerHTML='<defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c084fc"/></marker></defs>';
-        labels.replaceChildren();
-        architectureLinks.forEach((link,index)=>{
-          const from=map.querySelector(`[data-arch-node="${link.from}"]`),to=map.querySelector(`[data-arch-node="${link.to}"]`);
-          if(!from||!to)return;
-          const source=from.getBoundingClientRect(),target=to.getBoundingClientRect();
-          const sx=source.right-bounds.left,sy=source.top+source.height/2-bounds.top;
-          const tx=target.left-bounds.left,ty=target.top+target.height/2-bounds.top;
-          const midX=sx+(tx-sx)/2,id=`arch-flow-${index}`;
-          const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-          path.setAttribute('id',id);path.setAttribute('class','arch-edge');path.setAttribute('marker-end','url(#arch-arrow)');
-          path.setAttribute('d',`M ${sx} ${sy} H ${midX} V ${ty} H ${tx}`);
-          svg.appendChild(path);
-          if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-            const particle=document.createElementNS('http://www.w3.org/2000/svg','circle');
-            particle.setAttribute('r','3.2');particle.setAttribute('class','arch-particle');
-            const motion=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
-            motion.setAttribute('dur',`${2.4+(index%3)*.4}s`);motion.setAttribute('begin',`${index*.18}s`);motion.setAttribute('repeatCount','indefinite');
-            const pathRef=document.createElementNS('http://www.w3.org/2000/svg','mpath');
-            pathRef.setAttribute('href',`#${id}`);pathRef.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',`#${id}`);
-            motion.appendChild(pathRef);particle.appendChild(motion);svg.appendChild(particle);
-          }
-          const badge=document.createElement('span');
-          badge.className='arch-wire-label';badge.textContent=link.label;
-          badge.style.left=`${midX}px`;badge.style.top=`${(sy+ty)/2}px`;labels.appendChild(badge);
-        });
-      }
-      document.querySelectorAll('.arch-component').forEach(btn=>btn.addEventListener('click',()=>{const info=archInfo[btn.dataset.info];if(info)openDrawer(btn.dataset.info,`<p><span class="tag cyan">Papel técnico</span></p><p>${info.role}</p><h3>Por que escolher · ADR</h3><p>${info.tradeoff}</p>`)}));
-      window.addEventListener('resize',()=>requestAnimationFrame(drawArchitectureConnections));
-      requestAnimationFrame(drawArchitectureConnections);
-      const tableDefinitions={
-        usuarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","departamento_id UUID REFERENCES departamentos(id)","perfil_id UUID REFERENCES perfis(id)","nome VARCHAR(160) NOT NULL","email VARCHAR(254) UNIQUE NOT NULL","senha_hash VARCHAR(255)","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'departamentos 1:N usuarios · perfis 1:N usuarios · usuarios 1:N demandas'},
-        departamentos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(120) NOT NULL UNIQUE","ativo INT NOT NULL DEFAULT 1","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'departamentos 1:N usuarios · departamentos 1:N demandas'},
-        perfis:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(80) NOT NULL UNIQUE","permissoes JSONB NOT NULL DEFAULT '{}'::jsonb","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'perfis 1:N usuarios'},
-        demandas:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","solicitante_id UUID NOT NULL REFERENCES usuarios(id)","departamento_id UUID REFERENCES departamentos(id)","status_id INT NOT NULL REFERENCES status(id)","prioridade_id INT NOT NULL REFERENCES prioridades(id)","titulo VARCHAR(180) NOT NULL","descricao TEXT","dados_extras JSONB","criada_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios, anexos, logs_auditoria e historico_status'},
-        status:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","ordem INT NOT NULL","ativo INT NOT NULL DEFAULT 1"],relations:'status 1:N demandas · status 1:N historico_status'},
-        prioridades:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","peso INT NOT NULL","prazo_horas INT NOT NULL"],relations:'prioridades 1:N demandas'},
-        comentarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","usuario_id UUID NOT NULL REFERENCES usuarios(id)","corpo TEXT NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios · usuarios 1:N comentarios'},
-        anexos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","usuario_id UUID NOT NULL REFERENCES usuarios(id)","storage_key VARCHAR(500) NOT NULL","nome_arquivo VARCHAR(255) NOT NULL","enviado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N anexos · usuários 1:N anexos'},
-        logs_auditoria:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","usuario_id UUID REFERENCES usuarios(id)","demanda_id UUID REFERENCES demandas(id)","evento JSONB NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'usuarios 1:N logs_auditoria · demandas 1:N logs_auditoria'},
-        historico_status:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","status_anterior_id INT REFERENCES status(id)","status_novo_id INT NOT NULL REFERENCES status(id)","alterado_por UUID REFERENCES usuarios(id)","alterado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N historico_status · status 1:N historico_status'}
-      };
-      function highlightTable(name){document.querySelectorAll('.erd-link').forEach(path=>path.classList.toggle('active',path.dataset.rel.split(' ').includes(name)));document.querySelectorAll('.erd-node').forEach(node=>node.classList.toggle('selected',node.dataset.table===name))}
-      document.querySelectorAll('.erd-node').forEach(node=>{node.addEventListener('mouseenter',()=>highlightTable(node.dataset.table));node.addEventListener('focus',()=>highlightTable(node.dataset.table));node.addEventListener('mouseleave',()=>{if(!document.querySelector('.erd-node:focus'))highlightTable('')});node.addEventListener('click',()=>{const name=node.dataset.table,def=tableDefinitions[name];highlightTable(name);openDrawer(`Tabela · ${name}`,`<p><span class="tag cyan">Modelo relacional</span></p><p>${def.relations}</p><h3 style="font-size:12px;color:#e5edf8">CREATE TABLE</h3><pre>CREATE TABLE ${name} (
-  ${def.fields.join(',\n  ')}
-);</pre><p>Tipos e referências ilustram a estrutura proposta; índices, políticas de retenção e restrições adicionais são definidos na implementação.</p>`)})});
-      document.querySelectorAll('.erd-link').forEach(path=>{const highlight=()=>{path.classList.add('active');const names=path.dataset.rel.split(' ');document.querySelectorAll('.erd-node').forEach(n=>n.classList.toggle('selected',names.includes(n.dataset.table)))};path.addEventListener('mouseenter',highlight);path.addEventListener('click',highlight);path.addEventListener('mouseleave',()=>highlightTable(''))});
-      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.erd-link').forEach((path,index)=>{const id=`erd-relation-${index}`;path.id=id;const particle=document.createElementNS('http://www.w3.org/2000/svg','circle');particle.setAttribute('r','3');particle.setAttribute('class','erd-particle');const motion=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');motion.setAttribute('dur',`${3.6+(index%4)*0.45}s`);motion.setAttribute('begin',`${index*0.12}s`);motion.setAttribute('repeatCount','indefinite');const pathRef=document.createElementNS('http://www.w3.org/2000/svg','mpath');pathRef.setAttribute('href',`#${id}`);pathRef.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',`#${id}`);motion.appendChild(pathRef);particle.appendChild(motion);path.parentNode.appendChild(particle)})}
-      function showToast(message,type){const el=document.getElementById('toast');el.textContent=message;el.className=`toast show ${type||''}`;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.className='toast',3000)}
-      let deployInterval=null;
-      function simulateDeploy(success){
-        if(deployInterval)clearTimeout(deployInterval);
-        const stages=[...document.querySelectorAll('[data-pipe-step]')],logs=document.getElementById('pipelineLogs'),status=document.getElementById('pipelineStatus'),buttons=[document.getElementById('deploySuccess'),document.getElementById('deployFailure')];
-        stages.forEach(stage=>stage.classList.remove('running','done','failed'));
-        buttons.forEach(button=>button.disabled=true);
-        const messages=['Commit recebido; lint e convenções aprovados.','Build concluído; testes unitários, integração e E2E aprovados.','SAST, bibliotecas e imagem de container sem bloqueios.','Imagem versionada, assinada e enviada ao registry.','Deploy em staging concluído; aceite UAT registrado.','Canary iniciado: direcionando 10% do tráfego e verificando saúde.'];
-        const lines=[`$ git push origin feature/demanda-${success?'release':'rollback'}`];
-        logs.textContent=lines.join('\n');status.textContent='Pipeline em execução: commit, testes, segurança e deploy.';status.style.color='#67e8f9';
-        let step=0;
-        const finish=message=>{clearTimeout(deployInterval);deployInterval=null;buttons.forEach(button=>button.disabled=false);status.textContent=message;status.style.color=success?'#6ee7b7':'#fda4af';showToast(message,success?'success':'error')};
-        const runStep=()=>{
-          const current=stages[step];current.classList.add('running');
-          lines.push(`[${new Date().toLocaleTimeString('pt-BR')}] ${messages[step]}`);logs.textContent=lines.join('\n');logs.scrollTop=logs.scrollHeight;
-          deployInterval=setTimeout(()=>{
-            current.classList.remove('running');
-            if(!success&&step===stages.length-1){
-              current.classList.add('failed');
-              lines.push(`[${new Date().toLocaleTimeString('pt-BR')}] Alerta: erro de saúde no canary 10%; promoção interrompida.`);
-              lines.push(`[${new Date().toLocaleTimeString('pt-BR')}] Rollback automático: tráfego voltou para a versão estável.`);
-              logs.textContent=lines.join('\n');logs.scrollTop=logs.scrollHeight;finish('Falha simulada detectada; rollback automático concluído.');return;
-            }
-            current.classList.add('done');
-            if(step===stages.length-1){
-              lines.push(`[${new Date().toLocaleTimeString('pt-BR')}] Saúde confirmada; tráfego ampliado 10% → 50% → 100%.`);
-              logs.textContent=lines.join('\n');logs.scrollTop=logs.scrollHeight;finish('Deploy completo simulado; produção saudável em 100%.');return;
-            }
-            step++;runStep();
-          },520);
-        };
-        runStep();
-      }
-      document.getElementById('deploySuccess').addEventListener('click',()=>simulateDeploy(true));document.getElementById('deployFailure').addEventListener('click',()=>simulateDeploy(false));
-      document.getElementById('deploySuccess').addEventListener('click',()=>simulateDeploy(true));document.getElementById('deployFailure').addEventListener('click',()=>simulateDeploy(false));
-      const growthValues=[100,200,350,600,1000,1500,2500,5000,8000,11000,15000,18000,22000,25000,30000,35000,40000,45000,48000,50000];
-      const growthPhases={pilot:{name:'Fase 1 \u00b7 Piloto \u00b7 100\u20131k usu\u00e1rios',summary:'Validar o fluxo e estabelecer a linha de base.',latency:'< 260 ms',availability:'99,9%',capacity:'250 req/s',roadmap:'pilot'},areas:{name:'Fase 2 \u00b7 \u00c1reas \u00b7 1k\u201315k usu\u00e1rios',summary:'Expandir com cache distribu\u00eddo e escala horizontal.',latency:'< 190 ms',availability:'99,95%',capacity:'1.200 req/s',roadmap:'areas'},national:{name:'Fase 3 \u00b7 Nacional \u00b7 15k\u201330k usu\u00e1rios',summary:'Distribuir tr\u00e1fego e aliviar leituras do banco.',latency:'< 160 ms',availability:'99,95%',capacity:'2.400 req/s',roadmap:'national'},scale:{name:'Fase 4 \u00b7 Scale \u00b7 50k+ usu\u00e1rios',summary:'Absorver picos com processamento ass\u00edncrono e redund\u00e2ncia.',latency:'< 145 ms',availability:'99,95%',capacity:'3.200+ req/s',roadmap:'national'}};
-      function growthPhaseForIndex(index){if(index<5)return 'pilot';if(index<11)return 'areas';if(index<15)return 'national';return 'scale'}
-      function updateGrowthPhase(key){const phase=growthPhases[key];if(!phase)return;document.querySelectorAll('.growth-phases [data-growth-phase]').forEach(button=>{const active=button.dataset.growthPhase===key;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active))});document.querySelectorAll('.growth-point').forEach(button=>button.classList.toggle('active',button.dataset.growthPhase===key));document.getElementById('phaseName').textContent=phase.name;document.getElementById('phaseSummary').textContent=phase.summary;document.getElementById('phaseLatency').textContent=phase.latency;document.getElementById('phaseAvailability').textContent=phase.availability;document.getElementById('phaseCapacity').textContent=phase.capacity;document.querySelectorAll('[data-roadmap-phase]').forEach(card=>card.classList.toggle('phase-active',card.dataset.roadmapPhase===phase.roadmap))}
-      const growthBars=document.getElementById('growthBars');
-      growthBars.innerHTML=growthValues.map((value,index)=>{const phase=growthPhaseForIndex(index),height=8+Math.pow(index/19,1.42)*82,label=value===50000?'50.000+':value.toLocaleString('pt-BR');return '<button type="button" class="growth-point" data-growth-phase="'+phase+'" aria-label="'+label+' usu&aacute;rios &middot; '+phase+'"><span class="growth-bar" style="--bar-height:'+height+'%"></span></button>'}).join('');
-      document.querySelectorAll('.growth-phases [data-growth-phase]').forEach(button=>button.addEventListener('click',()=>updateGrowthPhase(button.dataset.growthPhase)));
-      growthBars.addEventListener('click',event=>{const button=event.target.closest('.growth-point');if(button)updateGrowthPhase(button.dataset.growthPhase)});
-      updateGrowthPhase('pilot');
-      slides.forEach((slide,index)=>{slide.querySelector('.content').scrollTop=0;slide.classList.toggle('active',index===current)});counter.textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;progress.style.width=`${((current+1)/slides.length)*100}%`;prev.disabled=false;prev.setAttribute('aria-label',current===0?'Voltar para a apresentação inicial':'Slide anterior');next.disabled=current===slides.length-1;updateTimer();icons();
-    })();
-  </script>
+<div class="ctrl"><span id="count"></span><button id="prev" aria-label="Anterior">←</button><button id="play" aria-label="Pausar ou continuar">❚❚</button><button id="next" aria-label="Próximo">→</button></div>
+<div id="bar"></div>
+<input type="file" id="file" accept="image/*" hidden>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), slides=[...document.querySelectorAll('.slide')];
+const dur=[6500,8500,7000,11000,10000,0];
+let cur=0,auto=true,timers=[],next,raf;
+const later=(f,t)=>timers.push(setTimeout(f,t));
+
+function fit(){$('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+addEventListener('resize',fit);fit();
+
+[['Pedidos por WhatsApp e e-mail','Portal único com entrada assistida'],['Sem backlog','Backlog único e visível'],['Sem priorização','Score de impacto × urgência'],['Sem SLA','SLA por prioridade, com alerta'],['Sem histórico de mudanças','Histórico imutável'],['Sem rastreabilidade','Demanda ligada a commit e deploy']]
+.forEach(([a,c],i)=>$('#ba').insertAdjacentHTML('beforeend',`<div class="line in" style="--d:${.5+i*.3}s"><div class="a">${a}</div><div class="s">→</div><div class="c">${c}</div></div>`));
+
+const stages=[['Aberta','solicitante'],['Triagem','IA + analista'],['Priorizada','backlog'],['Desenvolvimento','branch DF-0142'],['Homologação','aceite da área'],['Produção','deploy rastreado']];
+stages.forEach(([n,d],i)=>$('#track').insertAdjacentHTML('beforeend',`<div class="node" style="left:${i*20}%">${i+1}<p>${n}<small>${d}</small></p></div>`));
+const logs=['demanda criada por financeiro','triagem confirmada: P1, SLA iniciado','movida para o topo do backlog','branch e pull request vinculados','homologação aprovada pela área','release publicada em produção, solicitante avisado'];
+
+/* céu: partículas que formam um núcleo */
+const cx=$('#sky').getContext('2d');
+function sky(){
+  const cores=['#8B2FC9','#E11D48','#F97316','#ffffff'];
+  const ps=Array.from({length:520},(_,i)=>({a:Math.random()*6.283,r:120+Math.random()*900,t:430+Math.random()*330,s:Math.random()*2.2+.6,c:cores[i%4]}));
+  const t0=performance.now();
+  (function draw(now){
+    const t=(now-t0)/1000,k=1-Math.pow(1-Math.min(Math.max(t,0)/2.6,1),3);
+    cx.clearRect(0,0,1600,900);
+    for(const p of ps){
+      const r=p.r+(p.t-p.r)*k,a=p.a+t*.07;
+      cx.globalAlpha=.25+.6*k;cx.fillStyle=p.c;cx.beginPath();
+      cx.arc(800+Math.cos(a)*r*1.35,450+Math.sin(a)*r*.7,p.s,0,6.283);cx.fill();
+    }
+    raf=requestAnimationFrame(draw);
+  })(t0);
+}
+
+function triage(){
+  const txt='Oi! O boleto de alguns clientes está saindo com valor errado desde ontem. Podem ver? 😟';
+  const el=$('#typed'),rows=slides[3].querySelectorAll('.row'),ok=$('#ok'),chars=[...txt];
+  el.textContent='';rows.forEach(r=>r.classList.remove('on'));ok.className='ok';ok.textContent='Analista confirma a triagem';$('#step').textContent='Aguardando pedido';
+  chars.forEach((_,i)=>later(()=>el.textContent=chars.slice(0,i+1).join(''),800+i*34));
+  ['Entendendo o pedido...','Classificando...','Buscando similares...','Sugestão pronta'].forEach((s,i)=>later(()=>$('#step').textContent=s,3900+i*750));
+  rows.forEach((r,i)=>later(()=>r.classList.add('on'),4400+i*550));
+  later(()=>ok.classList.add('on'),7400);
+  later(()=>{ok.classList.add('done');ok.textContent='✓ Confirmada. Entrou no backlog'},8900);
+}
+
+function flow(){
+  const nodes=slides[4].querySelectorAll('.node');
+  nodes.forEach(n=>n.classList.remove('on'));$('#fill').style.width='0';$('#log').innerHTML='';
+  logs.forEach((l,i)=>later(()=>{
+    nodes[i].classList.add('on');$('#fill').style.width=i*20+'%';
+    $('#log').insertAdjacentHTML('beforeend',`<div><b>DF-0142</b> · ${l}</div>`);
+  },900+i*1200));
+}
+
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  timers.forEach(clearTimeout);timers=[];clearTimeout(next);cancelAnimationFrame(raf);
+  slides.forEach(s=>s.classList.remove('active'));
+  void document.body.offsetWidth;
+  slides[cur].classList.add('active');
+  document.body.classList.toggle('light',slides[cur].classList.contains('light'));
+  $('#bar').style.clipPath=`inset(0 ${100-(cur+1)/slides.length*100}% 0 0)`;
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  if(cur===0)sky(); if(cur===3)triage(); if(cur===4)flow();
+  schedule();
+}
+function schedule(){clearTimeout(next);if(auto&&dur[cur])next=setTimeout(()=>go(cur+1),dur[cur])}
+function setAuto(v){auto=v;$('#play').textContent=v?'❚❚':'▶';schedule()}
+let leaving=false;
+function openDeck(e){if(e)e.preventDefault();if(leaving)return;leaving=true;setAuto(false);timers.forEach(clearTimeout);timers=[];clearTimeout(next);cancelAnimationFrame(raf);document.body.classList.add('leaving');setTimeout(()=>{location.href='devflow-conteudo.html#requisitos'},560)}
+$('#startDeck').addEventListener('click',openDeck);
+const manual=i=>{setAuto(false);go(i)};
+$('#prev').onclick=()=>manual(cur-1);
+$('#next').onclick=()=>cur===slides.length-1?openDeck():manual(cur+1);
+$('#play').onclick=()=>setAuto(!auto);
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k==='pagedown'){e.preventDefault();cur===slides.length-1?openDeck():manual(cur+1)}
+  else if(k==='arrowleft'||k==='pageup')manual(cur-1);
+  else if(k===' '){e.preventDefault();document.activeElement.blur();setAuto(!auto)}
+  else if(k==='r'){setAuto(true);go(0)}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(k==='l')$('#file').click();
+});
+
+/* logo oficial: o arquivo é carregado por você (tecla L) */
+function useLogo(src){const l=$('#logo');l.src=src;l.style.display='block';$('#brandMark').style.display='none';$('#nome').style.display='none'}
+try{const s=localStorage.getItem('logo');if(s)useLogo(s)}catch(e){}
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{useLogo(r.result);try{localStorage.setItem('logo',r.result)}catch(x){}};r.readAsDataURL(f)};
+go(0);
+</script>
 </body>
 </html>

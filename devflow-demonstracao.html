@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B101B" />
   <title>DevFlow &middot; Supernova | Demonstra&ccedil;&atilde;o interativa</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
     tailwind.config = {
@@ -15,7 +16,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -24,14 +25,18 @@
   </script>
   <style>
     :root {
-      --bg-deep: #070A13;
-      --surface: #0D1322;
-      --surface-elevated: rgba(16, 24, 42, 0.85);
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --indigo-pill: #5850EC;
-      --cyan-neon: #22D3EE;
+      --bg-deep: #0B101B;
+      --surface: #111827;
+      --surface-elevated: #131B2E;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --indigo-pill: #FF2E63;
+      --coral-neon: #FF6B4A;
+      --cyan-neon: #38BDF8;
+      --tech-blue: #0EA5E9;
+      --governance-purple: #8B5CF6;
       --emerald-neon: #10B981;
-      --magenta-neon: #EC4899;
+      --magenta-neon: #FF2E63;
+      --sla-amber: #F59E0B;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -41,9 +46,7 @@
 
     body {
       background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 18% 0%, rgba(88, 80, 236, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.10) 0%, transparent 45%);
+      background-image: none;
       color: #F8FAFC;
       overflow-x: hidden;
     }
@@ -73,12 +76,24 @@
 
     /* Glassmorphic Interactive Cards */
     .glass-card {
-      background: var(--surface-elevated);
+      background: rgba(255,255,255,.03);
       backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255,255,255,.06);
+      box-shadow: none;
       transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.35s ease;
     }
+    .supernova-primary{background:rgba(255,255,255,.05);color:#e2e8f0;border:1px solid rgba(255,255,255,.1);box-shadow:none;transition:background .2s,transform .2s}
+    .supernova-primary:hover{background:rgba(255,255,255,.1);transform:translateY(-1px);box-shadow:none}
+    .supernova-brand-mark{background:linear-gradient(135deg,#FF2E63,#FF6B4A);color:#fff;box-shadow:0 0 20px rgba(255,46,99,.24)}
+    #applicationTopbar button.role-active{border-color:#FF2E63;background:linear-gradient(110deg,rgba(255,46,99,.18),rgba(255,107,74,.1));color:#fff;box-shadow:0 0 14px rgba(255,46,99,.12)}
+    #requesterActionComposer button[type="submit"]{background:rgba(255,255,255,.05);color:#e2e8f0;border:1px solid rgba(255,255,255,.1)}
+    #requesterActionComposer button[type="submit"]:hover{background:rgba(255,255,255,.1)}
+    body.app-mode{background-color:#0B101B!important;background-image:none!important;color:#F8FAFC}
+    body.app-mode .glass-card{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06);box-shadow:none}
+    body.app-mode .kanban-lane{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06)}
+    body.app-mode #applicationTopbar{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06);color:#F8FAFC}
+    body.app-mode .ticket-inspector-panel.is-open{background:#131B2E!important;border-color:rgba(255,255,255,.06)}
+    .filter-active{border-color:#FF2E63!important;box-shadow:0 0 0 1px rgba(255,46,99,.2),0 0 14px rgba(255,46,99,.1)}
 
     .glass-card-interactive:hover,
     .glass-card-interactive.selected {
@@ -156,7 +171,7 @@
       display: block;
       padding-top: 14px;
       color: #67e8f9;
-      font: 700 9px 'JetBrains Mono', monospace;
+      font: 400 9px 'JetBrains Mono', monospace;
       letter-spacing: .18em;
       opacity: .8;
     }
@@ -233,8 +248,8 @@
     ::-webkit-scrollbar-track { background: #070A13; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
 
-    /* DevFlow application mode: clean ice palette, with a deliberate dark alternative. */
-    body.theme-dark { background:#080d18 !important; color:#f8fafc !important; }
+    /* DevFlow application mode: a restrained dark palette. */
+    body.theme-dark { background-color:#0B101B !important; background-image:none !important; color:#F8FAFC !important; }
     body.app-mode > header { display:none !important; }
     body.app-mode main { max-width:none !important; padding:22px clamp(14px,3vw,44px) 40px !important; }
     body.app-mode .executive-heading, body.app-mode .executive-journey { display:none !important; }
@@ -265,22 +280,78 @@
     .ticket-inspector-panel.is-open #inspComments + form { flex:0 0 auto; margin-top:auto; }
     .ticket-inspector-panel.is-open .context-close { white-space:nowrap; flex:0 0 auto; }
     .requester-tab { border:1px solid #334155; color:#cbd5e1; background:#0f172a; }
-    .requester-tab.active { background:#4f46e5; border-color:#6366f1; color:#fff; }
+    .requester-tab.active { background:linear-gradient(110deg,#FF2E63,#FF6B4A); border-color:#FF2E63; color:#fff; box-shadow:0 6px 20px rgba(255,46,99,.18); }
     body.app-mode #requesterChatView { min-height:58vh; }
     body.app-mode #requesterChatMessages { min-height:28vh; }
-    body.app-mode #applicationTopbar { background:#0f172a; border-color:#263449; color:#f8fafc; }
-    body.app-mode .ticket-inspector-panel.is-open { background:#0c1424 !important; }
-    .handoff-transition { background:radial-gradient(ellipse at 50% 42%,rgba(34,211,238,.12),transparent 38%),linear-gradient(135deg,rgba(7,10,19,.985),rgba(12,20,36,.99)); color:#f8fafc; backdrop-filter:blur(18px); }
+    body.app-mode #applicationTopbar { background:#111827; border-color:rgba(255,255,255,.08); color:#f8fafc; }
+    body.app-mode .ticket-inspector-panel.is-open { background:#131B2E !important; border-color:rgba(255,255,255,.08); }
+    .handoff-transition { background:radial-gradient(ellipse at 50% 42%,rgba(255,46,99,.12),transparent 38%),linear-gradient(135deg,rgba(8,11,20,.985),rgba(19,27,46,.99)); color:#f8fafc; backdrop-filter:blur(18px); }
     .handoff-transition .app-muted { color:#a8b7cc !important; }
     #handoffTransition:not(.hidden) { display:flex !important; flex-direction:column; align-items:center; }
-    .handoff-orb { width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#5b55e9,#7b8cf7);color:#fff;font-size:26px;box-shadow:0 18px 50px rgba(88,80,236,.24);animation:handoffFloat 1.1s ease-in-out infinite alternate; }
-    .handoff-progress { width:min(340px,80vw);height:5px;border-radius:99px;background:#dce5ef;overflow:hidden; }
-    .handoff-progress span { display:block;height:100%;width:40%;border-radius:99px;background:#5b55e9;animation:handoffProgress 1.15s ease-in-out infinite; }
+    .handoff-orb { width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#FF2E63,#FF6B4A);color:#fff;font-size:26px;box-shadow:0 18px 50px rgba(255,46,99,.24);animation:handoffFloat 1.1s ease-in-out infinite alternate; }
+    .handoff-progress { width:min(340px,80vw);height:5px;border-radius:99px;background:#1f2937;overflow:hidden; }
+    .handoff-progress span { display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#FF2E63,#FF6B4A);animation:handoffProgress 1.15s ease-in-out infinite; }
+    .handoff-transition .text-indigo-500{color:#FF2E63!important}
     @keyframes handoffFloat { to { transform:translateY(-7px) scale(1.04); } }
     @keyframes handoffProgress { from { transform:translateX(-110%); } to { transform:translateX(260%); } }
-    .ti-alert-critical { border:2px solid #ef4444 !important;background:linear-gradient(110deg,rgba(127,29,29,.42),rgba(30,12,24,.96)) !important;color:#fee2e2 !important;box-shadow:0 0 0 3px rgba(239,68,68,.10),0 12px 32px rgba(220,38,38,.16) !important; }
-    .ti-alert-normal { border:1px solid #2563eb !important;background:linear-gradient(110deg,rgba(30,58,138,.28),rgba(12,20,36,.96)) !important;color:#dbeafe !important;box-shadow:none !important; }
-    .ti-alert-normal p, .ti-alert-normal i { color:#bfdbfe !important; }
+    .ti-alert-critical { border:2px solid #FF2E63 !important;background:linear-gradient(110deg,rgba(127,29,59,.32),rgba(19,27,46,.96)) !important;color:#ffe4ec !important;box-shadow:0 0 0 3px rgba(255,46,99,.10),0 12px 32px rgba(255,46,99,.16) !important; }
+    .ti-alert-normal { border:1px solid rgba(245,158,11,.4) !important;background:linear-gradient(110deg,rgba(120,53,15,.2),rgba(17,24,39,.96)) !important;color:#fef3c7 !important;box-shadow:none !important; }
+    .ti-alert-normal p, .ti-alert-normal i { color:#fcd34d !important; }
+    .notification-anchor{position:relative}
+    .notification-button{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#111827;color:#cbd5e1;transition:.2s}
+    .notification-button:hover,.notification-button[aria-expanded="true"]{border-color:rgba(255,46,99,.55);color:#FF6B4A;background:#1a1824}
+    .notification-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:2px solid #0B101B;border-radius:999px;background:#FF2E63;color:#fff;font:500 9px 'JetBrains Mono',monospace}
+    .notification-popover{position:absolute;z-index:90;top:calc(100% + 10px);right:0;width:min(360px,calc(100vw - 28px));padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:#131B2E;box-shadow:0 22px 65px rgba(0,0,0,.55);backdrop-filter:blur(16px)}
+    .notification-item{display:flex;width:100%;gap:10px;padding:10px;border:1px solid transparent;border-radius:11px;background:transparent;color:#cbd5e1;text-align:left;transition:.2s}
+    .notification-item:hover{background:#111c30;border-color:#263449}.notification-item.unread{background:#101b2c}
+    .notification-dot{width:7px;height:7px;flex:none;margin-top:5px;border-radius:50%;background:#FF2E63;box-shadow:0 0 10px #FF2E63}
+    .notification-item.read .notification-dot{background:#475569;box-shadow:none}
+    .manager-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 1px}
+    .manager-tab{flex:none;padding:9px 13px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:rgba(255,255,255,.03);color:#94a3b8;font-size:11px;font-weight:500;transition:.2s}
+    .manager-tab.active{border-color:#FF2E63;background:linear-gradient(110deg,#FF2E63,#FF6B4A);color:#fff;box-shadow:0 0 18px rgba(255,46,99,.2)}
+    .manager-view{display:none}.manager-view.active{display:block;animation:contextArrive .25s ease-out}
+    .quick-action-emoji{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid rgba(148,163,184,.2);border-radius:10px;background:linear-gradient(145deg,#172238,#101827);font-size:15px;line-height:1;box-shadow:inset 0 1px rgba(255,255,255,.06);transition:.2s}
+    .requester-action:hover .quick-action-emoji{transform:translateY(-2px) rotate(-5deg);border-color:#22d3ee88;box-shadow:0 0 14px #22d3ee22}
+    .visibility-switch{position:relative;width:32px;height:18px;flex:none;border:1px solid #475569;border-radius:999px;background:#1e293b;transition:.2s}
+    .visibility-switch span{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#67e8f9;transition:.2s}
+    .visibility-switch[aria-checked="true"]{border-color:#f59e0b;background:#78350f}
+    .visibility-switch[aria-checked="true"] span{left:16px;background:#fbbf24}
+    .priority-result{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.02em}
+    .priority-low{color:#cbd5e1;background:rgba(71,85,105,.24);border-color:#64748b88}
+    .priority-medium{color:#c4b5fd;background:rgba(139,92,246,.16);border-color:#8b5cf866}
+    .priority-high{color:#fcd34d;background:rgba(245,158,11,.14);border-color:#f59e0b66}
+    .priority-critical{color:#fda4af;background:rgba(255,46,99,.17);border-color:#FF2E6388;box-shadow:0 0 16px rgba(255,46,99,.12)}
+    .audit-table{width:100%;border-collapse:collapse;min-width:760px}.audit-table th,.audit-table td{padding:10px 12px;border-bottom:1px solid rgba(148,163,184,.12);text-align:left;vertical-align:top}.audit-table th{color:#94a3b8;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.audit-table td{color:#cbd5e1;font-size:10px}.audit-table code{color:#67e8f9;font:9px 'JetBrains Mono',monospace}
+    .capacity-track{height:7px;border-radius:999px;background:#1e293b;overflow:hidden}.capacity-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6366f1,#22d3ee)}
+    body.app-mode .text-cyan-300,body.app-mode .text-cyan-200,body.app-mode .text-cyan-400{color:#38BDF8!important}
+    body.app-mode .text-emerald-300,body.app-mode .text-emerald-200{color:#10B981!important}
+    body.app-mode .text-amber-300,body.app-mode .text-amber-200{color:#F59E0B!important}
+    body.app-mode .text-indigo-300,body.app-mode .text-indigo-200{color:#8B5CF6!important}
+    body.app-mode .text-rose-300,body.app-mode .text-rose-200{color:#FF2E63!important}
+    body.app-mode .kanban-ticket,body.app-mode .notification-popover{border-color:rgba(255,255,255,.08)}
+    body, body.app-mode{background-color:#0B101B}
+    body strong{font-weight:400}
+    body button strong{font-weight:500}
+    body .bg-slate-950,body .bg-slate-900,body .bg-slate-900\/90{background:rgba(255,255,255,.03)!important}
+    body .border-slate-800{border-color:rgba(255,255,255,.06)!important}
+    body .border-slate-700{border-color:rgba(255,255,255,.1)!important}
+    body button[class*="bg-rose-"],body button[class*="bg-violet-"],body button[class*="bg-indigo-"],body button[class*="bg-cyan-"],body button[class*="bg-emerald-"],body button[class*="bg-amber-"]{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.1)!important;color:#cbd5e1}
+    body button[class*="bg-rose-"]:hover,body button[class*="bg-violet-"]:hover,body button[class*="bg-indigo-"]:hover,body button[class*="bg-cyan-"]:hover,body button[class*="bg-emerald-"]:hover,body button[class*="bg-amber-"]:hover{background:rgba(255,255,255,.1)!important}
+    body select{appearance:auto;background-color:#111827!important;color:#F8FAFC!important;color-scheme:dark}
+    body select option{background-color:#111827;color:#F8FAFC}
+    #teamFilter{background-color:#111827!important;color:#F8FAFC!important}
+    body.app-mode .glass-card,body.app-mode .kanban-ticket,body.app-mode .kanban-lane,body.app-mode .notification-popover{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06);box-shadow:none}
+    body.app-mode .bg-slate-950,body.app-mode .bg-slate-900,body.app-mode .bg-slate-900\/90{background:rgba(255,255,255,.03)!important}
+    body.app-mode .supernova-primary:not(.active){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;color:#e2e8f0!important;box-shadow:none}
+    body.app-mode .supernova-primary:not(.active):hover{background:rgba(255,255,255,.1)!important;filter:none;box-shadow:none}
+    body.app-mode #tiNewDemandAlert,body.app-mode .ti-alert-critical,body.app-mode .ti-alert-normal,body.app-mode #monitorAlert{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important;color:#cbd5e1!important}
+    body.app-mode #tiNewDemandAlert .text-rose-100,body.app-mode #tiNewDemandAlert .text-rose-200,body.app-mode #tiNewDemandAlert .text-rose-300,body.app-mode #monitorAlert .text-rose-200{color:#cbd5e1!important}
+    h1.font-normal,h2.font-normal{font-weight:600}
+    .glass-card h2.font-normal,.glass-card h3.font-normal,.glass-card h4.font-normal{font-weight:500}
+    button.font-normal{font-weight:500}
+    #requesterWorkspace > .glass-card h2.font-normal{font-weight:600}
+    body.app-mode #requesterActionComposer button[type="submit"]{background:rgba(255,255,255,.05)!important;color:#e2e8f0!important;border:1px solid rgba(255,255,255,.1)!important}
+    @media(max-width:700px){.notification-popover{right:-2px}.manager-tab{padding:8px 10px;font-size:10px}}
     @media(max-width:800px){.ticket-inspector-panel.is-open{width:96vw;height:94dvh;padding:14px}.ticket-inspector-panel.is-open > .flex:first-child{align-items:flex-start}.ticket-inspector-panel.is-open > .flex:first-child > div:last-child{width:100%;margin-left:0;justify-content:flex-start}.ticket-inspector-panel.is-open > .grid{display:grid;grid-template-columns:1fr;overflow-y:auto;height:auto;flex:1 1 auto}.ticket-inspector-panel.is-open > .grid > div{min-height:240px;height:auto;overflow:visible}.ticket-inspector-panel.is-open #inspMeta{max-height:none}.ticket-inspector-panel.is-open #inspComments,.ticket-inspector-panel.is-open #inspHistory{max-height:38vh;flex:0 0 auto}}
 
   </style>
@@ -290,35 +361,37 @@
     <section id="view-0" class="view-section active space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4 executive-heading">
         <div>
-          <span class="font-mono text-xs font-bold text-cyan-400 tracking-wider">08 · BACKLOG & DEMONSTRAÇÃO INTERATIVA AO VIVO</span>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Backlog Inteligente &amp; Fluxo de Entrega por Área</h1>
+          <span class="font-mono text-xs font-normal text-cyan-400 tracking-wider">08 · BACKLOG & DEMONSTRAÇÃO INTERATIVA AO VIVO</span>
+          <h1 class="font-display text-2xl sm:text-3xl font-normal text-white mt-1">Backlog Inteligente &amp; Fluxo de Entrega por Área</h1>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">Entre com a identidade corporativa simulada, abra um chamado como área de negócio e acompanhe a entrada automática na central da TI, a priorização, as aprovações e a saúde da aplicação.</p>
         </div>
-        <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-xl">
-          <i class="fa-solid fa-circle-check"></i>
-          <span>Motor de Prioridade &amp; SLA Ativo</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-white/[0.03] border border-white/[0.06] px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Motor de Prioridade &amp; SLA Ativo</span>
+          </div>
         </div>
       </div>
 
       <div id="applicationTopbar" class="hidden app-topbar rounded-2xl px-5 py-3 mb-5 items-center justify-between gap-3">
-        <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div><div><strong class="font-display text-lg">DevFlow</strong><p id="applicationTopbarSubtitle" class="text-xs app-muted">Portal corporativo</p></div></div>
-        <div class="flex flex-wrap items-center justify-end gap-2"><span id="applicationIdentity" class="text-xs app-muted hidden sm:inline"></span><button type="button" onclick="switchDemoRole('requester')" class="px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 text-xs font-semibold hover:bg-cyan-500/20 transition"><i class="fa-regular fa-user mr-1.5"></i>Portal do Usuário</button><button type="button" onclick="switchDemoRole('ti')" class="px-3 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-200 text-xs font-semibold hover:bg-indigo-500/20 transition"><i class="fa-solid fa-headset mr-1.5"></i>Central de TI</button></div>
+        <div class="flex items-center gap-3"><div class="supernova-brand-mark grid h-9 w-9 place-items-center rounded-xl"><i class="fa-solid fa-star"></i></div><div><strong class="font-display text-base tracking-tight"><span class="text-[#FF2E63]">supernova</span><span class="mx-1.5 text-slate-500">&nbsp;|&nbsp;</span><span class="text-slate-100">DevFlow</span></strong><p id="applicationTopbarSubtitle" class="text-xs app-muted">Portal corporativo</p></div></div>
+        <div class="flex flex-wrap items-center justify-end gap-2"><span id="applicationIdentity" class="text-xs app-muted hidden sm:inline"></span><div class="notification-anchor"><button id="notificationButton" type="button" class="notification-button" onclick="toggleNotificationPopover()" aria-label="Notificações não lidas" aria-expanded="false" aria-controls="notificationPopover"><i class="fa-regular fa-bell"></i><span id="notificationBadge" class="notification-badge">3</span></button><div id="notificationPopover" class="notification-popover hidden"><div class="flex items-center justify-between gap-3 px-1 pb-2"><div><p class="font-mono text-[9px] tracking-[.18em] text-cyan-300">CENTRAL DE NOTIFICAÇÕES</p><p class="text-[11px] text-slate-400 mt-1">Atividade recente da operação</p></div><button type="button" onclick="markAllNotificationsRead()" class="text-[9px] text-cyan-300 hover:text-white">Marcar todas como lidas</button></div><div id="notificationList" class="space-y-1"></div></div></div><button type="button" onclick="switchDemoRole('requester')" class="px-3 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 text-xs font-medium hover:bg-white/[0.08] transition"><i class="fa-regular fa-user mr-1.5"></i>Portal do Solicitante</button><button type="button" onclick="switchDemoRole('ti')" class="px-3 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 text-xs font-medium hover:bg-white/[0.08] transition"><i class="fa-solid fa-headset mr-1.5"></i>Gestor de TI</button><a href="devflow-encerramento.html" class="rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs text-slate-200 transition hover:bg-white/[0.10]">Concluir Demo →</a></div>
       </div>
       <div id="handoffTransition" class="hidden fixed inset-0 z-[150] items-center justify-center text-center p-6">
-        <div class="handoff-orb mb-6"><i class="fa-solid fa-paper-plane"></i></div><p class="font-mono text-xs tracking-[.25em] text-indigo-500">DEVFLOW · FLUXO AUTOMÁTICO</p><h2 id="handoffTitle" class="font-display text-2xl sm:text-4xl font-bold mt-3">Encaminhando para a Central de TI</h2><p id="handoffSubtitle" class="app-muted text-sm mt-3">Sua solicitação foi registrada. A equipe responsável já está sendo notificada.</p><div class="handoff-progress mt-7"><span></span></div>
+        <div class="handoff-orb mb-6"><i class="fa-solid fa-paper-plane"></i></div><p class="font-mono text-xs tracking-[.25em] text-indigo-500">DEVFLOW · FLUXO AUTOMÁTICO</p><h2 id="handoffTitle" class="font-display text-2xl sm:text-4xl font-normal mt-3">Encaminhando para a Central de TI</h2><p id="handoffSubtitle" class="app-muted text-sm mt-3">Sua solicitação foi registrada. A equipe responsável já está sendo notificada.</p><div class="handoff-progress mt-7"><span></span></div>
       </div>
 
       <div class="glass-card rounded-2xl p-4 sm:p-5 executive-journey">
         <div class="flex items-center justify-between gap-3 mb-3">
-          <span class="font-mono text-[10px] font-bold tracking-widest text-cyan-300">JORNADA DA DEMANDA · PONTA A PONTA</span>
+          <span class="font-mono text-[10px] font-normal tracking-widest text-cyan-300">JORNADA DA DEMANDA · PONTA A PONTA</span>
           <span class="text-[10px] text-slate-500">Acompanhe no backlog ao lado</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <div class="rounded-xl bg-slate-950/80 border border-cyan-500/25 p-3"><span class="text-[9px] font-mono text-cyan-300">01 · NEGÓCIO</span><p class="text-xs font-semibold text-white mt-1">Área solicitante</p><p class="text-[10px] text-slate-500 mt-1">Abre e contextualiza</p></div>
-          <div class="rounded-xl bg-slate-950/80 border border-indigo-500/25 p-3"><span class="text-[9px] font-mono text-indigo-300">02 · TRIAGEM</span><p class="text-xs font-semibold text-white mt-1">Avaliação TI</p><p class="text-[10px] text-slate-500 mt-1">Valida e classifica</p></div>
-          <div class="rounded-xl bg-slate-950/80 border border-violet-500/25 p-3"><span class="text-[9px] font-mono text-violet-300">03 · PLANEJAMENTO</span><p class="text-xs font-semibold text-white mt-1">Backlog priorizado</p><p class="text-[10px] text-slate-500 mt-1">Score, SLA e capacidade</p></div>
-          <div class="rounded-xl bg-slate-950/80 border border-amber-500/25 p-3"><span class="text-[9px] font-mono text-amber-300">04 · ENTREGA</span><p class="text-xs font-semibold text-white mt-1">Engenharia + UAT</p><p class="text-[10px] text-slate-500 mt-1">Constrói, testa e homologa</p></div>
-          <div class="rounded-xl bg-slate-950/80 border border-emerald-500/25 p-3"><span class="text-[9px] font-mono text-emerald-300">05 · VALOR</span><p class="text-xs font-semibold text-white mt-1">Produção</p><p class="text-[10px] text-slate-500 mt-1">Entrega rastreada</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-cyan-500/25 p-3"><span class="text-[9px] font-mono text-cyan-300">01 · NEGÓCIO</span><p class="text-xs font-medium text-white mt-1">Área solicitante</p><p class="text-[10px] text-slate-500 mt-1">Abre e contextualiza</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-indigo-500/25 p-3"><span class="text-[9px] font-mono text-indigo-300">02 · TRIAGEM</span><p class="text-xs font-medium text-white mt-1">Avaliação TI</p><p class="text-[10px] text-slate-500 mt-1">Valida e classifica</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-violet-500/25 p-3"><span class="text-[9px] font-mono text-violet-300">03 · PLANEJAMENTO</span><p class="text-xs font-medium text-white mt-1">Backlog priorizado</p><p class="text-[10px] text-slate-500 mt-1">Score, SLA e capacidade</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-amber-500/25 p-3"><span class="text-[9px] font-mono text-amber-300">04 · ENTREGA</span><p class="text-xs font-medium text-white mt-1">Engenharia + UAT</p><p class="text-[10px] text-slate-500 mt-1">Constrói, testa e homologa</p></div>
+          <div class="rounded-xl bg-slate-950/80 border border-emerald-500/25 p-3"><span class="text-[9px] font-mono text-emerald-300">05 · VALOR</span><p class="text-xs font-medium text-white mt-1">Produção</p><p class="text-[10px] text-slate-500 mt-1">Entrega rastreada</p></div>
         </div>
       </div>
 
@@ -326,20 +399,20 @@
         <!-- Left: Area Portal Form (6 cols) -->
         <div id="requesterPanel" class="lg:col-span-12 glass-card rounded-2xl p-6 space-y-4 transition-all duration-500">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h2 class="font-display font-bold text-lg text-white">1. Portal corporativo de solicitações</h2>
+            <h2 class="font-display font-normal text-lg text-white">1. Portal corporativo de solicitações</h2>
             <span class="font-mono text-xs text-indigo-400">SSO Corporativo</span>
           </div>
 
           <div id="requesterLoginGate" class="requester-login-card rounded-2xl border border-slate-700/80 bg-[#080D19] p-6 sm:p-8 text-center space-y-5">
-            <div class="mx-auto w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg"><span class="font-bold text-3xl" style="background:conic-gradient(#f25022 0 25%,#7fba00 0 50%,#00a4ef 0 75%,#ffb900 0);-webkit-background-clip:text;background-clip:text;color:transparent">▦</span></div>
-            <div><p class="font-mono text-[10px] tracking-[.22em] text-cyan-300">IDENTIDADE CORPORATIVA SUPERNOVA</p><h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2">Acesse o DevFlow</h3><p class="text-xs text-slate-400 mt-2">Use sua conta corporativa para abrir solicitações e acompanhar as demandas da sua área.</p></div>
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg"><span class="font-normal text-3xl" style="background:conic-gradient(#f25022 0 25%,#7fba00 0 50%,#00a4ef 0 75%,#ffb900 0);-webkit-background-clip:text;background-clip:text;color:transparent">▦</span></div>
+            <div><p class="font-mono text-[10px] tracking-[.22em] text-cyan-300">IDENTIDADE CORPORATIVA SUPERNOVA</p><h3 class="font-display text-xl sm:text-2xl font-normal text-white mt-2">Acesse o DevFlow</h3><p class="text-xs text-slate-400 mt-2">Use sua conta corporativa para abrir solicitações e acompanhar as demandas da sua área.</p></div>
             <div class="text-left max-w-sm mx-auto space-y-2"><label class="block text-[11px] text-slate-400">Perfil para simular o login corporativo</label><select id="demoIdentity" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-3 text-sm text-slate-200"><option value="marketing">Mariana Costa · Marketing</option><option value="financeiro">Rafael Lima · Financeiro</option><option value="saude">Camila Souza · Saúde</option><option value="ti">André Martins · Analista de TI</option></select><p class="text-[10px] text-slate-500">Em produção, você informa apenas sua conta corporativa. O sistema consulta o diretório para identificar nome, área, gestor e permissões — sem pedir que escolha a área.</p></div>
-            <button type="button" onclick="simulateCorporateLogin()" class="ms-login-button w-full max-w-sm mx-auto rounded-xl px-4 py-3.5 font-semibold text-sm flex items-center justify-center gap-3"><span class="font-bold text-lg" style="color:#2563eb">▦</span> Entrar com Microsoft</button>
+            <button type="button" onclick="simulateCorporateLogin()" class="ms-login-button w-full max-w-sm mx-auto rounded-xl px-4 py-3.5 font-medium text-sm flex items-center justify-center gap-3"><span class="font-normal text-lg" style="color:#2563eb">▦</span> Entrar com Microsoft</button>
             <div class="flex items-center justify-center gap-2 text-[10px] text-slate-500"><i class="fa-solid fa-shield-halved text-emerald-400"></i> SSO · MFA · Acesso controlado por perfil</div>
             <p class="text-[9px] text-slate-600">Demonstração visual do fluxo SSO (Microsoft Entra ID). Não realiza autenticação real.</p>
           </div>
           <div id="requesterFormPanel" class="hidden space-y-4 portal-step">
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-indigo-950/30 border border-indigo-500/25 p-3"><div><p class="text-[10px] font-mono text-indigo-300">IDENTIDADE VALIDADA</p><p id="requesterIdentityLabel" class="text-sm font-semibold text-white mt-1">Mariana Costa · Marketing</p></div><span class="text-[10px] text-emerald-300"><i class="fa-solid fa-lock mr-1"></i>Área vinculada ao usuário</span></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-indigo-950/30 border border-indigo-500/25 p-3"><div><p class="text-[10px] font-mono text-indigo-300">IDENTIDADE VALIDADA</p><p id="requesterIdentityLabel" class="text-sm font-medium text-white mt-1">Mariana Costa · Marketing</p></div><span class="text-[10px] text-emerald-300"><i class="fa-solid fa-lock mr-1"></i>Área da solicitação informada no pedido</span></div>
           <form onsubmit="submitNewDemand(event)" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -347,65 +420,58 @@
                 <select id="requestTypeInput" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white"><option>Incidente / falha</option><option>Melhoria de sistema</option><option>Novo sistema ou funcionalidade</option><option>Acesso ou permissão</option><option>Relatório ou dados</option><option>Integração</option><option>Outro</option></select>
               </div>
               <div>
-                <label class="text-xs text-slate-400 block mb-1">Título da Solicitação</label>
+                <label class="text-xs text-slate-400 block mb-1">Título resumido da solicitação</label>
                 <input id="reqTitleInput" type="text" required value="Integração de proposta B2B Telecom no CRM" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition" />
               </div>
               <div>
-                <label id="dynamicFieldLabel" class="text-xs text-cyan-400 font-semibold block mb-1">Campo Dinâmico: ID Oportunidade</label>
+                <label for="requestAreaInput" class="text-xs text-slate-400 block mb-1">Área solicitante</label>
+                <select id="requestAreaInput" onchange="selectArea(this.value)" required class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition"><option value="">Selecione sua área</option><option>Comercial</option><option>Atendimento</option><option>Financeiro</option><option>Marketing</option><option>Jurídico</option><option>Operações</option></select>
+              </div>
+              <div>
+                <label id="dynamicFieldLabel" class="text-xs text-cyan-400 font-medium block mb-1">Campo Dinâmico: ID Oportunidade</label>
                 <input id="dynamicFieldInput" type="text" value="OPP-9942 · R$ 180k/mês" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition" />
               </div>
             </div>
 
             <div>
-              <label for="reqDescriptionInput" class="text-xs text-slate-400 block mb-1">Descreva o problema e o resultado esperado</label>
-              <textarea id="reqDescriptionInput" rows="3" required placeholder="O que está acontecendo? Desde quando? Quem ou qual operação foi impactada? O que precisa acontecer para considerar resolvido?" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition resize-y">A equipe comercial precisa integrar as propostas B2B ao CRM. Hoje os dados são lançados manualmente, gerando retrabalho e risco de divergência.</textarea>
+              <label for="reqDescriptionInput" class="text-xs text-slate-400 block mb-1">Descrição detalhada do que precisa</label>
+              <textarea id="reqDescriptionInput" rows="4" required placeholder="Explique o que precisa ser feito, o contexto atual, quem ou qual operação é afetada e qual resultado espera. Inclua exemplos e mensagens de erro, se houver." class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition resize-y">A equipe comercial precisa integrar as propostas B2B ao CRM. Hoje os dados são lançados manualmente, gerando retrabalho e risco de divergência.</textarea>
             </div>
-            <div><label for="reqExtraInfoInput" class="text-xs text-slate-400 block mb-1">Informações adicionais importantes (opcional)</label><textarea id="reqExtraInfoInput" rows="2" placeholder="Contexto, prazo desejado, pessoas envolvidas, restrições ou detalhes que ajudem a TI..." class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition resize-y"></textarea></div>
+            <div><label for="reqExtraInfoInput" class="text-xs text-slate-400 block mb-1">Informações adicionais importantes (opcional)</label><textarea id="reqExtraInfoInput" rows="2" placeholder="Contexto, pessoas envolvidas, restrições ou detalhes que ajudem a TI..." class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400 transition resize-y"></textarea></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-3"><div><label class="text-[10px] text-slate-400 block mb-1">Seu nome</label><input id="requesterNameInput" readonly value="Mariana Costa" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"></div><div><label class="text-[10px] text-slate-400 block mb-1">Gestor responsável</label><input id="requesterManagerInput" readonly value="Fernanda Almeida · Gerente de Marketing" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white"></div></div>
             <label class="flex items-start gap-2 rounded-xl bg-amber-950/20 border border-amber-500/25 p-3 text-xs text-slate-300"><input id="approvalRequiredInput" type="checkbox" class="mt-0.5 accent-amber-400"><span><strong class="text-amber-300">Requer aprovação de gestor?</strong><span class="block text-[10px] text-slate-400 mt-0.5">Ex.: mudança com impacto financeiro, risco operacional ou necessidade de orçamento.</span></span></label>
 
-            <!-- A classificação técnica é feita pela TI; o solicitante informa impacto e prazo em linguagem simples. -->
             <div class="bg-slate-900/80 border border-indigo-500/30 rounded-xl p-4 space-y-3">
-              <p class="text-xs text-slate-300">Conte como a demanda afeta a operação e quando precisa de retorno. A equipe de TI avaliará a prioridade e informará a previsão de atendimento.</p>
+              <p class="text-xs text-slate-300">Conte o impacto observado e a situação de trabalho. O sistema sugere uma prioridade preliminar; a Triagem de TI confirma a classificação e define o prazo.</p>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-bold text-indigo-300">IMPACTO E PRAZO DESEJADO</span>
-                <span id="calcPriorityBadge" class="hidden"></span>
+                <span class="font-mono text-[11px] font-normal text-indigo-300">CLASSIFICAÇÃO OBJETIVA DE CRITICIDADE</span>
+                <span id="calcPriorityBadge" class="priority-result priority-medium" aria-live="polite">Prioridade sugerida: Média</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <select id="impactSelect" onchange="recalculatePriority()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                  <option value="3" selected>Afeta toda a área ou impede uma operação importante</option>
-                  <option value="2">Atrapalha uma equipe ou atividade</option>
-                  <option value="1">É uma melhoria ou ajuste pontual</option>
-                </select>
-                <select id="urgencySelect" onchange="recalculatePriority()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                  <option value="3" selected>Preciso de retorno imediatamente</option>
-                  <option value="2">Preciso nos próximos dias</option>
-                  <option value="1">Pode ser planejado para depois</option>
-                </select>
+                <label class="block text-[10px] text-slate-400">Abrangência do Impacto<select id="impactSelect" onchange="recalculatePriority()" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none"><option value="1">Apenas eu</option><option value="2" selected>Minha equipe/área</option><option value="3">Operação / Clientes afetados</option></select></label>
+                <label class="block text-[10px] text-slate-400">Situação de Trabalho<select id="urgencySelect" onchange="recalculatePriority()" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none"><option value="1">Tenho alternativa (não parou)</option><option value="2" selected>Trabalho parcialmente bloqueado</option><option value="3">100% Parado sem alternativa</option></select></label>
               </div>
               <div class="flex items-start gap-2 rounded-lg bg-indigo-950/35 border border-indigo-500/20 px-3 py-2">
                 <i class="fa-solid fa-scale-balanced text-cyan-300 text-xs mt-0.5"></i>
-                <p id="priorityRationale" class="text-[11px] leading-relaxed text-slate-300">A TI analisará as informações e retornará com a previsão de atendimento.</p>
+                <p id="priorityRationale" class="text-[11px] leading-relaxed text-slate-300">Prioridade preliminar sujeita à validação da Triagem de TI.</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="text-xs text-slate-400 block mb-1">Quando você precisa dessa entrega?</label><input id="desiredDateInput" type="date" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white"></div>
-              <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3"><p class="text-[10px] text-slate-400">Avaliação do gestor</p><p class="text-xs text-amber-200 mt-1">Será solicitada quando a demanda exigir validação de gestão.</p></div>
-            </div>
+            <div class="rounded-xl border border-indigo-500/20 bg-indigo-950/20 px-3 py-2 text-[10px] text-indigo-200"><i class="fa-solid fa-calendar-check mr-1.5"></i>O prazo de atendimento será definido pela TI durante a triagem.</div>
 
             <!-- Attachment Box -->
             <div class="bg-slate-950/80 border border-dashed border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-semibold text-slate-200 flex items-center gap-2 cursor-pointer">
+              <label class="text-xs font-medium text-slate-200 flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-paperclip text-cyan-400"></i>
                 <span>Evidência / Anexo:</span>
-                <input id="realFileInput" type="file" onchange="handleFileSelect(this)" class="hidden" />
-                <span class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[11px] transition">Escolher Arquivo</span>
+                <input id="realFileInput" type="file" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xlsx,.txt" onchange="handleFileSelect(this)" class="hidden" />
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[11px] transition">Anexar print ou documento</span>
               </label>
-              <span id="fileInfoLabel" class="font-mono text-[11px] text-slate-400">Upload direto via S3 Presigned URL</span>
+              <span id="fileInfoLabel" class="font-mono text-[11px] text-slate-400">Nenhum arquivo selecionado</span>
             </div>
+            <div id="attachmentPreview" class="hidden rounded-xl border border-cyan-500/25 bg-cyan-950/15 p-3"><div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg border border-cyan-500/25 bg-slate-950 text-cyan-300"><i class="fa-regular fa-file-lines"></i></span><div class="min-w-0 flex-1"><p id="attachmentPreviewName" class="truncate text-xs font-medium text-slate-100"></p><p id="attachmentPreviewSize" class="mt-1 text-[10px] text-slate-400"></p></div><span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-[9px] text-emerald-300">Pronto para anexar</span></div></div>
 
-            <button type="submit" class="submit-demand-btn mx-auto min-w-[220px] px-7 py-3 rounded-xl bg-gradient-to-r from-[#5850EC] to-indigo-500 hover:brightness-110 text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-[0_8px_25px_rgba(88,80,236,0.18)]">
+            <button type="submit" class="submit-demand-btn supernova-primary mx-auto min-w-[220px] px-7 py-3 rounded-xl font-medium text-xs flex items-center justify-center gap-2">
               <i class="fa-solid fa-paper-plane"></i>
               <span>Enviar solicitação para TI</span>
             </button>
@@ -417,7 +483,7 @@
         <div id="backlogQueuePanel" class="hidden lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
-              <h2 class="font-display font-bold text-lg text-white">2. Fila Priorizada da Engenharia</h2>
+              <h2 class="font-display font-normal text-lg text-white">2. Fila Priorizada da Engenharia</h2>
               <p class="text-xs text-slate-400">Ordenada automaticamente por Score. Selecione uma demanda para abrir o painel contextual sem sair da tela.</p>
             </div>
             <span id="backlogCountBadge" class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">3 tickets</span>
@@ -427,40 +493,56 @@
       </div>
 
       <section id="requesterWorkspace" class="hidden space-y-5 portal-step">
-        <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3"><div><span class="font-mono text-[10px] tracking-widest text-cyan-300">ÁREA DO COLABORADOR</span><h2 class="font-display text-xl font-bold text-white mt-1">Portal do colaborador</h2><p id="requesterWelcome" class="text-xs text-slate-400 mt-1">Acompanhe somente os chamados vinculados ao seu usuário.</p></div><button onclick="showRequesterForm()" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs">+ Novo chamado</button></div>
-        <nav class="flex flex-wrap gap-2" aria-label="Menu do colaborador"><button id="requesterTabTickets" onclick="showRequesterTab('tickets')" class="requester-tab active px-4 py-2 rounded-xl text-xs font-semibold">Meus chamados</button><button id="requesterTabChat" onclick="showRequesterTab('chat')" class="requester-tab px-4 py-2 rounded-xl text-xs font-semibold">Fale conosco</button></nav>
+        <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3"><div><span class="font-mono text-[10px] tracking-widest text-cyan-300">ÁREA DO COLABORADOR</span><h2 class="font-display text-xl font-normal text-white mt-1">Portal do colaborador</h2><p id="requesterWelcome" class="text-xs text-slate-400 mt-1">Acompanhe somente os chamados vinculados ao seu usuário.</p></div><button onclick="showRequesterForm()" class="supernova-primary rounded-lg px-3 py-2 text-xs font-medium">+ Novo chamado</button></div>
+        <nav class="flex flex-wrap gap-2" aria-label="Menu do colaborador"><button id="requesterTabTickets" onclick="showRequesterTab('tickets')" class="requester-tab active px-4 py-2 rounded-xl text-xs font-medium">Meus chamados</button><button id="requesterTabChat" onclick="showRequesterTab('chat')" class="requester-tab px-4 py-2 rounded-xl text-xs font-medium">Fale conosco</button></nav>
         <div id="requesterTicketsView" class="space-y-4"><div id="requesterNotifications" class="space-y-2"></div><div id="myRequestsList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></div>
-        <div id="requesterChatView" class="hidden glass-card rounded-2xl p-5 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-mono text-[10px] text-emerald-300">CENTRAL DE ATENDIMENTO</span><h3 id="requesterChatTitle" class="font-display font-bold text-white mt-1">Fale conosco</h3><p id="requesterChatSubtitle" class="text-[10px] text-slate-400">Selecione um chamado para enviar uma mensagem à equipe de TI.</p></div><button onclick="showRequesterTab('tickets')" class="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-300">Voltar aos chamados</button></div><div id="requesterChatMessages" class="space-y-2 max-h-[48vh] overflow-y-auto"></div><form id="requesterChatForm" onsubmit="sendRequesterMessage(event)" class="space-y-2"><textarea id="requesterChatInput" required rows="3" placeholder="Escreva sua mensagem para a equipe de TI..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white"></textarea><div class="flex justify-end"><button class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Enviar para TI</button></div></form></div>
+        <div id="requesterChatView" class="hidden glass-card rounded-2xl p-5 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-mono text-[10px] text-emerald-300">CENTRAL DE ATENDIMENTO</span><h3 id="requesterChatTitle" class="font-display font-normal text-white mt-1">Fale conosco</h3><p id="requesterChatSubtitle" class="text-[10px] text-slate-400">Selecione um chamado para acompanhar as atualizações e interagir com a TI.</p></div><button onclick="showRequesterTab('tickets')" class="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-300">Voltar aos chamados</button></div><div id="requesterChatMessages" class="space-y-2 max-h-[40vh] overflow-y-auto"></div><div id="requesterQuickActions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"><button type="button" class="requester-action flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left hover:border-cyan-400/50 transition" onclick="openRequesterQuickAction('comment')"><span class="quick-action-emoji">➕</span><span><strong class="block text-xs text-slate-100">Complementar informação</strong><small class="text-[10px] text-slate-400">Acrescente um dado objetivo ao pedido</small></span></button><label class="requester-action flex cursor-pointer items-center gap-3 rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left hover:border-cyan-400/50 transition"><span class="quick-action-emoji">📎</span><span class="flex-1"><strong class="block text-xs text-slate-100">Anexar documento</strong><small class="text-[10px] text-slate-400">Junte evidência ao histórico do chamado</small></span><input id="requesterAttachmentInput" type="file" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xlsx,.txt" onchange="attachRequesterFile(this)" class="hidden"></label><button id="acceptUATButton" type="button" class="requester-action flex items-center gap-3 rounded-xl border border-emerald-500/25 bg-emerald-950/15 p-3 text-left hover:border-emerald-400/60 transition" onclick="acceptUATDelivery()"><span class="quick-action-emoji">✅</span><span><strong class="block text-xs text-slate-100">Validar entrega (Aceite UAT)</strong><small class="text-[10px] text-slate-400">Confirme quando a solução estiver em homologação</small></span></button><button type="button" class="requester-action flex items-center gap-3 rounded-xl border border-indigo-500/25 bg-indigo-950/15 p-3 text-left hover:border-indigo-400/60 transition" onclick="requestStatusUpdate()"><span class="quick-action-emoji">⏱️</span><span><strong class="block text-xs text-slate-100">Solicitar atualização de status</strong><small class="text-[10px] text-slate-400">Envia um ping estruturado à equipe</small></span></button></div><form id="requesterActionComposer" onsubmit="sendRequesterSupplement(event)" class="hidden rounded-xl border border-cyan-500/25 bg-slate-950/80 p-3"><label for="requesterActionInput" class="mb-2 block text-[10px] font-medium text-cyan-200">Informação objetiva complementar <span class="text-slate-500">(máx. 240 caracteres)</span></label><div class="flex gap-2"><input id="requesterActionInput" type="text" maxlength="240" required placeholder="Ex.: O erro ocorre desde 9h no sistema financeiro." class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"><button class="rounded-lg bg-cyan-700 px-3 py-2 text-[10px] font-normal text-white">Enviar</button><button type="button" onclick="closeRequesterQuickAction()" class="rounded-lg border border-slate-700 px-3 py-2 text-[10px] text-slate-300">Cancelar</button></div></form></div>
       </section>
 
       <section id="tiWorkspace" class="hidden space-y-5 portal-step">
-        <div class="flex flex-wrap items-center justify-between gap-3"><div><span class="font-mono text-[10px] tracking-[.2em] text-cyan-300">VISÃO INTERNA · ENGENHARIA</span><h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Central de Operações da TI</h2><p class="text-xs text-slate-400 mt-1">O chamado acabou de entrar. Abaixo, a equipe acompanha a fila, movimenta o trabalho e monitora a plataforma.</p></div><div class="flex gap-2"><button onclick="showRequesterPortal()" class="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-300 hover:border-cyan-400">Ver portal do colaborador</button><span class="px-3 py-2 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-200 text-xs">Perfil: Analista TI</span></div></div>
-        <div id="tiNewDemandAlert" class="hidden rounded-2xl border-2 border-rose-500/70 bg-rose-950/40 p-4 shadow-[0_0_35px_rgba(244,63,94,.22)]"><div class="flex items-start gap-3"><i class="fa-solid fa-bell text-rose-300 text-xl mt-1"></i><div class="min-w-0"><p id="tiNewDemandAlertTitle" class="font-bold text-rose-100">NOVA DEMANDA RECEBIDA</p><p id="tiNewDemandAlertText" class="text-xs text-rose-200 mt-1"></p></div><button onclick="activeTicketId=alertTicketId||activeTicketId;renderTicketsUI();openTicketInspector()" class="ml-auto shrink-0 px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Analisar agora</button></div></div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">CHAMADOS ABERTOS</p><p id="tiMetricOpen" class="font-mono text-2xl text-white mt-1">03</p><p class="text-[10px] text-cyan-300 mt-1">Fila de atendimento</p></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">DEMANDAS CRÍTICAS</p><p id="tiMetricP1" class="font-mono text-2xl text-rose-300 mt-1">01</p><p class="text-[10px] text-slate-500 mt-1">SLA prioritário</p></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">AGUARDANDO APROVAÇÃO</p><p id="tiMetricApproval" class="font-mono text-2xl text-amber-300 mt-1">00</p><p class="text-[10px] text-slate-500 mt-1">Bloqueio de governança</p></div>
-          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4"><p class="text-[10px] text-slate-500">SLA DENTRO DO PRAZO</p><p class="font-mono text-2xl text-emerald-300 mt-1">96,8%</p><p class="text-[10px] text-slate-500 mt-1">Indicador ilustrativo</p></div>
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><span class="font-mono text-[10px] tracking-[.2em] text-cyan-300">VISÃO INTERNA · ENGENHARIA</span><h2 class="font-display text-xl sm:text-2xl font-normal text-white mt-1">Central de Operações da TI</h2><p class="text-xs text-slate-400 mt-1">O chamado acabou de entrar. Abaixo, a equipe acompanha a fila, movimenta o trabalho e monitora a plataforma.</p></div><span class="rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-xs text-slate-300">Perfil: Analista TI</span></div>
+        <div id="tiNewDemandAlert" class="hidden rounded-2xl border-2 border-rose-500/70 bg-rose-950/40 p-4 shadow-[0_0_35px_rgba(244,63,94,.22)]"><div class="flex items-start gap-3"><i class="fa-solid fa-bell text-rose-300 text-xl mt-1"></i><div class="min-w-0"><p id="tiNewDemandAlertTitle" class="font-normal text-rose-100">NOVA DEMANDA RECEBIDA</p><p id="tiNewDemandAlertText" class="text-xs text-rose-200 mt-1"></p></div><button onclick="activeTicketId=alertTicketId||activeTicketId;renderTicketsUI();openTicketInspector()" class="ml-auto shrink-0 px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-normal">Analisar agora</button></div></div>
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(210px,.7fr)_minmax(0,2fr)] gap-3">
+          <label class="glass-card rounded-xl p-4"><span class="font-mono text-[9px] tracking-widest text-cyan-300">FRENTE / EQUIPE</span><select id="teamFilter" onchange="setTeamFilter(this.value)" class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"><option value="all">Todas as Áreas</option><option value="support">Suporte &amp; Infra</option><option value="dev">Desenvolvimento &amp; IA</option></select><p class="mt-2 text-[9px] text-slate-500">Filtre os chamados pela frente responsável.</p></label>
+          <div class="glass-card rounded-xl border border-indigo-500/25 p-4"><div class="flex flex-wrap items-start justify-between gap-3"><div><span class="font-mono text-[9px] tracking-widest text-indigo-300">SPRINT ATIVA · SPRINT 14</span><h3 class="mt-1 font-display text-sm font-normal text-white">Meta: Automação de Triagem &amp; Sustentação</h3></div><div class="flex gap-4 text-right"><div><strong class="block font-mono text-lg text-cyan-300">72%</strong><small class="text-[9px] text-slate-500">concluída</small></div><div><strong class="block font-mono text-lg text-amber-300">4</strong><small class="text-[9px] text-slate-500">dias restantes</small></div></div></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-800"><span class="block h-full w-[72%] rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400"></span></div><p id="sprintBalanceSummary" class="mt-2 text-[10px] text-slate-400">Equilíbrio da sprint: trabalho planejado de Desenvolvimento &amp; IA e incidentes de Suporte &amp; Infra.</p></div>
+        </div>
+        <nav class="manager-tabs" aria-label="Navegação da Central de TI"><button type="button" class="manager-tab active" data-manager-tab="kanban" onclick="showManagerTab('kanban')">Kanban &amp; Chamados</button><button type="button" class="manager-tab" data-manager-tab="approvals" onclick="showManagerTab('approvals')">Aprovações <span id="approvalTabCount" class="ml-1 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[9px] text-amber-200">0</span></button><button type="button" class="manager-tab" data-manager-tab="capacity" onclick="showManagerTab('capacity')">Processos &amp; Capacidade</button><button type="button" class="manager-tab" data-manager-tab="audit" onclick="showManagerTab('audit')">Logs de Auditoria</button></nav>
+        <div id="tiKanbanView" class="manager-view active space-y-5">
+        <div class="grid grid-cols-4 gap-2">
+          <div class="min-w-0 rounded-xl bg-white/[0.03] border border-white/[0.06] p-2.5 sm:p-3"><p class="truncate text-[8px] sm:text-[9px] text-slate-500">CHAMADOS ABERTOS</p><p id="tiMetricOpen" class="font-mono text-xl font-medium text-white mt-1">03</p><p class="hidden sm:block text-[9px] text-slate-400 mt-1">Fila de atendimento</p></div>
+          <div class="min-w-0 rounded-xl bg-white/[0.03] border border-white/[0.06] p-2.5 sm:p-3"><p class="truncate text-[8px] sm:text-[9px] text-slate-500">DEMANDAS CRÍTICAS</p><p id="tiMetricP1" class="font-mono text-xl font-medium text-rose-300 mt-1">01</p><p class="hidden sm:block text-[9px] text-slate-400 mt-1">SLA prioritário</p></div>
+          <div class="min-w-0 rounded-xl bg-white/[0.03] border border-white/[0.06] p-2.5 sm:p-3"><p class="truncate text-[8px] sm:text-[9px] text-slate-500">AGUARDANDO APROVAÇÃO</p><p id="tiMetricApproval" class="font-mono text-xl font-medium text-amber-300 mt-1">00</p><p class="hidden sm:block text-[9px] text-slate-400 mt-1">Bloqueio de governança</p></div>
+          <div class="min-w-0 rounded-xl bg-white/[0.03] border border-white/[0.06] p-2.5 sm:p-3"><p class="truncate text-[8px] sm:text-[9px] text-slate-500">SLA DENTRO DO PRAZO</p><p class="font-mono text-xl font-medium text-emerald-300 mt-1">96,8%</p><p class="hidden sm:block text-[9px] text-slate-400 mt-1">Indicador ilustrativo</p></div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-bold text-white">Quadro Kanban · Fluxo de trabalho</h3><p class="text-[10px] text-slate-400">Arraste os cartões entre as etapas. Se exigir aprovação, o avanço para desenvolvimento fica bloqueado até o gestor aprovar.</p></div><span class="text-[10px] text-cyan-300 font-mono">DRAG &amp; DROP · AUDITÁVEL</span></div>
+          <div class="flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-normal text-white">Quadro Kanban · Fluxo de trabalho</h3><p class="text-[10px] text-slate-400">Arraste os cartões entre as etapas. Se exigir aprovação, o avanço para desenvolvimento fica bloqueado até o gestor aprovar.</p></div><span class="text-[10px] text-cyan-300 font-mono">DRAG &amp; DROP · AUDITÁVEL</span></div>
           <div id="kanbanBoard" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3"></div>
           <div class="flex flex-wrap gap-3 text-[10px] text-slate-400"><span><i class="fa-solid fa-grip-vertical mr-1"></i> Arraste para mover</span><span><i class="fa-solid fa-lock text-amber-300 mr-1"></i> Aprovação pendente bloqueia avanço</span><span><i class="fa-solid fa-clock text-cyan-300 mr-1"></i> Toda mudança entra no histórico</span></div>
         </div>
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border border-violet-500/25">
-          <div><span class="font-mono text-[10px] text-violet-300">GOVERNANÇA DE RELEASE</span><h3 class="font-display font-bold text-white mt-1">Commits, Pull Requests e aprovação do Tech Lead</h3><p class="text-[10px] text-slate-400 mt-1">O desenvolvedor envia o commit/PR; o Tech Lead revisa, aprova o merge e libera o deploy conforme as proteções da branch.</p></div>
-          <div id="releaseApprovalBoard" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
         </div>
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-bold text-white">Monitoramento da aplicação</h3><p class="text-[10px] text-slate-400">Observabilidade técnica da plataforma — diferente do SLA de cada chamado.</p></div><button id="monitorSimButton" onclick="toggleMonitorIncident()" class="px-3 py-2 rounded-lg border border-slate-700 text-[10px] text-slate-300 hover:border-rose-400">Simular alerta</button></div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">API · LATÊNCIA P95</span><i class="fa-solid fa-gauge text-cyan-300"></i></div><p id="monLatency" class="font-mono text-xl text-white mt-2">92 ms</p><p class="text-[10px] text-emerald-300">Dentro do limite de 200 ms</p></div>
-            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">ERROS HTTP 5XX</span><i class="fa-solid fa-triangle-exclamation text-amber-300"></i></div><p id="monErrors" class="font-mono text-xl text-white mt-2">0,08%</p><p id="monErrorsHint" class="text-[10px] text-emerald-300">Sem anomalias</p></div>
-            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">FILA DE EVENTOS</span><i class="fa-solid fa-layer-group text-violet-300"></i></div><p id="monQueue" class="font-mono text-xl text-white mt-2">18</p><p class="text-[10px] text-emerald-300">Consumidores ativos</p></div>
-            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">SERVIÇOS</span><span id="monHealthDot" class="w-2 h-2 rounded-full bg-emerald-400 monitor-pulse"></span></div><p id="monHealth" class="font-mono text-xl text-emerald-300 mt-2">Operacional</p><p class="text-[10px] text-slate-500">API · Banco · Redis · SQS</p></div>
+        <div id="tiApprovalsView" class="manager-view space-y-5">
+          <article class="glass-card rounded-2xl p-4 sm:p-5 space-y-3"><div><span class="font-mono text-[10px] tracking-widest text-amber-300">FILA DO LÍDER</span><h3 class="mt-1 font-display font-normal text-white">Ações aguardando aprovação</h3><p class="mt-1 text-[10px] text-slate-400">Aprovar ou devolver registra decisão, responsável e horário na auditoria.</p></div><div id="managerApprovalQueue" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div></article>
+        </div>
+        <div id="tiCapacityView" class="manager-view space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><article class="glass-card rounded-2xl p-5 space-y-4"><div><span class="font-mono text-[10px] tracking-widest text-cyan-300">DISTRIBUIÇÃO DA EQUIPE</span><h3 class="mt-1 font-display font-normal text-white">Suporte &amp; Desenvolvimento</h3></div><div id="capacitySummary" class="space-y-4"></div></article><article class="glass-card rounded-2xl p-5 space-y-3"><div><span class="font-mono text-[10px] tracking-widest text-rose-300">GARGALOS DO WORKFLOW</span><h3 class="mt-1 font-display font-normal text-white">Chamados por etapa</h3></div><div id="workflowBottlenecks" class="space-y-3"></div></article></div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div><span class="font-mono text-[10px] text-violet-300">GOVERNANÇA DE RELEASE</span><h3 class="font-display font-normal text-white mt-1">Commits, Pull Requests e aprovação do Tech Lead</h3><p class="text-[10px] text-slate-400 mt-1">O desenvolvedor envia o commit/PR; o Tech Lead revisa, aprova o merge e libera o deploy conforme as proteções da branch.</p></div>
+            <div id="releaseApprovalBoard" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
           </div>
-          <div id="monitorAlert" class="hidden rounded-xl border border-rose-500/35 bg-rose-950/25 p-3 text-xs text-rose-200"><i class="fa-solid fa-bell mr-2"></i><strong>ALERTA:</strong> aumento simulado de latência e erros 5xx. A equipe recebe o evento, investiga traces/logs e pode acionar rollback conforme runbook.</div>
-          <p class="text-[9px] text-slate-600">Valores demonstrativos para apresentação; em produção seriam alimentados por métricas, logs e traces (ex.: OpenTelemetry + CloudWatch/Grafana).</p>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2"><div><h3 class="font-display font-normal text-white">Monitoramento da aplicação</h3><p class="text-[10px] text-slate-400">Observabilidade técnica da plataforma — diferente do SLA de cada chamado.</p></div><button id="monitorSimButton" onclick="toggleMonitorIncident()" class="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2 text-[10px] text-slate-300 hover:bg-white/[0.10]">Simular alerta</button></div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">API · LATÊNCIA P95</span><i class="fa-solid fa-gauge text-cyan-300"></i></div><p id="monLatency" class="font-mono text-xl text-white mt-2">92 ms</p><p class="text-[10px] text-emerald-300">Dentro do limite de 200 ms</p></div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">ERROS HTTP 5XX</span><i class="fa-solid fa-triangle-exclamation text-amber-300"></i></div><p id="monErrors" class="font-mono text-xl text-white mt-2">0,08%</p><p id="monErrorsHint" class="text-[10px] text-emerald-300">Sem anomalias</p></div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">FILA DE EVENTOS</span><i class="fa-solid fa-layer-group text-violet-300"></i></div><p id="monQueue" class="font-mono text-xl text-white mt-2">18</p><p class="text-[10px] text-emerald-300">Consumidores ativos</p></div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-3"><div class="flex justify-between"><span class="text-[10px] text-slate-500">SERVIÇOS</span><span id="monHealthDot" class="w-2 h-2 rounded-full bg-emerald-400 monitor-pulse"></span></div><p id="monHealth" class="font-mono text-xl text-emerald-300 mt-2">Operacional</p><p class="text-[10px] text-slate-500">API · Banco · Redis · SQS</p></div>
+            </div>
+            <div id="monitorAlert" class="hidden rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-xs text-slate-300"><i class="fa-solid fa-bell mr-2"></i><strong>ALERTA:</strong> aumento simulado de latência e erros 5xx. A equipe recebe o evento, investiga traces/logs e pode acionar rollback conforme runbook.</div>
+            <p class="text-[9px] text-slate-500">Valores demonstrativos para apresentação; em produção seriam alimentados por métricas, logs e traces (ex.: OpenTelemetry + CloudWatch/Grafana).</p>
+          </div>
+        </div>
+        <div id="tiAuditView" class="manager-view space-y-5">
+          <article class="glass-card rounded-2xl p-4 sm:p-5"><div class="mb-3 flex flex-wrap items-center justify-between gap-2"><div><span class="font-mono text-[10px] tracking-widest text-emerald-300">TRILHA IMUTÁVEL · TEMPO REAL</span><h3 class="mt-1 font-display font-normal text-white">Logs de Auditoria</h3></div><span id="auditEventCount" class="rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1 font-mono text-[9px] text-cyan-200">0 eventos</span></div><div class="overflow-x-auto"><table class="audit-table"><thead><tr><th>Timestamp</th><th>Usuário</th><th>Ação</th><th>Trace ID</th></tr></thead><tbody id="globalAuditRows"></tbody></table></div></article>
         </div>
       </section>
 
@@ -468,19 +550,19 @@
       <div id="ticketInspectorPanel" class="ticket-inspector-panel glass-card rounded-2xl p-5 sm:p-7 border border-indigo-500/30 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
-            <span class="font-mono text-[11px] font-bold text-cyan-400">DETALHES COMPLETOS DA DEMANDA · ANÁLISE TI</span>
-            <h3 id="inspTitle" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">DEV-2026-0101 · Criptografia KMS em prontuários clínicos</h3>
+            <span class="font-mono text-[11px] font-normal text-cyan-400">DETALHES COMPLETOS DA DEMANDA · ANÁLISE TI</span>
+            <h3 id="inspTitle" class="font-display text-lg sm:text-xl font-normal text-white mt-0.5">DEV-2026-0101 · Criptografia KMS em prontuários clínicos</h3>
           </div>
           <div class="flex items-center gap-2.5">
-            <span id="inspStatusBadge" class="font-mono text-xs px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">
+            <span id="inspStatusBadge" class="font-mono text-xs px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-normal">
               3. EM DESENVOLVIMENTO
             </span>
+            <div id="tiActionControls" class="flex items-center gap-2">
+              <button id="acceptTicketButton" onclick="acceptActiveTicket()" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-medium">Aceitar demanda</button>
+              <button id="approveTicketButton" onclick="approveActiveTicket()" class="hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-medium transition">Aprovar como gestor</button>
+              <button onclick="advanceTicketStage()" class="supernova-primary px-4 py-2 rounded-xl text-xs font-medium">Avançar Etapa →</button>
+            </div>
             <div class="flex items-center gap-2">
-              <button id="acceptTicketButton" onclick="acceptActiveTicket()" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">Aceitar demanda</button>
-              <button id="approveTicketButton" onclick="approveActiveTicket()" class="hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-semibold transition">Aprovar como gestor</button>
-              <button onclick="advanceTicketStage()" class="px-4 py-2 rounded-xl bg-[#5850EC] hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-md">Avançar Etapa →</button>
-              <button type="button" onclick="switchDemoRole('requester')" class="px-3 py-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 text-xs font-semibold hover:bg-cyan-500/20 transition">Portal do Usuário</button>
-              <button type="button" onclick="switchDemoRole('ti')" class="px-3 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-200 text-xs font-semibold hover:bg-indigo-500/20 transition">Central de TI</button>
               <button onclick="closeTicketInspector()" class="context-close" aria-label="Fechar painel de demanda">Fechar ×</button>
             </div>
           </div>
@@ -488,12 +570,12 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
-            <h4 class="font-mono text-xs font-bold text-indigo-400">CONTEXTO &amp; ANEXO S3</h4>
+            <h4 class="font-mono text-xs font-normal text-indigo-400">CONTEXTO &amp; ANEXO S3</h4>
             <div id="inspMeta" class="text-xs text-slate-300 space-y-1"></div>
-            <div class="rounded-xl border border-violet-500/25 bg-violet-950/15 p-3 space-y-2"><p class="text-[10px] font-bold text-violet-200">AVALIAÇÃO DO GESTOR / PREVISÃO TI</p><label class="block text-[10px] text-slate-400">Criticidade informada pelo gestor</label><select id="inspManagerCriticality" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white"><option>Aguardando avaliação do gestor</option><option>Impacto baixo</option><option>Impacto moderado</option><option>Impacto alto</option><option>Operação crítica / parada</option></select><label class="block text-[10px] text-slate-400">Previsão de atendimento / entrega</label><input id="inspEstimatedDate" type="text" placeholder="Ex.: 12/12/2026 ou até 3 dias úteis" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white"><div class="flex flex-wrap gap-2"><button onclick="saveTicketAssessment()" class="rounded-lg bg-violet-600 px-3 py-2 text-[10px] font-bold text-white">Salvar avaliação e previsão</button><button onclick="requestMoreInfoFromRequester()" class="rounded-lg bg-amber-600/80 px-3 py-2 text-[10px] font-bold text-white">Solicitar informação ao usuário</button></div></div>
+            <div id="tiTriageAssessment" class="rounded-xl border border-violet-500/25 bg-violet-950/15 p-3 space-y-2"><p class="text-[10px] font-normal text-violet-200">TRIAGEM TI · PRIORIDADE VALIDADA &amp; SLA</p><label for="inspManagerCriticality" class="block text-[10px] text-slate-400">Confirmar ou reclassificar prioridade</label><select id="inspManagerCriticality" onchange="togglePriorityJustification()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white"><option value="P4">Baixa</option><option value="P3">Média</option><option value="P2">Alta</option><option value="P1">Crítica</option></select><div id="priorityJustificationWrap" class="hidden"><label for="priorityJustification" class="block text-[10px] text-amber-200">Justificativa auditada da reclassificação</label><input id="priorityJustification" type="text" maxlength="240" placeholder="Explique o motivo da alteração" class="mt-1 w-full bg-slate-950 border border-amber-500/30 rounded-lg px-2 py-2 text-xs text-white"></div><label for="inspEstimatedDate" class="block text-[10px] text-slate-400">Data prometida pela TI (SLA)</label><input id="inspEstimatedDate" type="date" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white"><div class="flex flex-wrap gap-2"><button onclick="saveTicketAssessment()" class="rounded-lg bg-violet-600 px-3 py-2 text-[10px] font-normal text-white">Salvar triagem e prazo</button><button onclick="requestMoreInfoFromRequester()" class="rounded-lg bg-amber-600/80 px-3 py-2 text-[10px] font-normal text-white">Solicitar informação</button></div><p class="text-[9px] leading-relaxed text-slate-500">A alteração de prioridade exige justificativa e fica registrada na trilha de auditoria.</p></div>
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs">
               <div class="flex justify-between items-center gap-2">
-                <span id="inspFileName" class="font-mono text-cyan-300 font-bold truncate">parecer_juridico_lgpd.pdf</span>
+                <span id="inspFileName" class="font-mono text-cyan-300 font-normal truncate">parecer_juridico_lgpd.pdf</span>
                 <span id="inspFileSize" class="font-mono text-[11px] text-slate-400 shrink-0">3.8 MB</span>
               </div>
               <p class="text-[11px] text-emerald-400 font-mono mt-1.5">✓ Amazon S3 (KMS AES-256) · Hash SHA-256 &amp; Scan Limpo</p>
@@ -502,21 +584,19 @@
 
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-2">
             <div class="space-y-2">
-              <h4 class="font-mono text-xs font-bold text-emerald-400">COMUNICAÇÃO (PÚBLICO VS. NOTA TI)</h4>
+              <h4 class="font-mono text-xs font-normal text-emerald-400">COMUNICAÇÃO (PÚBLICO VS. NOTA TI)</h4>
               <div id="inspComments" class="inspector-feed space-y-2 text-xs pr-1"></div>
             </div>
-            <form onsubmit="addTicketComment(event)" class="flex gap-1.5 pt-2 border-t border-slate-800">
-              <input id="newCommentInput" type="text" placeholder="Escrever mensagem..." class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400" />
-              <select id="commentVisibility" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300">
-                <option value="public">Público</option>
-                <option value="internal">Interno TI</option>
-              </select>
-              <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Enviar</button>
+            <form id="tiCommentComposer" onsubmit="addTicketComment(event)" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800">
+              <input id="newCommentInput" type="text" placeholder="Mensagem à pessoa solicitante ou nota interna..." class="min-w-[140px] flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400" />
+              <label class="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-[9px] text-slate-300"><span>Mensagem pública</span><button id="commentModeSwitch" type="button" role="switch" aria-checked="false" aria-label="Alternar para nota interna da TI" onclick="toggleCommentVisibility()" class="visibility-switch"><span></span></button><span>Nota interna TI</span></label>
+              <select id="commentVisibility" class="hidden" aria-hidden="true" tabindex="-1"><option value="public">Mensagem Pública</option><option value="internal">Nota Interna TI</option></select>
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition">Enviar</button>
             </form>
           </div>
 
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-col min-h-0 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-mono text-xs font-bold text-amber-400">HISTÓRICO DE ATIVIDADES</h4><label class="text-[10px] text-slate-400">Data <input id="inspHistoryDate" type="date" onchange="renderTicketHistory()" class="ml-1 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white"></label></div>
+            <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-mono text-xs font-normal text-amber-400">HISTÓRICO DE ATIVIDADES</h4><label class="text-[10px] text-slate-400">Data <input id="inspHistoryDate" type="date" onchange="renderTicketHistory()" class="ml-1 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white"></label></div>
             <p class="text-[10px] text-slate-500">Registro de quem executou cada atividade no chamado.</p><div id="inspHistory" class="inspector-feed space-y-2 font-mono text-[11px] pr-1"></div>
           </div>
         </div>
@@ -543,11 +623,26 @@
     let selectedRequesterTicketId = null;
     let pendingFile = null;
     let ticketCounter = 104;
-    const workflowStages = ['1. TRIAGEM', '2. BACKLOG PRIORIZADO', '3. EM DESENVOLVIMENTO', '4. HOMOLOGAÇÃO (UAT)', '5. PRODUÇÃO'];
-    const kanbanStages = ['TRIAGEM', 'BACKLOG', 'EM DESENVOLVIMENTO', 'HOMOLOGAÇÃO', 'PRODUÇÃO'];
+    const workflowStages = ['1. TRIAGEM TI', '2. BACKLOG SPRINT', '3. EM EXECUÇÃO', '4. HOMOLOGAÇÃO UAT', '5. CONCLUÍDO'];
+    const kanbanStages = ['TRIAGEM TI', 'BACKLOG SPRINT', 'EM EXECUÇÃO', 'HOMOLOGAÇÃO UAT', 'CONCLUÍDO'];
+    const priorityValues = ['P1','P2','P3','P4'];
+    const priorityLabels = {P1:'Crítica',P2:'Alta',P3:'Média',P4:'Baixa'};
+    const priorityScores = {P1:6,P2:4,P3:2,P4:1};
+    let activeTeamFilter = 'all';
+    let activeManagerTab = 'kanban';
+    const notifications = [
+      {id:'n-1045',message:'Nova demanda #1045 enviada para Triagem',time:'há 2 min',read:false},
+      {id:'n-1042',message:'Solicitante anexou evidência no #1042',time:'há 8 min',read:false},
+      {id:'n-sla',message:'Aprovação pendente de SLA',time:'há 12 min',read:false}
+    ];
+    const globalAudit = [];
+    const approvalQueue = [
+      {id:'APR-1042',type:'priority',ticketId:'DEV-2026-0102',title:'Prioridade crítica e mudança de escopo',description:'Revisar impacto operacional antes de confirmar classificação.'},
+      {id:'APR-1043',type:'uat',ticketId:'DEV-2026-0103',title:'Aceite UAT · Exportação fiscal ERP',description:'A área solicitante aguarda aval para concluir a homologação.'},
+      {id:'APR-1044',type:'access',title:'Liberação de acesso · Analista de dados',description:'Acesso temporário ao painel de observabilidade.'}
+    ];
     let monitorIncidentActive = false;
     let releaseItems = [{id:'PR-284',branch:'feature/DEV-0101',commit:'a81c9f2 · feat: proteção de dados clínicos',ticket:'DEV-2026-0101',status:'Aguardando Tech Lead',env:'develop'},{id:'PR-281',branch:'feature/DEV-0102',commit:'f12ab90 · feat: alerta de enlace BGP',ticket:'DEV-2026-0102',status:'Aprovado para merge',env:'homologacao'},{id:'PR-276',branch:'release/2026.12',commit:'c9d7e10 · release: portal 2.4.0',ticket:'DEV-2026-0103',status:'Aguardando aprovação',env:'produção'}];
-    let tiNotificationCount = 0;
     let alertTicketId = null;
     let returnToDashboardAfterInspector = false;
 
@@ -555,6 +650,9 @@
       {
         id: 'DEV-2026-0101',
         area: 'Saúde',
+        requesterName: 'Camila Souza',
+        requesterEmail: 'camila.souza@supernova.com.br',
+        requesterManager: 'Dra. Helena Rocha · Diretora de Saúde',
         title: 'Criptografia KMS e sigilo ABAC em prontuários clínicos',
         description: 'Proteger dados clínicos com criptografia e isolamento de acesso por perfil.', requiresApproval: false, approved: false,
         customField: 'PRONTUARIO-IA · Anonimização PII',
@@ -562,6 +660,10 @@
         score: 6,
         sla: '03h 15m',
         stageIdx: 2,
+        team: 'dev',
+        assignedTo: 'Camila Souza',
+        estimatedDate: '2026-12-12',
+        priorityValidated: true,
         fileName: 'parecer_juridico_lgpd.pdf',
         fileSize: '3.8 MB',
         comments: [
@@ -576,6 +678,9 @@
       {
         id: 'DEV-2026-0102',
         area: 'Telecom',
+        requesterName: 'Marcos Vieira',
+        requesterEmail: 'marcos.vieira@supernova.com.br',
+        requesterManager: 'Paulo Mendes · Gestor de Operações',
         title: 'Alerta automático de queda de enlace BGP e telemetria',
         description: 'Monitorar enlaces e alertar a operação quando houver degradação.', requiresApproval: true, approved: false,
         customField: 'BGP-BR-04 · Alta Disponibilidade',
@@ -583,6 +688,10 @@
         score: 5,
         sla: '19h 40m',
         stageIdx: 1,
+        team: 'support',
+        assignedTo: 'Lucas Rocha',
+        estimatedDate: '2026-12-12',
+        priorityValidated: true,
         fileName: 'topologia_rede_sp.png',
         fileSize: '6.2 MB',
         comments: [
@@ -596,13 +705,20 @@
       {
         id: 'DEV-2026-0103',
         area: 'Financeiro',
+        requesterName: 'Rafael Lima',
+        requesterEmail: 'rafael.lima@supernova.com.br',
+        requesterManager: 'Paulo Mendes · Gerente Financeiro',
         title: 'Exportação fiscal automatizada ERP',
         description: 'Automatizar exportação fiscal e reduzir conciliação manual.', requiresApproval: false, approved: false,
         customField: 'CC-401 · Fechamento Fiscal',
         prio: 'P3',
         score: 3,
         sla: '68h 00m',
-        stageIdx: 1,
+        stageIdx: 3,
+        team: 'dev',
+        assignedTo: 'Ana Ribeiro',
+        estimatedDate: '2026-12-15',
+        priorityValidated: true,
         fileName: 'layout_remessa_cnab.xlsx',
         fileSize: '1.1 MB',
         comments: [
@@ -624,32 +740,39 @@
     };
 
     function selectArea(area) {
-      // Área não é escolhida pelo colaborador: vem da identidade corporativa.
-      selectedArea = currentIdentity.area;
+      selectedArea = area;
+      const areaInput = document.getElementById('requestAreaInput');
+      if (areaInput && areaInput.value !== area) areaInput.value = area;
       const cfg = areaPresets[selectedArea] || areaPresets.Marketing;
       document.getElementById('dynamicFieldLabel').textContent = cfg.label;
       document.getElementById('dynamicFieldInput').value = cfg.val;
-      document.getElementById('reqTitleInput').value = cfg.title;
+      const titleInput = document.getElementById('reqTitleInput');
+      if (titleInput && !titleInput.value.trim()) titleInput.value = cfg.title;
     }
 
     function recalculatePriority() {
       const imp = parseInt(document.getElementById('impactSelect').value, 10);
       const urg = parseInt(document.getElementById('urgencySelect').value, 10);
-      const score = imp + urg;
       const badge = document.getElementById('calcPriorityBadge');
-
-      let prio = 'P4', label = 'P4 · BAIXA (SLA 5d)', cls = 'bg-slate-800 text-slate-300 border-slate-600';
-      if (score >= 6) { prio = 'P1'; label = 'P1 · CRÍTICA (SLA 4h)'; cls = 'bg-rose-500/20 text-rose-300 border-rose-500/40'; }
-      else if (score >= 4) { prio = 'P2'; label = 'P2 · ALTA (SLA 24h)'; cls = 'bg-amber-500/20 text-amber-300 border-amber-500/40'; }
-      else if (score === 3) { prio = 'P3'; label = 'P3 · MÉDIA (SLA 72h)'; cls = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'; }
-
-      badge.textContent = '';
-      badge.className = 'hidden';
+      const matrix = [
+        ['P4','P3','P2'],
+        ['P3','P2','P1'],
+        ['P2','P1','P1']
+      ];
+      const prio = matrix[imp - 1][urg - 1];
+      const score = priorityScores[prio];
+      const label = `Prioridade sugerida: ${priorityLabels[prio]}`;
+      const cls = prio === 'P1' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+        : prio === 'P2' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+        : prio === 'P3' ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
+        : 'bg-slate-800 text-slate-300 border-slate-600';
+      if (badge) {
+        badge.textContent = label;
+        badge.className = `inline-flex rounded-full border px-3 py-1 text-[10px] font-normal ${cls}`;
+      }
       const rationale = document.getElementById('priorityRationale');
       if (rationale) {
-        const impactText = imp === 3 ? 'Impacto alto na operação/receita ou risco regulatório' : imp === 2 ? 'Impacto moderado em equipe ou fluxo' : 'Impacto localizado e melhoria pontual';
-        const urgencyText = urg === 3 ? 'necessidade imediata' : urg === 2 ? 'prazo de curto prazo' : 'execução planejada';
-        rationale.textContent = `${impactText} + ${urgencyText}. A equipe de TI avaliará a prioridade e informará uma previsão de atendimento. Se precisar de mais informações, a TI falará com você por este canal.`;
+        rationale.textContent = `Prioridade preliminar sujeita à validação da Triagem de TI. Impacto ${imp}/3 · bloqueio de trabalho ${urg}/3.`;
       }
       return { prio, score };
     }
@@ -659,8 +782,164 @@
         const f = input.files[0];
         const sizeMB = (f.size / (1024 * 1024)).toFixed(2);
         pendingFile = { name: f.name, size: `${sizeMB} MB` };
-        document.getElementById('fileInfoLabel').textContent = `✓ ${f.name} (${sizeMB} MB)`;
+        const preview = document.getElementById('attachmentPreview');
+        document.getElementById('fileInfoLabel').textContent = `✓ Arquivo pronto para anexar`;
+        document.getElementById('attachmentPreviewName').textContent = f.name;
+        document.getElementById('attachmentPreviewSize').textContent = `${sizeMB} MB · Prévia local`;
+        preview?.classList.remove('hidden');
       }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+
+    function makeTraceId() {
+      return `tr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter(item => !item.read).length;
+      const badge = document.getElementById('notificationBadge');
+      const button = document.getElementById('notificationButton');
+      const list = document.getElementById('notificationList');
+      if (badge) {
+        badge.textContent = String(unread);
+        badge.classList.toggle('hidden', unread === 0);
+      }
+      if (button) {
+        button.setAttribute('aria-label', unread ? `${unread} notificações não lidas` : 'Notificações');
+      }
+      if (list) {
+        list.innerHTML = notifications.length ? notifications.map(item => `<button type="button" onclick="markNotificationRead('${escapeHTML(item.id)}')" class="w-full rounded-lg border px-3 py-2.5 text-left transition ${item.read ? 'border-slate-800 bg-slate-950/50 opacity-60' : 'border-cyan-500/20 bg-cyan-950/15 hover:border-cyan-400/50'}"><span class="flex items-start gap-2"><i class="fa-solid ${item.read ? 'fa-envelope-open text-slate-500' : 'fa-envelope text-cyan-300'} mt-0.5 text-[10px]"></i><span class="min-w-0 flex-1"><span class="block text-[11px] text-slate-200">${escapeHTML(item.message)}</span><span class="mt-1 block text-[9px] text-slate-500">${escapeHTML(item.time)}${item.read ? ' · lida' : ' · clique para marcar como lida'}</span></span></span></button>`).join('') : '<p class="px-3 py-5 text-center text-xs text-slate-500">Nenhuma notificação.</p>';
+      }
+    }
+
+    function toggleNotificationPopover() {
+      const popover = document.getElementById('notificationPopover');
+      const button = document.getElementById('notificationButton');
+      if (!popover || !button) return;
+      const opening = popover.classList.contains('hidden');
+      popover.classList.toggle('hidden', !opening);
+      button.setAttribute('aria-expanded', String(opening));
+      if (opening) renderNotifications();
+    }
+
+    function markNotificationRead(id) {
+      const item = notifications.find(entry => entry.id === id);
+      if (!item) return;
+      item.read = true;
+      renderNotifications();
+    }
+
+    function markAllNotificationsRead() {
+      notifications.forEach(item => { item.read = true; });
+      renderNotifications();
+    }
+
+    function addNotification(message) {
+      notifications.unshift({id:`n-${makeTraceId()}`,message,time:'agora',read:false});
+      renderNotifications();
+    }
+
+    function togglePriorityJustification() {
+      const ticket = tickets.find(item => item.id === activeTicketId);
+      const selected = document.getElementById('inspManagerCriticality')?.value;
+      const wrap = document.getElementById('priorityJustificationWrap');
+      const changed = !!ticket && selected !== ticket.prio;
+      wrap?.classList.toggle('hidden', !changed);
+    }
+
+    function setTeamFilter(value) {
+      activeTeamFilter = value;
+      document.getElementById('teamFilter')?.classList.toggle('filter-active',value!=='all');
+      renderKanban();
+      renderCapacityAndBottlenecks();
+    }
+
+    function showManagerTab(tab) {
+      activeManagerTab = tab;
+      document.querySelectorAll('[data-manager-tab]').forEach(button => button.classList.toggle('active', button.dataset.managerTab === tab));
+      const views = {kanban:'tiKanbanView',approvals:'tiApprovalsView',capacity:'tiCapacityView',audit:'tiAuditView'};
+      Object.entries(views).forEach(([key,id]) => document.getElementById(id)?.classList.toggle('active', key === tab));
+      renderManagerPanels();
+    }
+
+    function renderManagerPanels() {
+      renderApprovalsQueue();
+      renderCapacityAndBottlenecks();
+      renderGlobalAudit();
+      const count = document.getElementById('approvalTabCount');
+      if (count) count.textContent = String(approvalQueue.length);
+      updateTIMetrics();
+    }
+
+    function renderApprovalsQueue() {
+      const board = document.getElementById('managerApprovalQueue');
+      if (!board) return;
+      board.innerHTML = approvalQueue.length ? approvalQueue.map(item => `<article class="rounded-xl border border-amber-500/25 bg-amber-950/10 p-4"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-[9px] text-amber-300">${escapeHTML(item.id)}</span><span class="text-[9px] text-slate-500">${escapeHTML(item.ticketId || 'Governança')}</span></div><h4 class="mt-2 text-sm font-medium text-white">${escapeHTML(item.title)}</h4><p class="mt-1 text-[10px] text-slate-400">${escapeHTML(item.description)}</p><div class="mt-3 flex gap-2"><button type="button" onclick="decideApproval('${escapeHTML(item.id)}','approve')" class="rounded-lg bg-emerald-700 px-3 py-2 text-[10px] font-normal text-white hover:bg-emerald-600">Aprovar</button><button type="button" onclick="decideApproval('${escapeHTML(item.id)}','return')" class="rounded-lg border border-amber-500/30 bg-amber-950/30 px-3 py-2 text-[10px] font-normal text-amber-200 hover:bg-amber-900/40">Devolver</button></div></article>`).join('') : '<div class="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-5 text-xs text-emerald-200">Nenhuma ação aguarda aprovação.</div>';
+    }
+
+    function decideApproval(id, decision) {
+      const index = approvalQueue.findIndex(item => item.id === id);
+      if (index < 0) return;
+      const [item] = approvalQueue.splice(index, 1);
+      const approved = decision === 'approve';
+      const actor = currentIdentity?.name || 'Gestor de TI';
+      const ticket = tickets.find(entry => entry.id === item.ticketId);
+      if (ticket) {
+        if (item.type === 'priority') {
+          ticket.approved = approved;
+          ticket.approvalStatus = approved ? 'Aprovada pelo gestor' : 'Devolvida para ajustes';
+        }
+        if (item.type === 'uat') ticket.acceptedUAT = approved;
+        recordTicketActivity(ticket, actor, `${approved ? 'Aprovou' : 'Devolveu'}: ${item.title}.`);
+        ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · ${approved ? 'Aprovado' : 'Devolvido'}: ${item.title}`);
+      } else {
+        recordGlobalAudit(actor, `${approved ? 'Aprovou' : 'Devolveu'} ${item.title}.`, item.ticketId || item.id);
+      }
+      addNotification(`${approved ? 'Aprovada' : 'Devolvida'}: ${item.title}`);
+      renderTicketsUI();
+      renderKanban();
+      renderManagerPanels();
+      renderTicketHistory();
+      showDemoToast(`${item.title}: ${approved ? 'aprovado' : 'devolvido'} e registrado na auditoria.`);
+    }
+
+    function renderCapacityAndBottlenecks() {
+      const capacity = document.getElementById('capacitySummary');
+      const bottlenecks = document.getElementById('workflowBottlenecks');
+      const visibleTickets = tickets.filter(ticket => activeTeamFilter === 'all' || ticket.team === activeTeamFilter);
+      if (capacity) {
+        const teams = [
+          {id:'support',label:'Suporte & Infra',people:['Lucas Rocha','Bruna Alves']},
+          {id:'dev',label:'Desenvolvimento & IA',people:['Camila Souza','Ana Ribeiro']}
+        ];
+        capacity.innerHTML = teams.map(team => {
+          const assigned = visibleTickets.filter(ticket => ticket.team === team.id);
+          const open = assigned.filter(ticket => ticket.stageIdx < 4).length;
+          return `<div><div class="flex items-center justify-between gap-2"><strong class="text-xs text-white">${team.label}</strong><span class="font-mono text-[10px] text-cyan-300">${open} em andamento</span></div><div class="mt-2 h-1.5 rounded-full bg-slate-800"><span class="block h-full rounded-full ${team.id==='dev'?'bg-indigo-400':'bg-cyan-400'}" style="width:${Math.min(100,open*28)}%"></span></div><p class="mt-2 text-[10px] text-slate-400">${team.people.map(escapeHTML).join(' · ')} · ${assigned.length} chamado(s)</p></div>`;
+        }).join('');
+      }
+      if (bottlenecks) {
+        bottlenecks.innerHTML = kanbanStages.map((stage,index) => {
+          const count = visibleTickets.filter(ticket => ticket.stageIdx === index).length;
+          return `<div class="flex items-center gap-3"><span class="w-28 shrink-0 text-[9px] text-slate-400">${stage}</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-800"><span class="block h-full rounded-full ${count > 1 ? 'bg-rose-400' : 'bg-cyan-400'}" style="width:${Math.min(100,count*30)}%"></span></div><strong class="w-5 text-right font-mono text-[10px] ${count>1?'text-rose-300':'text-slate-300'}">${count}</strong></div>`;
+        }).join('');
+      }
+    }
+
+    function recordGlobalAudit(actor, action, ticketId = '') {
+      globalAudit.unshift({timestamp:new Date().toLocaleString('pt-BR'),actor,action,traceId:makeTraceId(),ticketId});
+      renderGlobalAudit();
+    }
+
+    function renderGlobalAudit() {
+      const rows = document.getElementById('globalAuditRows');
+      const count = document.getElementById('auditEventCount');
+      if (count) count.textContent = `${globalAudit.length} evento${globalAudit.length === 1 ? '' : 's'}`;
+      if (!rows) return;
+      rows.innerHTML = globalAudit.length ? globalAudit.map(item => `<tr><td class="whitespace-nowrap">${escapeHTML(item.timestamp)}</td><td>${escapeHTML(item.actor)}</td><td>${item.ticketId ? `<span class="mr-1 font-mono text-cyan-300">${escapeHTML(item.ticketId)}</span>` : ''}${escapeHTML(item.action)}</td><td><code>${escapeHTML(item.traceId)}</code></td></tr>`).join('') : '<tr><td colspan="4" class="py-6 text-center text-slate-500">As ações da simulação aparecerão aqui, com timestamp e trace_id.</td></tr>';
     }
 
     function renderTicketsUI() {
@@ -674,22 +953,22 @@
           : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
 
         return `
-          <div onclick="activeTicketId='${t.id}'; renderTicketsUI(); openTicketInspector();"
+          <div onclick="activeTicketId='${escapeHTML(t.id)}'; renderTicketsUI(); openTicketInspector();"
             class="cursor-pointer rounded-xl p-3.5 border transition-all ${
               isSel ? 'bg-indigo-950/50 border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.12)]' : 'bg-slate-900/80 border-slate-800 hover:border-slate-600'
             }">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-bold text-slate-400">#${idx + 1}</span>
-                <span class="font-mono text-xs font-bold text-cyan-400">${t.id}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 font-semibold">${t.area}</span>
+                <span class="font-mono text-xs font-normal text-slate-400">#${idx + 1}</span>
+                <span class="font-mono text-xs font-normal text-cyan-400">${escapeHTML(t.id)}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 font-medium">${escapeHTML(t.area)}</span>
               </div>
-              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md border ${badgeCls}">${t.prio} · Score ${t.score}</span>
+              <span class="font-mono text-[11px] font-normal px-2 py-0.5 rounded-md border ${badgeCls}">${priorityLabels[t.prio] || t.prio} · ${t.priorityValidated ? 'Validada' : 'Sugerida'}</span>
             </div>
-            <h4 class="font-semibold text-xs sm:text-sm text-white mt-1.5">${t.title}</h4>
+            <h4 class="font-medium text-xs sm:text-sm text-white mt-1.5">${escapeHTML(t.title)}</h4>
             <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
               <span class="text-indigo-300">${workflowStages[t.stageIdx]}</span>
-              <span>SLA: ${t.sla}</span>
+              <span>${t.estimatedDate ? `TI · ${escapeHTML(t.estimatedDate)}` : 'Prazo: a definir pela TI'}</span>
             </div>
           </div>
         `;
@@ -700,19 +979,29 @@
 
       document.getElementById('inspTitle').textContent = `${cur.id} · ${cur.title}`;
       document.getElementById('inspStatusBadge').textContent = workflowStages[cur.stageIdx];
-      document.getElementById('inspMeta').innerHTML = `<p><strong>Solicitante:</strong> ${cur.requesterName || 'Usuário da área'}</p><p><strong>E-mail corporativo:</strong> ${cur.requesterEmail || '—'}</p><p><strong>Área:</strong> ${cur.area}</p><p><strong>Gestor responsável:</strong> ${cur.requesterManager || 'Não informado'}</p><p><strong>Tipo de demanda:</strong> ${cur.requestType || 'Não informado'}</p><p><strong>Campo específico da área:</strong> ${cur.customField || '—'}</p><p><strong>Prazo desejado:</strong> ${cur.desiredDate || 'Não informado'}</p><p><strong>Criticidade apontada pelo gestor:</strong> ${cur.managerCriticality || 'Não informada'}</p><p><strong>Informações adicionais:</strong> ${cur.extraInfo || '—'}</p><p class="mt-2 text-slate-400"><strong class="text-slate-200">Descrição:</strong> ${cur.description || 'Não informada.'}</p><p class="mt-2"><strong>Score / SLA:</strong> ${cur.score}/6 · ${cur.prio} · ${cur.sla}</p><p class="mt-1"><strong>Aprovação:</strong> ${cur.requiresApproval ? (cur.approved ? 'Aprovada pelo gestor' : 'Pendente de aprovação') : 'Não exigida'}</p>`;
+      document.getElementById('inspMeta').innerHTML = `<p><strong>Solicitante:</strong> ${escapeHTML(cur.requesterName || 'Usuário da área')}</p><p><strong>E-mail corporativo:</strong> ${escapeHTML(cur.requesterEmail || '—')}</p><p><strong>Área:</strong> ${escapeHTML(cur.area)}</p><p><strong>Gestor responsável:</strong> ${escapeHTML(cur.requesterManager || 'Não informado')}</p><p><strong>Tipo de demanda:</strong> ${escapeHTML(cur.requestType || 'Não informado')}</p><p><strong>Campo específico da área:</strong> ${escapeHTML(cur.customField || '—')}</p><p><strong>Prazo prometido pela TI:</strong> ${escapeHTML(cur.estimatedDate || 'A definir na triagem')}</p><p><strong>Prioridade preliminar / validada:</strong> ${escapeHTML(priorityLabels[cur.prio] || cur.prio)} · ${cur.priorityValidated ? 'validada pela TI' : 'sugerida pelo solicitante'}</p><p><strong>Informações adicionais:</strong> ${escapeHTML(cur.extraInfo || '—')}</p><p class="mt-2 text-slate-400"><strong class="text-slate-200">Descrição:</strong> ${escapeHTML(cur.description || 'Não informada.')}</p><p class="mt-2"><strong>Score / SLA:</strong> ${cur.score}/6 · ${escapeHTML(cur.prio)} · ${escapeHTML(cur.sla)}</p>      <p class="mt-1"><strong>Aprovação:</strong> ${cur.requiresApproval ? escapeHTML(cur.approvalStatus || (cur.approved ? 'Aprovada pelo gestor' : 'Pendente de aprovação')) : 'Não exigida'}</p><p class="mt-1"><strong>Frente / responsável:</strong> ${cur.team === 'dev' ? 'Desenvolvimento & IA' : 'Suporte & Infra'} · ${escapeHTML(cur.assignedTo || 'A definir')}</p>`;
       const approveBtn = document.getElementById('approveTicketButton');
       if (approveBtn) approveBtn.classList.toggle('hidden', !cur.requiresApproval || cur.approved);
       const acceptBtn=document.getElementById('acceptTicketButton'); if(acceptBtn) acceptBtn.classList.toggle('hidden',cur.accepted===true);
-      const mc=document.getElementById('inspManagerCriticality'); if(mc) mc.value=cur.managerCriticality||'Aguardando avaliação do gestor';
+      const mc=document.getElementById('inspManagerCriticality'); if(mc) mc.value=cur.prio||'P3';
       const eta=document.getElementById('inspEstimatedDate'); if(eta) eta.value=cur.estimatedDate||'';
-      document.getElementById('inspFileName').textContent = cur.fileName;
-      document.getElementById('inspFileSize').textContent = cur.fileSize;
+      const justification = document.getElementById('priorityJustification'); if(justification) justification.value='';
+      togglePriorityJustification();
+      document.getElementById('inspFileName').textContent = cur.fileName || 'Sem anexo';
+      document.getElementById('inspFileSize').textContent = cur.fileSize || '';
 
-      document.getElementById('inspComments').innerHTML = cur.comments.map(c => `
+      const canShowInternal = currentIdentity?.role === 'ti';
+      document.getElementById('tiCommentComposer')?.classList.toggle('hidden', !canShowInternal);
+      document.getElementById('tiTriageAssessment')?.classList.toggle('hidden', !canShowInternal);
+      document.getElementById('tiActionControls')?.classList.toggle('hidden', !canShowInternal);
+      const visibility=document.getElementById('commentVisibility');
+      const switchButton=document.getElementById('commentModeSwitch');
+      if(visibility) visibility.value='public';
+      switchButton?.setAttribute('aria-checked','false');
+      document.getElementById('inspComments').innerHTML = cur.comments.filter(c => canShowInternal || !c.internal).map(c => `
         <div class="p-2 rounded-lg border ${c.internal ? 'bg-amber-950/25 border-amber-500/30' : 'bg-slate-950 border-slate-800'}">
-          <span class="font-mono text-[10px] text-cyan-300 font-bold block">${c.author}</span>
-          <span class="text-slate-200">${c.text}</span>
+          <span class="font-mono text-[10px] text-cyan-300 font-normal block">${escapeHTML(c.author)}</span>
+          <span class="text-slate-200">${escapeHTML(c.text)}</span>
         </div>
       `).join('');
 
@@ -724,7 +1013,11 @@
     function recordTicketActivity(ticket, actor, action){
       if(!ticket) return;
       if(!Array.isArray(ticket.auditLog)) ticket.auditLog=[];
-      ticket.auditLog.unshift({date:new Date().toISOString().slice(0,10),time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),actor,action});
+      const timestamp = new Date();
+      const entry = {date:timestamp.toISOString().slice(0,10),time:timestamp.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),timestamp:timestamp.toLocaleString('pt-BR'),actor,action,traceId:makeTraceId()};
+      ticket.auditLog.unshift(entry);
+      globalAudit.unshift({...entry,ticketId:ticket.id});
+      renderGlobalAudit();
     }
     function renderTicketHistory(){
       const cur=tickets.find(t=>t.id===activeTicketId); if(!cur)return;
@@ -734,13 +1027,20 @@
         rows=cur.history.map(h=>({date:new Date().toISOString().slice(0,10),time:(h.split(' · ')[0]||''),actor:(h.includes('recebida de ')||h.includes('Solicitação recebida'))?(cur.requesterName||'Solicitante'):(h.toLowerCase().includes('gestor')?'Gestor responsável':'Equipe de TI'),action:h.split(' · ').slice(1).join(' · ')||h}));
       }
       rows=rows.filter(row=>row.date===selected);
-      document.getElementById('inspHistory').innerHTML=rows.map(row=>`<div class="p-2 rounded-lg bg-slate-950 border border-slate-800"><span class="block text-[10px] text-cyan-300">${row.actor}</span><span class="block mt-1 text-slate-300">${row.action}</span><span class="block mt-1 text-[9px] text-slate-500">${row.time}</span></div>`).join('') || '<p class="text-xs text-slate-500">Nenhuma atividade registrada nesta data.</p>';
+      document.getElementById('inspHistory').innerHTML=rows.map(row=>`<div class="p-2 rounded-lg bg-slate-950 border border-slate-800"><span class="block text-[10px] text-cyan-300">${escapeHTML(row.actor)}</span><span class="block mt-1 text-slate-300">${escapeHTML(row.action)}</span><span class="block mt-1 text-[9px] text-slate-500">${escapeHTML(row.time)}${row.traceId?` · ${escapeHTML(row.traceId)}`:''}</span></div>`).join('') || '<p class="text-xs text-slate-500">Nenhuma atividade registrada nesta data.</p>';
     }
 
     function showDemoToast(message) {
       let toast=document.getElementById('demoToast');
       if(!toast){toast=document.createElement('div');toast.id='demoToast';toast.className='fixed top-24 right-5 z-[120] max-w-sm rounded-xl border border-cyan-400/40 bg-slate-950/95 p-4 text-xs text-white shadow-2xl';document.body.appendChild(toast);}
-      toast.innerHTML=`<div class="flex gap-2"><i class="fa-solid fa-bell text-cyan-300 mt-0.5"></i><span>${message}</span></div>`;
+      const wrapper=document.createElement('div');
+      wrapper.className='flex gap-2';
+      const icon=document.createElement('i');
+      icon.className='fa-solid fa-bell text-cyan-300 mt-0.5';
+      const text=document.createElement('span');
+      text.textContent=message;
+      wrapper.append(icon,text);
+      toast.replaceChildren(wrapper);
       toast.classList.remove('hidden'); setTimeout(()=>toast.classList.add('hidden'),4200);
     }
 
@@ -749,8 +1049,13 @@
       document.body.classList.add('theme-dark');
       const bar=document.getElementById('applicationTopbar');
       if(bar) bar.classList.remove('hidden');
+      renderNotifications();
       const identity=document.getElementById('applicationIdentity');
       if(identity && currentIdentity) identity.textContent=`${currentIdentity.name} · ${currentIdentity.area}`;
+      if(bar) bar.querySelectorAll('button[onclick^="switchDemoRole"]').forEach(button => {
+        const isRequester=button.getAttribute('onclick').includes("'requester'");
+        button.classList.toggle('role-active',isRequester?currentIdentity?.role==='requester':currentIdentity?.role==='ti');
+      });
       const subtitle=document.getElementById('applicationTopbarSubtitle');
       if(subtitle) subtitle.textContent=currentIdentity?.role==='ti'?'Central de Operações · TI':'Portal do colaborador';
       const btn=document.getElementById('themeToggle');
@@ -771,16 +1076,22 @@
       document.getElementById('requesterNameInput').value=currentIdentity.name;
       document.getElementById('requesterManagerInput').value=currentIdentity.manager;
       document.getElementById('requesterEmailLabel')?.replaceChildren(document.createTextNode(currentIdentity.email));
-      const cfg=areaPresets[currentIdentity.area];
+      const cfg=areaPresets[currentIdentity.area] || areaPresets.Marketing;
       document.getElementById('dynamicFieldLabel').textContent=cfg.label;
       document.getElementById('dynamicFieldInput').value=cfg.val;
       document.getElementById('reqTitleInput').value=cfg.title;
+      const requestArea=document.getElementById('requestAreaInput');
+      requestArea.value=Array.from(requestArea.options).some(option=>option.value===currentIdentity.area)?currentIdentity.area:'';
       showRequesterForm();
     }
 
     function showRequesterForm(){
       if(!currentIdentity) currentIdentity={...demoIdentities.marketing};
       enterApplicationMode();
+      const requestArea=document.getElementById('requestAreaInput');
+      if(requestArea && !requestArea.value && Array.from(requestArea.options).some(option=>option.value===currentIdentity.area)) requestArea.value=currentIdentity.area;
+      if(requestArea?.value) selectArea(requestArea.value);
+      recalculatePriority();
       document.getElementById('requesterLoginGate')?.classList.add('hidden');
       closeTicketInspector(false);
       document.getElementById('tiWorkspace').classList.add('hidden');
@@ -796,11 +1107,17 @@
 
     function showRequesterPortal() {
       if(!currentIdentity) currentIdentity={...demoIdentities.marketing};
-      enterApplicationMode();
       document.getElementById('requesterLoginGate')?.classList.add('hidden');
       document.getElementById('requesterFormPanel')?.classList.add('hidden');
       closeTicketInspector(false);
-      if(currentIdentity.role==='ti'){ currentIdentity={...demoIdentities.marketing}; selectedArea=currentIdentity.area; selectedRequesterTicketId=null; }
+      if(currentIdentity.role==='ti'){ currentIdentity={...(lastRequesterIdentity||demoIdentities.marketing)}; selectedArea=currentIdentity.area; selectedRequesterTicketId=null; }
+      enterApplicationMode();
+      const requestArea=document.getElementById('requestAreaInput');
+      if(requestArea) {
+        requestArea.value=Array.from(requestArea.options).some(option=>option.value===currentIdentity.area)?currentIdentity.area:'';
+        if(requestArea.value) selectArea(requestArea.value);
+      }
+      recalculatePriority();
       document.getElementById('tiWorkspace').classList.add('hidden');
       document.getElementById('requesterPanel').classList.add('hidden');
       document.getElementById('requesterWorkspace').classList.remove('hidden');
@@ -826,34 +1143,99 @@
     function renderRequesterWorkspace(){
       const mine=tickets.filter(t=>t.requesterEmail===currentIdentity.email);
       document.getElementById('requesterWelcome').textContent=`Olá, ${currentIdentity.name}. Aqui aparecem somente os chamados abertos por você.`;
-      document.getElementById('myRequestsList').innerHTML=mine.length?mine.map(t=>`<button onclick="selectMyRequest('${t.id}')" class="text-left glass-card rounded-xl p-4 border ${selectedRequesterTicketId===t.id?'border-cyan-400':'border-slate-800'}"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] text-cyan-300">${t.id}</span><span class="text-[10px] text-emerald-300">${t.stageIdx===4?'Concluído':t.accepted?'Aceita pela TI':'Recebida'}</span></div><h3 class="text-sm font-semibold text-white mt-2">${t.title}</h3><p class="text-xs text-slate-300 mt-2">${requesterStatusText(t)}</p><div class="mt-3 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400" style="width:${(t.stageIdx+1)*20}%"></div></div><div class="grid grid-cols-2 gap-2 mt-3 text-[10px] text-slate-500"><span>Previsão: ${t.estimatedDate||'A definir pela TI'}</span><span class="text-right">Última atualização: ${t.history[0]||'Registrado'}</span></div><span class="inline-flex mt-3 text-[10px] text-cyan-300"><i class="fa-regular fa-comments mr-1"></i> Abrir chamado e falar com a TI</span></button>`).join(''):'<div class="glass-card rounded-xl p-6 text-sm text-slate-400">Você ainda não possui solicitações. Clique em “Novo chamado” para começar.</div>';
+      document.getElementById('myRequestsList').innerHTML=mine.length?mine.map(t=>`<button onclick="selectMyRequest('${escapeHTML(t.id)}')" class="text-left glass-card rounded-xl p-4 border ${selectedRequesterTicketId===t.id?'border-cyan-400':'border-slate-800'}"><div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] text-cyan-300">${escapeHTML(t.id)}</span><span class="text-[10px] text-emerald-300">${t.stageIdx===4?'Concluído':t.accepted?'Aceita pela TI':'Recebida'}</span></div><h3 class="text-sm font-medium text-white mt-2">${escapeHTML(t.title)}</h3><p class="text-xs text-slate-300 mt-2">${escapeHTML(requesterStatusText(t))}</p><div class="mt-3 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400" style="width:${(t.stageIdx+1)*20}%"></div></div><div class="grid grid-cols-2 gap-2 mt-3 text-[10px] text-slate-500"><span>Previsão TI: ${escapeHTML(t.estimatedDate||'A definir pela TI')}</span><span class="text-right">Última atualização: ${escapeHTML(t.history[0]||'Registrado')}</span></div><span class="inline-flex mt-3 text-[10px] text-cyan-300"><i class="fa-regular fa-comments mr-1"></i> Abrir chamado e interagir com a TI</span></button>`).join(''):'<div class="glass-card rounded-xl p-6 text-sm text-slate-400">Você ainda não possui solicitações. Clique em “Novo chamado” para começar.</div>';
       if(!selectedRequesterTicketId && mine.length) selectedRequesterTicketId=mine[0].id;
       const active=mine.find(t=>t.id===selectedRequesterTicketId)||mine[0];
-      document.getElementById('requesterNotifications').innerHTML=active?`<div class="rounded-xl border ${active.prio==='P1'?'border-rose-500/60 bg-rose-950/30':'border-cyan-500/25 bg-cyan-950/20'} p-3 text-xs text-cyan-100"><i class="fa-solid fa-bell mr-2 text-cyan-300"></i><strong>Notificações deste chamado</strong><p class="mt-1">${active.history.slice(0,4).join(' · ')}</p>${active.estimatedDate?`<p class="mt-1">Previsão informada pela TI: ${active.estimatedDate}</p>`:''}</div>`:'';
+      document.getElementById('requesterNotifications').innerHTML=active?`<div class="rounded-xl border ${active.prio==='P1'?'border-rose-500/60 bg-rose-950/30':'border-cyan-500/25 bg-cyan-950/20'} p-3 text-xs text-cyan-100"><i class="fa-solid fa-bell mr-2 text-cyan-300"></i><strong>Notificações deste chamado</strong><p class="mt-1">${active.history.slice(0,4).map(escapeHTML).join(' · ')}</p>${active.estimatedDate?`<p class="mt-1">Previsão informada pela TI: ${escapeHTML(active.estimatedDate)}</p>`:''}</div>`:'';
       renderRequesterConversation();
     }
     function renderRequesterConversation(){
       const mine=tickets.filter(t=>t.requesterEmail===currentIdentity.email);
       const active=mine.find(t=>t.id===selectedRequesterTicketId);
       document.getElementById('requesterChatTitle').textContent=active?`${active.id} · ${active.title}`:'Fale conosco';
-      document.getElementById('requesterChatSubtitle').textContent=active?'Conversa privada com a equipe de TI sobre este chamado.':'Volte a “Meus chamados” e selecione uma solicitação para iniciar a conversa.';
-      document.getElementById('requesterChatMessages').innerHTML=active?active.comments.filter(c=>!c.internal).map(c=>`<div class="rounded-lg ${c.author.includes('TI')?'bg-indigo-950/50 border-indigo-500/25':'bg-slate-950 border-slate-800'} border p-3"><p class="text-[10px] text-cyan-300 font-semibold">${c.author}</p><p class="text-xs text-slate-200 mt-1">${c.text}</p></div>`).join(''):'<p class="text-xs text-slate-500">Nenhum chamado selecionado.</p>';
-      document.getElementById('requesterChatForm').classList.toggle('hidden',!active);
+      document.getElementById('requesterChatSubtitle').textContent=active?'Interações estruturadas e atualizações compartilhadas com a equipe de TI.':'Volte a “Meus chamados” e selecione uma solicitação para iniciar a conversa.';
+      document.getElementById('requesterChatMessages').innerHTML=active?active.comments.filter(c=>!c.internal).map(c=>`<div class="rounded-lg ${c.author.includes('TI')?'bg-indigo-950/50 border-indigo-500/25':'bg-slate-950 border-slate-800'} border p-3"><p class="text-[10px] text-cyan-300 font-medium">${escapeHTML(c.author)}</p><p class="text-xs text-slate-200 mt-1">${escapeHTML(c.text)}</p></div>`).join(''):'<p class="text-xs text-slate-500">Nenhum chamado selecionado.</p>';
+      document.getElementById('requesterQuickActions')?.classList.toggle('hidden',!active);
+      document.getElementById('requesterActionComposer')?.classList.add('hidden');
+      const accept = document.getElementById('acceptUATButton');
+      if (accept) {
+        const canAccept = active?.stageIdx === 3 && !active.acceptedUAT;
+        accept.disabled = !canAccept;
+        accept.classList.toggle('opacity-40',!canAccept);
+        accept.title = canAccept ? 'Confirmar aceite da entrega em UAT' : 'Disponível quando o chamado estiver em Homologação UAT';
+      }
     }
     function selectMyRequest(id){selectedRequesterTicketId=id;activeTicketId=id;renderRequesterWorkspace();showRequesterTab('chat');}
-    function sendRequesterMessage(e){
-      if(e) e.preventDefault();
+    function openRequesterQuickAction(action) {
       const t=tickets.find(x=>x.id===selectedRequesterTicketId);
-      const input=document.getElementById('requesterChatInput');
-      const msg=input?.value?.trim() || '';
-      if(!t || !msg){ input?.focus(); return; }
-      if(!Array.isArray(t.comments)) t.comments=[];
-      t.comments.push({author:`${currentIdentity.name} · ${currentIdentity.area}`,text:msg,internal:false});
-      recordTicketActivity(t,currentIdentity.name,'Enviou uma mensagem à equipe de TI.');
-      t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Mensagem recebida do solicitante`);
-      input.value='';
+      if (!t) return;
+      if (action === 'comment') {
+        document.getElementById('requesterActionComposer')?.classList.remove('hidden');
+        document.getElementById('requesterActionInput')?.focus();
+      }
+    }
+
+    function closeRequesterQuickAction() {
+      document.getElementById('requesterActionComposer')?.classList.add('hidden');
+      const input = document.getElementById('requesterActionInput');
+      if (input) input.value = '';
+    }
+
+    function sendRequesterSupplement(event) {
+      event?.preventDefault();
+      const ticket = tickets.find(item => item.id === selectedRequesterTicketId);
+      const input = document.getElementById('requesterActionInput');
+      const message = input?.value.trim();
+      if (!ticket || !message) return;
+      ticket.comments.push({author:`${currentIdentity.name} · ${ticket.area}`,text:`Complemento: ${message}`,internal:false});
+      ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Solicitante complementou informações do pedido`);
+      recordTicketActivity(ticket,currentIdentity.name,'Enviou complemento objetivo ao chamado.');
+      addNotification(`Novo complemento adicionado em ${ticket.id}`);
+      closeRequesterQuickAction();
       renderRequesterConversation();
-      showDemoToast('Mensagem registrada. A equipe de TI será notificada neste chamado.');
+      showDemoToast('Complemento registrado no histórico do chamado.');
+    }
+
+    function attachRequesterFile(input) {
+      const ticket = tickets.find(item => item.id === selectedRequesterTicketId);
+      const file = input?.files?.[0];
+      if (!ticket || !file) return;
+      const size = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+      ticket.comments.push({author:`${currentIdentity.name} · ${ticket.area}`,text:`📎 Documento anexado: ${file.name} (${size})`,internal:false});
+      ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Solicitante anexou ${file.name}`);
+      recordTicketActivity(ticket,currentIdentity.name,`Anexou documento ao chamado (${file.name}, ${size}).`);
+      addNotification(`Solicitante anexou evidência em ${ticket.id}`);
+      input.value = '';
+      renderRequesterConversation();
+      showDemoToast(`Documento anexado ao histórico: ${file.name}.`);
+    }
+
+    function acceptUATDelivery() {
+      const ticket = tickets.find(item => item.id === selectedRequesterTicketId);
+      if (!ticket || ticket.stageIdx !== 3 || ticket.acceptedUAT) {
+        showDemoToast('O aceite fica disponível somente durante a Homologação UAT.');
+        return;
+      }
+      ticket.acceptedUAT = true;
+      ticket.stageIdx = 4;
+      ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Aceite UAT registrado por ${currentIdentity.name}; demanda concluída`);
+      recordTicketActivity(ticket,currentIdentity.name,'Validou a entrega em UAT e registrou o aceite de conclusão.');
+      approvalQueue.splice(0,approvalQueue.length,...approvalQueue.filter(item => !(item.ticketId === ticket.id && item.type === 'uat')));
+      addNotification(`Aceite UAT registrado em ${ticket.id}; chamado concluído`);
+      renderRequesterWorkspace();
+      renderKanban();
+      renderManagerPanels();
+      showDemoToast('Aceite UAT registrado. O chamado foi concluído com rastreabilidade.');
+    }
+
+    function requestStatusUpdate() {
+      const ticket = tickets.find(item => item.id === selectedRequesterTicketId);
+      if (!ticket) return;
+      ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Ping estruturado de atualização de status`);
+      recordTicketActivity(ticket,currentIdentity.name,'Solicitou atualização estruturada do status do chamado.');
+      addNotification(`${ticket.id}: solicitante pediu atualização de status`);
+      renderRequesterWorkspace();
+      showDemoToast('Pedido de atualização enviado à equipe, sem criar mensagem livre no chat.');
     }
 
     // Alternância direta entre os dois perfis, sem disparar a transição de encaminhamento.
@@ -882,35 +1264,36 @@
       document.getElementById('requesterWorkspace').classList.add('hidden');
       document.getElementById('backlogQueuePanel').classList.add('hidden');
       document.getElementById('tiWorkspace').classList.remove('hidden');
-      renderTicketsUI(); renderKanban(); updateTIMetrics(); renderReleaseApprovals();
+      renderTicketsUI(); renderKanban(); updateTIMetrics(); renderReleaseApprovals(); renderManagerPanels();
+      const filter=document.getElementById('teamFilter'); if(filter){filter.value=activeTeamFilter;filter.classList.toggle('filter-active',activeTeamFilter!=='all');}
+      showManagerTab(activeManagerTab);
       document.getElementById('tiWorkspace').scrollIntoView({behavior:'smooth',block:'start'});
     }
 
     function updateTIMetrics() {
       document.getElementById('tiMetricOpen').textContent = String(tickets.length).padStart(2,'0');
       document.getElementById('tiMetricP1').textContent = String(tickets.filter(t=>t.prio==='P1').length).padStart(2,'0');
-      document.getElementById('tiMetricApproval').textContent = String(tickets.filter(t=>t.requiresApproval && !t.approved).length).padStart(2,'0');
+      document.getElementById('tiMetricApproval').textContent = String(approvalQueue.length).padStart(2,'0');
     }
 
     function renderKanban() {
       const board = document.getElementById('kanbanBoard');
       if (!board) return;
       board.innerHTML = kanbanStages.map((stage, idx) => {
-        const cards = tickets.filter(t => t.stageIdx === idx).sort((a,b)=>b.score-a.score);
+        const cards = tickets.filter(t => t.stageIdx === idx && (activeTeamFilter === 'all' || t.team === activeTeamFilter)).sort((a,b)=>b.score-a.score);
         const content = cards.map(t => `
-          <article draggable="true" ondragstart="kanbanDragStart(event,'${t.id}')" onclick="activeTicketId='${t.id}';renderTicketsUI();openTicketInspector();" class="kanban-ticket rounded-xl border border-slate-700/80 bg-slate-900 p-3 mb-2 hover:border-cyan-400/60 transition">
-            <div class="flex justify-between items-center gap-2"><span class="font-mono text-[9px] text-cyan-300">${t.id}</span><span class="text-[9px] font-bold ${t.prio==='P1'?'text-rose-300':t.prio==='P2'?'text-amber-300':'text-indigo-300'}">${t.prio==='P1'?'CRÍTICA':t.prio==='P2'?'ALTA':'NORMAL'} · ${t.score}/6</span></div>
-            <h4 class="text-[11px] font-semibold text-white mt-2">${t.title}</h4><p class="text-[9px] text-slate-500 mt-1">${t.area} · SLA ${t.sla}</p>
-            <div class="flex gap-1 mt-3"><button onclick="event.stopPropagation();moveTicketByButton('${t.id}',-1)" ${t.stageIdx===0?'disabled':''} class="rounded-md px-2 py-1 text-[10px] bg-slate-800 text-slate-200 disabled:opacity-30">←</button><button onclick="event.stopPropagation();moveTicketByButton('${t.id}',1)" ${t.stageIdx===4?'disabled':''} class="rounded-md px-2 py-1 text-[10px] bg-indigo-600 text-white disabled:opacity-30">Avançar →</button><button onclick="event.stopPropagation();activeTicketId='${t.id}';renderTicketsUI();openTicketInspector()" class="ml-auto rounded-md px-2 py-1 text-[10px] bg-slate-800 text-cyan-200">Detalhes</button></div>
-            ${t.requiresApproval && !t.approved ? '<div class="mt-2 text-[9px] rounded-md bg-amber-950/40 border border-amber-500/30 text-amber-200 px-2 py-1"><i class="fa-solid fa-lock mr-1"></i>Aprovação do gestor pendente</div>' : ''}
+          <article role="button" tabindex="0" aria-label="Abrir detalhes de ${escapeHTML(t.id)}" draggable="true" ondragstart="kanbanDragStart(event,'${escapeHTML(t.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="activeTicketId='${escapeHTML(t.id)}';renderTicketsUI();openTicketInspector();" class="kanban-ticket cursor-pointer rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 mb-2 hover:border-white/20 focus:outline-none focus:ring-1 focus:ring-white/20 transition">
+            <div class="flex justify-between items-center gap-2"><span class="font-mono text-[9px] text-cyan-300">${escapeHTML(t.id)}</span><span class="text-[9px] font-normal ${t.prio==='P1'?'text-rose-300':t.prio==='P2'?'text-amber-300':t.prio==='P3'?'text-indigo-300':'text-slate-300'}">${escapeHTML(priorityLabels[t.prio] || t.prio)} · ${t.priorityValidated?'VALIDADA':'SUGERIDA'}</span></div>
+            <h4 class="text-[11px] font-medium text-white mt-2">${escapeHTML(t.title)}</h4><p class="text-[9px] text-slate-400 mt-1">${escapeHTML(t.area)} · ${t.team==='dev'?'Dev':'Suporte'} · ${escapeHTML(t.assignedTo||'Responsável a definir')}</p>
+            <p class="mt-1 text-[9px] text-slate-500">${t.estimatedDate?`Prazo TI: ${escapeHTML(t.estimatedDate)}`:'Prazo a definir na triagem'}</p>
+            ${t.requiresApproval && !t.approved ? `<div class="mt-2 text-[9px] rounded-md bg-amber-950/40 border border-amber-500/30 text-amber-200 px-2 py-1"><i class="fa-solid fa-lock mr-1"></i>${escapeHTML(t.approvalStatus || 'Aprovação do gestor pendente')}</div>` : ''}
           </article>`).join('');
-        return `<div class="kanban-lane" data-stage="${idx}" ondragover="kanbanDragOver(event)" ondragleave="kanbanDragLeave(event)" ondrop="kanbanDrop(event,${idx})"><div class="flex items-center justify-between gap-1 mb-3"><span class="font-mono text-[9px] font-bold tracking-wide text-slate-300">${stage}</span><span class="text-[9px] rounded-full bg-slate-800 px-2 py-0.5 text-slate-400">${cards.length}</span></div>${content || '<p class="text-[9px] text-slate-600 text-center py-8">Solte um cartão aqui</p>'}</div>`;
+        return `<div class="kanban-lane" data-stage="${idx}" ondragover="kanbanDragOver(event)" ondragleave="kanbanDragLeave(event)" ondrop="kanbanDrop(event,${idx})"><div class="flex items-center justify-between gap-1 mb-3"><span class="font-mono text-[9px] font-normal tracking-wide text-slate-300">${stage}</span><span class="text-[9px] rounded-full bg-slate-800 px-2 py-0.5 text-slate-400">${cards.length}</span></div>${content || '<p class="text-[9px] text-slate-600 text-center py-8">Solte um cartão aqui</p>'}</div>`;
       }).join('');
     }
 
     let draggedTicketId = null;
     function kanbanDragStart(e,id) { draggedTicketId=id; e.dataTransfer.setData('text/plain',id); e.dataTransfer.effectAllowed='move'; e.currentTarget.classList.add('dragging'); }
-    function moveTicketByButton(id,delta){ const t=tickets.find(x=>x.id===id); if(!t)return; const target=t.stageIdx+delta; if(target<0||target>4)return; if(delta>0&&target>=2&&t.requiresApproval&&!t.approved){activeTicketId=id;renderTicketsUI();openTicketInspector();showDemoToast('Aprovação do gestor necessária antes do desenvolvimento.');return;} const old=kanbanStages[t.stageIdx];t.stageIdx=target;recordTicketActivity(t,'Equipe de TI',`Moveu a demanda de ${old} para ${kanbanStages[target]}.`);t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · ${old} → ${kanbanStages[target]}`);activeTicketId=id;renderKanban();renderTicketsUI();updateTIMetrics();if(t.requesterEmail)showDemoToast(`Atualização enviada ao solicitante: ${requesterStatusText(t)}.`); }
     function kanbanDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
     function kanbanDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
     function kanbanDrop(e,targetIdx) {
@@ -921,24 +1304,30 @@
         t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Avanço bloqueado: aguardando aprovação do gestor`);
         activeTicketId=t.id; renderTicketsUI(); openTicketInspector(); alert('Esta demanda exige aprovação do gestor. Aprove no painel do chamado antes de mover para desenvolvimento.'); return;
       }
-      const old=kanbanStages[t.stageIdx]; t.stageIdx=targetIdx; recordTicketActivity(t,'Equipe de TI',`Moveu a demanda de ${old} para ${kanbanStages[targetIdx]}.`); t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Movido no Kanban: ${old} → ${kanbanStages[targetIdx]}`);
+      if (targetIdx === 4 && !t.acceptedUAT) { showDemoToast('A conclusão exige aceite UAT registrado pela área solicitante.'); return; }
+      const old=kanbanStages[t.stageIdx]; t.stageIdx=targetIdx; recordTicketActivity(t,currentIdentity?.name||'Equipe de TI',`Moveu a demanda de ${old} para ${kanbanStages[targetIdx]}.`); t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Movido no Kanban: ${old} → ${kanbanStages[targetIdx]}`);
       activeTicketId=t.id; renderTicketsUI(); renderKanban(); updateTIMetrics();
       if(t.requesterEmail) showDemoToast(`Andamento atualizado para ${t.requesterName}: ${requesterStatusText(t)}.`);
     }
 
     function approveActiveTicket() {
-      const t=tickets.find(x=>x.id===activeTicketId); if(!t || !t.requiresApproval || t.approved) return;
-      t.approved=true; recordTicketActivity(t,t.requesterManager||'Gestor responsável','Aprovou a demanda.'); t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Aprovação registrada por Gestor responsável`);
-      renderTicketsUI(); renderKanban(); updateTIMetrics();
-      if(t.requesterEmail) showDemoToast(`Aprovação registrada. A solicitação de ${t.requesterName} seguirá o fluxo.`);
+      const ticket=tickets.find(item=>item.id===activeTicketId); if(!ticket || !ticket.requiresApproval || ticket.approved) return;
+      const request=approvalQueue.find(item=>item.ticketId===ticket.id&&item.type==='priority');
+      if(request){decideApproval(request.id,'approve');return;}
+      ticket.approved=true;
+      ticket.approvalStatus='Aprovada pelo gestor';
+      recordTicketActivity(ticket,currentIdentity?.name||'Gestor responsável','Aprovou a demanda.');
+      ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Aprovação registrada por Gestor responsável`);
+      renderTicketsUI(); renderKanban(); renderManagerPanels();
+      if(ticket.requesterEmail) showDemoToast(`Aprovação registrada. A solicitação de ${ticket.requesterName} seguirá o fluxo.`);
     }
 
 
     function renderReleaseApprovals(){
       const el=document.getElementById('releaseApprovalBoard'); if(!el)return;
-      el.innerHTML=releaseItems.map((r,i)=>`<div class="rounded-xl border ${r.status.includes('Aguardando')?'border-amber-500/35 bg-amber-950/20':'border-emerald-500/25 bg-emerald-950/15'} p-3"><div class="flex justify-between gap-2"><strong class="text-xs text-white">${r.id}</strong><span class="text-[9px] text-slate-400">${r.env}</span></div><p class="text-[10px] text-cyan-300 mt-2">${r.branch}</p><p class="text-[10px] text-slate-300 mt-1 break-words">${r.commit}</p><p class="text-[10px] ${r.status.includes('Aguardando')?'text-amber-300':'text-emerald-300'} mt-2">${r.status}</p>${r.status.includes('Aguardando')?`<button onclick="approveRelease(${i})" class="mt-3 w-full rounded-lg bg-violet-600 px-3 py-2 text-[10px] font-bold text-white">Tech Lead · Aprovar</button>`:`<p class="text-[9px] text-slate-500 mt-3">Ação registrada na trilha de governança</p>`}</div>`).join('');
+      el.innerHTML=releaseItems.map((r,i)=>`<div class="rounded-xl border ${r.status.includes('Aguardando')?'border-amber-500/35 bg-amber-950/20':'border-emerald-500/25 bg-emerald-950/15'} p-3"><div class="flex justify-between gap-2"><strong class="text-xs text-white">${r.id}</strong><span class="text-[9px] text-slate-400">${r.env}</span></div><p class="text-[10px] text-cyan-300 mt-2">${r.branch}</p><p class="text-[10px] text-slate-300 mt-1 break-words">${r.commit}</p><p class="text-[10px] ${r.status.includes('Aguardando')?'text-amber-300':'text-emerald-300'} mt-2">${r.status}</p>${r.status.includes('Aguardando')?`<button onclick="approveRelease(${i})" class="mt-3 w-full rounded-lg bg-violet-600 px-3 py-2 text-[10px] font-normal text-white">Tech Lead · Aprovar</button>`:`<p class="text-[9px] text-slate-500 mt-3">Ação registrada na trilha de governança</p>`}</div>`).join('');
     }
-    function approveRelease(i){const r=releaseItems[i];if(!r)return;r.status=r.env==='produção'?'Deploy aprovado pelo Tech Lead':'Merge aprovado pelo Tech Lead';r.approvedAt=new Date().toLocaleString('pt-BR');renderReleaseApprovals();showDemoToast(`${r.id}: ${r.status}. Registro adicionado à governança.`);}
+    function approveRelease(i){const r=releaseItems[i];if(!r)return;r.status=r.env==='produção'?'Deploy aprovado pelo Tech Lead':'Merge aprovado pelo Tech Lead';r.approvedAt=new Date().toLocaleString('pt-BR');recordGlobalAudit(currentIdentity?.name||'Tech Lead',`${r.status} para ${r.id} (${r.branch}).`,r.ticket);addNotification(`${r.id}: ${r.status}`);renderReleaseApprovals();showDemoToast(`${r.id}: ${r.status}. Registro adicionado à governança.`);}
 
     function toggleMonitorIncident() {
       monitorIncidentActive=!monitorIncidentActive;
@@ -959,6 +1348,8 @@
       if(!currentIdentity) currentIdentity={...demoIdentities.marketing};
       const title = document.getElementById('reqTitleInput').value.trim();
       if(!title){ showDemoToast('Informe um título para a solicitação antes de enviar.'); document.getElementById('reqTitleInput')?.focus(); return; }
+      selectedArea = document.getElementById('requestAreaInput').value;
+      if(!selectedArea){ showDemoToast('Selecione a área solicitante para continuar.'); document.getElementById('requestAreaInput')?.focus(); return; }
       const customField = document.getElementById('dynamicFieldInput').value.trim();
       const description = document.getElementById('reqDescriptionInput').value.trim();
       const extraInfo = document.getElementById('reqExtraInfoInput').value.trim();
@@ -966,20 +1357,17 @@
       const requesterManager = document.getElementById('requesterManagerInput').value.trim() || currentIdentity.manager;
       const requiresApproval = document.getElementById('approvalRequiredInput').checked;
       const requestType = document.getElementById('requestTypeInput').value;
-      const desiredDate = document.getElementById('desiredDateInput').value;
-      const managerCriticality = 'Aguardando avaliação do gestor';
       const { prio, score } = recalculatePriority();
-      const slaMap = { P1: '04h 00m', P2: '24h 00m', P3: '72h 00m', P4: '5d 00h' };
       const id = `DEV-2026-0${ticketCounter++}`;
-      const fName = pendingFile ? pendingFile.name : `evidencia_${selectedArea.toLowerCase()}.pdf`;
-      const fSize = pendingFile ? pendingFile.size : '4.2 MB';
+      const fName = pendingFile ? pendingFile.name : 'Sem anexo';
+      const fSize = pendingFile ? pendingFile.size : '—';
       const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
-      tickets.unshift({
+      const team = /incidente|falha|acesso|permissão/i.test(requestType) ? 'support' : 'dev';
+      const ticket = {
         id,
         area: selectedArea,
         requesterName, requesterEmail: currentIdentity.email, requesterManager, extraInfo,
-        requestType, desiredDate, managerCriticality,
+        requestType,
         title,
         description,
         requiresApproval,
@@ -987,33 +1375,44 @@
         customField,
         prio,
         score,
-        sla: slaMap[prio],
+        priorityValidated: false,
+        managerCriticality: null,
+        estimatedDate: '',
+        sla: 'Aguardando triagem da TI',
         stageIdx: 0,
+        team,
+        assignedTo: team === 'support' ? 'Lucas Rocha' : 'Camila Souza',
         fileName: fName,
         fileSize: fSize,
         comments: [{ author: `${requesterName} · ${selectedArea}`, text: 'Solicitação registrada no portal.', internal: false }],
         history: [`${now} · Solicitação recebida de ${requesterName} (${selectedArea})`, ...(requiresApproval ? [`${now} · Marcado para aprovação de gestor`] : [])],
-        auditLog: [{date:new Date().toISOString().slice(0,10),time:now,actor:requesterName,action:'Abriu a solicitação no portal.'}, ...(requiresApproval?[{date:new Date().toISOString().slice(0,10),time:now,actor:requesterManager,action:'Solicitação encaminhada para avaliação do gestor.'}]:[])]
-      });
+        auditLog: []
+      };
+      tickets.unshift(ticket);
+      recordTicketActivity(ticket,requesterName,`Criou chamado ${id} para triagem da TI; prioridade preliminar ${priorityLabels[prio]}.`);
+      if(requiresApproval) approvalQueue.push({id:`APR-${id}`,type:'priority',ticketId:id,title:`Avaliação de gestor · ${title}`,description:'A solicitação foi marcada como dependente de aprovação antes da execução.'});
+      addNotification(`Nova demanda ${id} enviada para Triagem`);
 
       activeTicketId = id;
       pendingFile = null;
-      document.getElementById('fileInfoLabel').textContent = 'Upload direto via S3 Presigned URL';
-      tiNotificationCount++;
+      document.getElementById('fileInfoLabel').textContent = 'Nenhum arquivo selecionado';
+      const uploadInput=document.getElementById('realFileInput'); if(uploadInput) uploadInput.value='';
+      document.getElementById('attachmentPreview')?.classList.add('hidden');
       renderTicketsUI();
+      renderKanban();
+      renderManagerPanels();
       const alertBox=document.getElementById('tiNewDemandAlert');
-      const critical=prio==='P1';
       alertTicketId=id;
       alertBox.classList.remove('hidden','ti-alert-critical','ti-alert-normal');
-      alertBox.classList.add(critical?'ti-alert-critical':'ti-alert-normal');
-      document.getElementById('tiNewDemandAlertTitle').textContent=critical?'ALERTA CRÍTICO · NOVA DEMANDA':'NOVA DEMANDA RECEBIDA';
-      document.getElementById('tiNewDemandAlertText').textContent=`${id} · ${requesterName} (${selectedArea}) · ${title}. ${critical?'Requer análise imediata.':'Aguardando triagem da equipe.'}`;
-      showDemoToast(critical?`ALERTA CRÍTICO: nova demanda de ${selectedArea} recebida.`:`Nova demanda recebida de ${selectedArea}.`);
+      alertBox.classList.add('ti-alert-normal');
+      document.getElementById('tiNewDemandAlertTitle').textContent='NOVA DEMANDA RECEBIDA · TRIAGEM PENDENTE';
+      document.getElementById('tiNewDemandAlertText').textContent=`${id} · ${requesterName} (${selectedArea}) · ${title}. Prioridade sugerida ${priorityLabels[prio]}; prazo a definir pela TI.`;
+      showDemoToast(`Nova demanda recebida de ${selectedArea}; a prioridade será validada pela TI.`);
       const transition=document.getElementById('handoffTransition');
       document.getElementById('handoffTitle').textContent='Central de TI · Backlog';
       document.getElementById('handoffSubtitle').textContent='Nova solicitação encaminhada para triagem. A equipe de TI está recebendo o chamado.';
       transition.classList.remove('hidden'); transition.classList.add('handoff-transition');
-      setTimeout(()=>{transition.classList.add('hidden');showTIDashboard();openTicketInspector();},1350);
+      setTimeout(()=>{transition.classList.add('hidden');lastRequesterIdentity={...currentIdentity};currentIdentity={...demoIdentities.ti};selectedArea=currentIdentity.area;showTIDashboard();openTicketInspector();},1350);
     }
 
     function openTicketInspector() {
@@ -1036,28 +1435,71 @@
       if(returnToDashboard) document.getElementById('tiWorkspace')?.classList.remove('hidden');
     }
 
-    function acceptActiveTicket(){const t=tickets.find(x=>x.id===activeTicketId);if(!t||t.accepted)return;t.accepted=true;recordTicketActivity(t,'Equipe de TI','Aceitou a demanda.');if(alertTicketId===t.id){document.getElementById('tiNewDemandAlert')?.classList.add('hidden');alertTicketId=null;}t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Demanda aceita pela equipe de TI`);renderTicketsUI();renderRequesterWorkspaceIfVisible();renderTicketHistory();showDemoToast(`Demanda ${t.id} aceita. O solicitante será notificado.`);}
+    function acceptActiveTicket(){const t=tickets.find(x=>x.id===activeTicketId);if(!t||t.accepted)return;t.accepted=true;recordTicketActivity(t,currentIdentity?.name||'Equipe de TI','Aceitou a demanda após triagem.');if(alertTicketId===t.id){document.getElementById('tiNewDemandAlert')?.classList.add('hidden');alertTicketId=null;}t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Demanda aceita pela equipe de TI`);addNotification(`${t.id} aceita pela TI e em acompanhamento`);renderTicketsUI();renderRequesterWorkspaceIfVisible();renderTicketHistory();showDemoToast(`Demanda ${t.id} aceita. O solicitante será notificado.`);}
     function renderRequesterWorkspaceIfVisible(){const el=document.getElementById('requesterWorkspace');if(el&&!el.classList.contains('hidden'))renderRequesterWorkspace();}
 
-    function saveTicketAssessment(){const t=tickets.find(x=>x.id===activeTicketId);if(!t)return;t.managerCriticality=document.getElementById('inspManagerCriticality').value;t.estimatedDate=document.getElementById('inspEstimatedDate').value.trim()||'A definir';t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · TI atualizou avaliação de criticidade / previsão de entrega`);recordTicketActivity(t,'Equipe de TI','Atualizou a avaliação e a previsão de entrega.');if(t.managerCriticality==='Operação crítica / parada'){t.prio='P1';t.score=6;t.sla='04h 00m';}renderTicketsUI();renderKanban();updateTIMetrics();renderTicketHistory();showDemoToast(`Avaliação e previsão atualizadas. ${t.requesterName||'Solicitante'} será notificado.`);}
-    function requestMoreInfoFromRequester(){const t=tickets.find(x=>x.id===activeTicketId);if(!t)return;const question=prompt('Qual informação a TI precisa receber do solicitante?');if(!question||!question.trim())return;t.comments.push({author:'Engenharia TI · Informação necessária',text:question.trim(),internal:false});recordTicketActivity(t,'Equipe de TI','Solicitou informações adicionais ao solicitante.');t.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · TI solicitou informação ao solicitante`);renderTicketsUI();showDemoToast(`Solicitação de informação enviada para ${t.requesterName||'o solicitante'}.`);}
+    function saveTicketAssessment(){
+      const ticket=tickets.find(item=>item.id===activeTicketId);
+      if(!ticket || currentIdentity?.role!=='ti') return;
+      const selectedPriority=document.getElementById('inspManagerCriticality').value;
+      const promisedDate=document.getElementById('inspEstimatedDate').value;
+      const justification=document.getElementById('priorityJustification').value.trim();
+      const changed=selectedPriority!==ticket.prio;
+      if(!promisedDate){showDemoToast('Defina a data prometida pela TI para concluir a triagem.');document.getElementById('inspEstimatedDate').focus();return;}
+      if(changed&&!justification){showDemoToast('Informe uma justificativa auditável para reclassificar a prioridade.');document.getElementById('priorityJustification').focus();return;}
+      const previous=ticket.prio;
+      ticket.prio=selectedPriority;
+      ticket.score=priorityScores[selectedPriority];
+      ticket.priorityValidated=true;
+      ticket.managerCriticality=priorityLabels[selectedPriority];
+      ticket.estimatedDate=promisedDate;
+      ticket.sla=selectedPriority==='P1'?'04h 00m':selectedPriority==='P2'?'24h 00m':selectedPriority==='P3'?'72h 00m':'5d 00h';
+      const actor=currentIdentity.name;
+      const action=changed?`Reclassificou prioridade ${priorityLabels[previous]} → ${priorityLabels[selectedPriority]}. Justificativa: ${justification}`:`Confirmou prioridade ${priorityLabels[selectedPriority]} sugerida pela triagem.`;
+      if(changed&&selectedPriority==='P1'){
+        ticket.requiresApproval=true;
+        ticket.approved=false;
+        ticket.approvalStatus='Pendente de aprovação do gestor';
+        if(!approvalQueue.some(item=>item.ticketId===ticket.id&&item.type==='priority')) approvalQueue.push({id:`APR-PRI-${ticket.id}-${Date.now()}`,type:'priority',ticketId:ticket.id,title:`Prioridade crítica · ${ticket.title}`,description:'Validar a reclassificação crítica antes de avançar o chamado.'});
+      }
+      recordTicketActivity(ticket,actor,`${action} Prazo prometido pela TI: ${promisedDate}.`);
+      ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · Triagem TI: ${action} Prazo ${promisedDate}`);
+      addNotification(`${ticket.id}: triagem TI atualizada; prazo ${promisedDate}`);
+      renderTicketsUI();renderKanban();renderManagerPanels();renderRequesterWorkspaceIfVisible();renderTicketHistory();
+      showDemoToast(`Triagem e data prometida salvas. ${ticket.requesterName||'Solicitante'} será notificado.`);
+    }
+
+    function requestMoreInfoFromRequester(){const ticket=tickets.find(item=>item.id===activeTicketId);if(!ticket||currentIdentity?.role!=='ti')return;const question=prompt('Qual informação objetiva a TI precisa receber do solicitante?');if(!question||!question.trim())return;ticket.comments.push({author:'Engenharia TI · Informação necessária',text:question.trim(),internal:false});recordTicketActivity(ticket,currentIdentity.name,'Solicitou informação adicional ao solicitante.');ticket.history.unshift(`${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} · TI solicitou informação ao solicitante`);addNotification(`${ticket.id}: a TI solicitou informação adicional`);renderTicketsUI();renderRequesterWorkspaceIfVisible();showDemoToast(`Solicitação de informação enviada para ${ticket.requesterName||'o solicitante'}.`);}
 
     function advanceTicketStage() {
       const cur = tickets.find(t => t.id === activeTicketId);
       if (!cur || cur.stageIdx >= workflowStages.length - 1) return;
       if (cur.stageIdx < 2 && cur.requiresApproval && !cur.approved) { alert('Aprovação do gestor necessária antes de iniciar o desenvolvimento.'); return; }
+      if (cur.stageIdx === 3 && !cur.acceptedUAT) { showDemoToast('A conclusão exige o aceite UAT registrado pela área solicitante.'); return; }
       const oldStage = workflowStages[cur.stageIdx];
       cur.stageIdx++;
-      recordTicketActivity(cur,'Equipe de TI',`Moveu a demanda de ${oldStage} para ${workflowStages[cur.stageIdx]}.`);
+      recordTicketActivity(cur,currentIdentity?.name||'Equipe de TI',`Moveu a demanda de ${oldStage} para ${workflowStages[cur.stageIdx]}.`);
       const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
       cur.history.unshift(`${now} · ${oldStage} → ${workflowStages[cur.stageIdx]}`);
       renderTicketsUI();
-      renderKanban(); updateTIMetrics(); renderTicketHistory();
+      renderKanban(); updateTIMetrics(); renderTicketHistory(); renderCapacityAndBottlenecks();
+      addNotification(`${cur.id}: status atualizado para ${workflowStages[cur.stageIdx]}`);
       if(cur.requesterEmail){ showDemoToast(`Atualização enviada para ${cur.requesterName}: ${requesterStatusText(cur)}.`); }
+    }
+
+    function toggleCommentVisibility() {
+      const select=document.getElementById('commentVisibility');
+      const button=document.getElementById('commentModeSwitch');
+      if(!select||!button)return;
+      const internal=select.value!=='internal';
+      select.value=internal?'internal':'public';
+      button.setAttribute('aria-checked',String(internal));
+      button.setAttribute('aria-label',internal?'Alternar para mensagem pública':'Alternar para nota interna da TI');
     }
 
     function addTicketComment(e) {
       if (e) e.preventDefault();
+      if (currentIdentity?.role !== 'ti') { showDemoToast('Mensagens livres são exclusivas da equipe de TI; use as ações guiadas do portal.'); return; }
       const input = document.getElementById('newCommentInput');
       const visibility = document.getElementById('commentVisibility');
       const text = input?.value?.trim() || '';
@@ -1075,10 +1517,11 @@
         text,
         internal: isInternal
       });
-      recordTicketActivity(cur,'Equipe de TI',isInternal?'Registrou uma nota interna.':'Respondeu ao solicitante.');
+      recordTicketActivity(cur,currentIdentity?.name||'Equipe de TI',isInternal?'Registrou uma nota interna.':'Respondeu ao solicitante.');
       const stamp = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
       cur.history.unshift(`${stamp} · ${isInternal ? 'Nota interna registrada pela TI' : 'Nova resposta da TI'}`);
       input.value = '';
+      addNotification(`${cur.id}: ${isInternal ? 'nota interna registrada pela TI' : 'resposta da TI enviada'}`);
       renderTicketsUI();
       renderTicketHistory();
       if(!isInternal && cur.requesterEmail){

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevFlow - Encerramento</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;overflow:hidden;background:#090A0F;color:#fff;font-family:Outfit,system-ui,sans-serif;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+header{position:fixed;left:3.5vw;top:4vh;display:flex;align-items:center;gap:16px;font-size:25px;z-index:2}
+header a{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none;cursor:pointer}
+header img{height:36px;display:none}
+header i{width:1px;height:26px;background:#fff;opacity:.25}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+h1{font-size:min(10vw,17vh);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.gt{display:block;background:linear-gradient(135deg,#8B2FC9,#E11D48 50%,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.line{height:5px;width:min(22vw,320px);border-radius:5px;background:linear-gradient(90deg,#8B2FC9,#E11D48,#F97316);margin:4vh 0 3vh}
+.nome{font-size:min(4.4vw,7vh);font-weight:500}
+.cargo{font-size:min(2.2vw,3.2vh);font-weight:300;opacity:.65;margin-top:8px}
+.in{animation:in 1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.line.in{animation-name:grow}
+@keyframes in{from{opacity:0;translate:0 36px;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+@media (prefers-reduced-motion:reduce){.in{animation-delay:0s;animation-duration:.01s}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header><a href="index.html" aria-label="Voltar ao início da apresentação" onclick="event.stopPropagation()"><img id="logo" alt="Logo Supernova"><span id="marca">Supernova</span><i></i><b>DevFlow</b></a></header>
+<main id="main">
+  <h1><span class="in" style="display:block;--d:2.1s">Obrigada,</span><span class="gt in" style="--d:2.5s">Supernova!</span></h1>
+  <div class="line in" style="--d:3.2s"></div>
+  <p class="nome in" style="--d:3.6s">Lais Azume</p>
+  <p class="cargo in" style="--d:4s">Case Full Stack Developer</p>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+const $=s=>document.querySelector(s),c=$('#sky'),x=c.getContext('2d'),cores=['#8B2FC9','#E11D48','#F97316','#ffffff'];
+let W,H,ps,t0;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener('resize',size);size();
+function start(){
+  t0=performance.now();
+  ps=Array.from({length:600},(_,i)=>({a:Math.random()*6.283,de:.5+Math.random()*.7,para:.28+Math.random()*.5,s:Math.random()*2.2+.5,c:cores[i%4]}));
+  const m=$('#main');m.replaceWith(m.cloneNode(true));
+}
+/* explosão primeiro; o texto só entra depois */
+const B=.5; /* instante da explosão, em segundos */
+(function draw(now){
+  requestAnimationFrame(draw);
+  if(!ps)return;
+  const t=Math.max(0,(now-t0)/1000),R=Math.max(W,H)/2,cx=W/2,cy=H/2,f=t-B;
+  x.globalAlpha=1;x.clearRect(0,0,W,H);
+  if(f<0){ /* núcleo carregando */
+    const k=t/B,r=8+60*k*k,g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,'#fff');g.addColorStop(.4,'#F97316');g.addColorStop(1,'#E11D4800');
+    x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();return;
+  }
+  x.save();
+  if(f<.6){const q=(1-f/.6)*16;x.translate((Math.random()-.5)*q,(Math.random()-.5)*q)}
+  const e=v=>1-Math.pow(1-Math.min(Math.max(v,0)/1.8,1),4);
+  for(const p of ps){
+    const r=p.para*R*1.5*e(f),ant=p.para*R*1.5*e(f-.09),a=p.a+f*.05,ex=Math.cos(a),ey=Math.sin(a)*(H/W+.15);
+    x.globalAlpha=f<2?1:.55+.25*Math.sin(t*2+p.a*9);x.strokeStyle=p.c;x.lineWidth=p.s*2;x.lineCap='round';
+    x.beginPath();x.moveTo(cx+ex*ant,cy+ey*ant);x.lineTo(cx+ex*r+.1,cy+ey*r);x.stroke(); /* rastro */
+  }
+  for(const [atraso,cor] of [[0,'#ffffff'],[.15,'#F97316'],[.3,'#8B2FC9']]){ /* ondas de choque */
+    const k=(f-atraso)/1.1;
+    if(k>0&&k<1){x.globalAlpha=1-k;x.strokeStyle=cor;x.lineWidth=14*(1-k)+1;x.beginPath();x.arc(cx,cy,R*1.3*(1-(1-k)**3),0,6.283);x.stroke()}
+  }
+  if(f<1.4){ /* bola de fogo */
+    const r=R*(.15+f),g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.25,'#F97316');g.addColorStop(.55,'#E11D48');g.addColorStop(1,'#8B2FC900');
+    x.globalAlpha=(1-f/1.4)**2;x.fillStyle=g;x.fillRect(-20,-20,W+40,H+40);
+  }
+  x.restore();
+})(performance.now());
+
+function useLogo(src){const l=$('#logo');l.src=src;l.style.display='block';$('#marca').style.display='none'}
+try{const s=localStorage.getItem('logo');if(s)useLogo(s)}catch(e){}
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{useLogo(r.result);try{localStorage.setItem('logo',r.result)}catch(x){}};r.readAsDataURL(f)};
+$('#file').onclick=e=>e.stopPropagation();
+addEventListener('click',start);
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='r')start();
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(k==='l')$('#file').click();
+});
+start();
+</script>
+</body>
+</html>
