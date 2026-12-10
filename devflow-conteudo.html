@@ -89,60 +89,65 @@
     .req-row .req-open{display:block;margin-top:5px;color:#8aa2c1;font-size:9px}
     .auth-callout{margin-top:13px;padding:12px 14px;border:1px solid #3a3670;border-radius:13px;background:linear-gradient(110deg,#161938,#11192b)}
     .auth-callout h4{font-size:11px;color:#c4b5fd;margin:0 0 5px;display:flex;align-items:center;gap:7px}.auth-callout p{font-size:10px;color:#a6b0c5;line-height:1.5;margin:0}
-    .arch-diagram{height:100%;min-height:530px;padding:18px 16px;overflow:auto;background:radial-gradient(ellipse at 48% 45%,#35204c66,transparent 62%),linear-gradient(145deg,#10121b,#090a0f)}
-    .arch-map{position:relative;width:100%;min-width:1450px;min-height:790px;margin:0 auto}
-    .arch-grid{position:relative;z-index:2;display:grid;grid-template-columns:190px 220px 200px 520px 220px;gap:14px;width:1450px;min-width:1450px;min-height:660px;align-items:stretch}
-    .arch-layer{position:relative;display:flex;flex-direction:column;gap:13px;min-width:0;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:17px;background:linear-gradient(155deg,rgba(18,21,33,.93),rgba(10,13,22,.86));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 30px #0003}
+    .arch-diagram{height:100%;min-height:0;padding:14px;overflow:auto;scrollbar-width:none;background:radial-gradient(ellipse at 48% 45%,#35204c66,transparent 62%),linear-gradient(145deg,#10121b,#090a0f)}.arch-diagram::-webkit-scrollbar{width:0;height:0;display:none}
+    .arch-map{position:relative;width:100%;margin:0 auto}
+    .arch-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,190fr) minmax(0,220fr) minmax(0,200fr) minmax(0,520fr) minmax(0,220fr);gap:14px;width:100%;align-items:stretch}
+    .arch-layer{position:relative;display:flex;flex-direction:column;gap:11px;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:17px;background:linear-gradient(155deg,rgba(18,21,33,.93),rgba(10,13,22,.86));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 30px #0003}
     .frontend-layer{border-color:#8b5cf655}.gateway-layer{border-color:#60a5fa55}.services-layer{border-color:#a78bfa55}.data-layer{border-color:#22d3ee55}
-    .arch-layer-heading{display:flex;align-items:center;gap:9px;min-height:43px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09)}
+    .arch-layer-heading{display:flex;align-items:center;gap:9px;min-height:40px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.09)}
     .arch-layer-heading>span{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:8px;background:#8b5cf622;color:#d8b4fe;font:10px "DM Mono",monospace}
     .gateway-layer .arch-layer-heading>span{background:#60a5fa22;color:#93c5fd}.services-layer .arch-layer-heading>span{background:#a78bfa22;color:#c4b5fd}.data-layer .arch-layer-heading>span{background:#22d3ee22;color:#67e8f9}
     .arch-layer-heading strong{display:block;color:#f8fafc;font-size:11px;line-height:1.3}.arch-layer-heading small{display:block;margin-top:3px;color:#91a0b8;font-size:8px;line-height:1.35}
-    .arch-grid .arch-component{position:relative;inset:auto;z-index:2;display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:5px 8px;width:100%;min-width:0;min-height:84px;height:auto;margin:0;padding:11px;border:1px solid #3b4b64;border-radius:13px;background:linear-gradient(145deg,#172238,#101827);color:#e5edf8;text-align:left;box-shadow:0 9px 22px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
-    .frontend-layer .arch-component,.gateway-layer .arch-component{margin:auto 0}
+    .arch-grid .arch-component{position:relative;inset:auto;z-index:2;display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:5px 8px;width:100%;min-width:0;min-height:78px;height:auto;margin:0;padding:10px;border:1px solid #3b4b64;border-radius:13px;background:linear-gradient(145deg,#172238,#101827);color:#e5edf8;text-align:left;box-shadow:0 9px 22px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .frontend-layer,.gateway-layer{justify-content:center}
+    .frontend-layer .arch-component,.gateway-layer .arch-component{margin:auto 0;min-height:142px;padding:15px 13px}
     .arch-grid .arch-component:hover,.arch-grid .arch-component:focus-visible{z-index:3;transform:translateY(-2px);border-color:#c084fc;box-shadow:0 0 20px #8b5cf644;outline:none}
-    .arch-grid .arch-component>svg{grid-column:1;grid-row:1;width:17px;height:17px;color:#c4b5fd}
+    .arch-grid .arch-component>svg,.arch-grid .arch-component>.arch-icons{grid-column:1;grid-row:1;display:inline-flex;align-items:center;gap:5px;color:#c4b5fd}
+    .arch-grid .arch-component>svg,.arch-grid .arch-component>.arch-icons svg{width:17px;height:17px;color:#c4b5fd}
     .arch-grid .arch-component strong{grid-column:2;color:#fff;font-size:10px;line-height:1.4}
     .arch-grid .arch-component span,.arch-grid .arch-component small{grid-column:2;color:#aebbd0;font-size:8px;line-height:1.45}
     .frontend-component{border-color:#8b5cf6aa!important;background:linear-gradient(145deg,#2c1f46,#151a2a)!important}
-    .gateway-component{border-color:#3b82f688!important}
+    .gateway-component{border-color:#3b82f688!important;background:linear-gradient(145deg,#15243e,#101827)!important}
     .service-component{border-color:#8b5cf688!important;background:linear-gradient(145deg,#211b38,#121827)!important}
     .async-component,.cache-component,.data-component{border-color:#22d3ee77!important;background:linear-gradient(145deg,#12303a,#131b28)!important}
     .arch-wires{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-    .arch-edge{fill:none;stroke:#60a5fa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:archFlow 2.2s linear infinite;opacity:.9}
-    .arch-edge.async-edge{stroke:#a78bfa;stroke-dasharray:5 7;animation-duration:2.2s}
-    .arch-edge.live-edge{stroke:#22d3ee;stroke-dasharray:2 6;animation-duration:2.8s}
+    .arch-edge{fill:none;stroke:#60a5fa;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;animation:archFlow 2.2s linear infinite;opacity:.78}
+    .arch-edge.async-edge{stroke:#a78bfa;stroke-dasharray:4 6;animation-duration:2.2s}
+    .arch-edge.live-edge{stroke:#22d3ee;stroke-dasharray:2 5;animation-duration:2.8s}
     @keyframes archFlow{to{stroke-dashoffset:-24}}
-    .arch-particle{fill:#fff;filter:drop-shadow(0 0 5px #c084fc)}
+    .arch-particle{fill:#fff;filter:drop-shadow(0 0 4px #c084fc)}
     .arch-wire-labels{position:absolute;z-index:3;inset:0;pointer-events:none}
-    .arch-wire-label{position:absolute;transform:translate(-50%,-50%);padding:4px 7px;border:1px solid rgba(96,165,250,.4);border-radius:999px;background:#090a0f;color:#bfdbfe;font:8px "DM Mono",monospace;white-space:nowrap;box-shadow:0 3px 12px #0008}
-    .arch-wire-label.async-label{border-color:#a78bfa66;color:#e9d5ff}.arch-wire-label.live-label{border-color:#22d3ee77;color:#a5f3fc}
+    .arch-wire-label{position:absolute;transform:translate(-50%,-50%);padding:3px 6px;border:1px solid rgba(96,165,250,.32);border-radius:999px;background:rgba(9,10,15,.82);color:#bfdbfe;font:7.5px "DM Mono",monospace;white-space:nowrap;box-shadow:0 2px 8px #0006;backdrop-filter:blur(3px)}
+    .arch-wire-label.async-label{border-color:#a78bfa55;color:#e9d5ff}.arch-wire-label.live-label{border-color:#22d3ee55;color:#a5f3fc}
     .domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-    .arch-grid .domain-component{min-height:58px;padding:8px 10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:3px;border-color:#8b5cf688!important;background:linear-gradient(145deg,#211b38,#121827)!important}
+    .arch-grid .domain-component{min-height:52px;padding:7px 9px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:3px;border-color:#8b5cf688!important;background:linear-gradient(145deg,#211b38,#121827)!important}
     .arch-grid .domain-component strong,.arch-grid .domain-component small{grid-column:1;font-size:9px}
     .live-component{border-color:#22d3ee88!important}
-    .arch-foundation{position:relative;z-index:2;width:1450px;margin-top:12px;padding:12px;border:1px solid #f9731644;border-radius:15px;background:linear-gradient(110deg,#251626,#101827)}
+    .arch-foundation{position:relative;z-index:2;width:100%;margin-top:10px;padding:10px;border:1px solid #f9731644;border-radius:15px;background:linear-gradient(110deg,#251626,#101827)}
     .arch-foundation-heading{margin-bottom:9px;color:#fed7aa;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
     .foundation-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-    .arch-foundation-item{min-height:54px;padding:9px 10px;border:1px solid #3b4557;border-radius:10px;background:#111827;color:#e5edf8;text-align:left;transition:.2s}
+    .arch-foundation-item{display:grid;grid-template-columns:16px minmax(0,1fr);gap:3px 7px;align-items:center;min-height:48px;padding:7px 9px;border:1px solid #3b4557;border-radius:10px;background:#111827;color:#e5edf8;text-align:left;transition:.2s}
     .arch-foundation-item:hover,.arch-foundation-item:focus-visible{border-color:#fb923c;transform:translateY(-2px);outline:none}
-    .arch-foundation-item strong,.arch-foundation-item small{display:block}.arch-foundation-item strong{font-size:9px}.arch-foundation-item small{margin-top:4px;color:#aebbd0;font-size:7px;line-height:1.4}
-    .arch-legend{display:flex;align-items:center;flex-wrap:wrap;gap:11px 20px;padding:12px 14px;color:#cbd5e1;font-size:10px}
+    .arch-foundation-item svg{grid-column:1;grid-row:1;width:14px;height:14px;color:#c084fc}
+    .arch-foundation-item strong,.arch-foundation-item small{display:block;grid-column:2}.arch-foundation-item strong{font-size:9px}.arch-foundation-item small{margin-top:2px;color:#aebbd0;font-size:7px;line-height:1.4}
+    .arch-legend{display:flex;align-items:center;flex-wrap:wrap;gap:11px 20px;padding:9px 14px;color:#cbd5e1;font-size:10px}
     .arch-legend>span{display:inline-flex;align-items:center;gap:6px}
     .legend-line{display:inline-block;width:23px;border-top:2px solid #60a5fa}
     .legend-line.async-line{border-top:2px dashed #a78bfa}.legend-line.live-line{border-top:2px dashed #67e8f9}
-    .erd-shell{height:100%;min-height:455px;overflow:auto;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,#13203a77,transparent 70%),#091120;border:1px solid var(--line)}
-    .erd-canvas{position:relative;width:1000px;height:490px;margin:0 auto}
+    .erd-shell{height:100%;min-height:455px;overflow:auto;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,#e2e8f055,transparent 72%),#f8fafc;border:1px solid #cbd5e1}
+    .erd-canvas{position:relative;width:1160px;height:740px;margin:0 auto}
     .erd-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-    .erd-link{fill:none;stroke:#354760;stroke-width:2;transition:.22s}.erd-link.active{stroke:#22d3ee;stroke-width:3;filter:drop-shadow(0 0 5px #22d3ee)}
-    .erd-cardinality{font:10px "DM Mono",monospace;fill:#9baac0;pointer-events:none}
-    .erd-node{position:absolute;width:166px;min-height:100px;border-radius:12px;overflow:hidden;border:1px solid #2b3a51;background:#0d1729;box-shadow:0 10px 28px #0003;transition:.2s;cursor:pointer;text-align:left;padding:0;color:#dce7f5}
-    .erd-node:hover,.erd-node.selected{border-color:#22d3ee;transform:translateY(-3px);box-shadow:0 0 23px #22d3ee25}
-    .erd-node header{display:flex;align-items:center;gap:7px;padding:7px 9px;background:linear-gradient(90deg,#1d3b68,#192d4c);font-size:10px;font-weight:700}
-    .erd-node header svg{width:13px;height:13px;color:#7dd3fc}.erd-fields{display:grid;gap:3px;padding:6px 9px;font:8px "DM Mono",monospace;color:#93a4bc}
-    .erd-fields span{display:flex;justify-content:space-between;gap:5px}.erd-fields b{font-size:7px;color:#fbbf24}
-    .erd-node[data-domain="people"] header{background:linear-gradient(90deg,#174b58,#163445)}.erd-node[data-domain="work"] header{background:linear-gradient(90deg,#49357b,#2c2552)}.erd-node[data-domain="control"] header{background:linear-gradient(90deg,#65421d,#44301c)}
-    .erd-legend{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line)}
+    .erd-link{fill:none;stroke:#94a3b8;stroke-width:1.35;opacity:.82;transition:.22s}.erd-link.active{stroke:#0891b2;stroke-width:2.1;opacity:1;filter:drop-shadow(0 0 4px rgba(8,145,178,.35))}
+    .erd-cardinality{font:8.5px "DM Mono",monospace;fill:#475569;pointer-events:none}
+    .erd-card-pill{fill:#ffffff;stroke:#cbd5e1;stroke-width:1}
+    .erd-node{position:absolute;width:166px;min-height:100px;border-radius:12px;overflow:hidden;border:1px solid #cbd5e1;background:#ffffff;box-shadow:0 6px 18px rgba(15,23,42,.06);transition:.2s;cursor:pointer;text-align:left;padding:0;color:#0f172a}
+    .erd-node:hover,.erd-node.selected{border-color:#0891b2;transform:translateY(-2px);box-shadow:0 10px 24px rgba(8,145,178,.16)}
+    .erd-node header{display:flex;align-items:center;gap:7px;padding:7px 9px;background:linear-gradient(90deg,#1e3a5f,#172554);color:#fff;font-size:10px;font-weight:700}
+    .erd-node header svg{width:13px;height:13px;color:#bae6fd}.erd-fields{display:grid;gap:3px;padding:6px 9px;font:9px "DM Mono",monospace;color:#475569}
+    .erd-fields span{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:6px}.erd-fields b{font-size:8px;color:#d97706}.erd-fields em{font-style:normal;color:#64748b}
+    .erd-fields span:not(:has(b)){grid-template-columns:minmax(0,1fr) auto;padding-left:26px}
+    .erd-node[data-domain="people"] header{background:linear-gradient(90deg,#164e63,#155e75)}.erd-node[data-domain="work"] header{background:linear-gradient(90deg,#4c1d95,#5b21b6)}.erd-node[data-domain="control"] header{background:linear-gradient(90deg,#78350f,#92400e)}
+    .erd-legend{display:flex;gap:7px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid #e2e8f0;background:rgba(255,255,255,.7)}
     .erd-note{font-size:10px;color:#8192a9;padding:9px 12px 0}
     .governance-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;height:100%}
     .sprint-panel,.git-panel{padding:18px}.sprint-panel h3,.git-panel h3{font-size:14px;margin:0 0 14px}
@@ -283,8 +288,8 @@
     @media(max-width:650px){.slide-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand timer" "intro intro";align-items:start;min-height:0}.slide-header .brand-lockup{grid-area:brand}.slide-header .slide-intro{grid-area:intro;padding-top:8px}.slide-header .timer{grid-area:timer}.requester-form{grid-template-columns:1fr}.requester-form .action-btn{grid-column:auto}.requester-welcome{padding:10px}.requester-ticket{padding:8px}.demo-view-toggle button{font-size:8px;padding:7px 4px}}
     @media(max-height:620px) and (min-width:651px){.slide{padding-top:20px;padding-bottom:12px}.slide-header{min-height:60px}.cover-visual{min-height:270px}.orbit.one{width:280px;height:280px}.orbit.two{width:220px;height:220px}.core{width:115px;height:115px}.cover-title{font-size:clamp(42px,5vw,64px)}.compare-card{min-height:100px;padding:12px 14px}}
     .erd-canvas{position:relative;width:1160px;height:740px;margin:0 auto}
-    .erd-lines{z-index:0;pointer-events:none}.erd-lines .erd-link{pointer-events:stroke;stroke-width:2.2}
-    .erd-particle{fill:#fff;filter:drop-shadow(0 0 5px #22d3ee)}
+    .erd-lines{z-index:0;pointer-events:none}.erd-lines .erd-link{pointer-events:stroke;stroke-width:1.35}
+    .erd-particle{fill:#0891b2;opacity:.75;filter:none}
     .erd-node{z-index:2;width:210px;min-height:104px}
     .erd-shell{height:100%;min-height:0;scroll-behavior:smooth}
     .growth-chart{position:relative;height:172px;margin:4px 0 0;padding:6px 2px 0;border-bottom:1px solid #293852;overflow:hidden}
@@ -351,7 +356,7 @@
         <div class="arch-map" id="archMap" aria-label="Diagrama de cinco blocos de arquitetura e fundação transversal, conectados por HTTPS, eventos SQS e WebSockets">
           <svg class="arch-wires" id="archWires" aria-hidden="true"><defs><marker id="arch-arrow-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#60a5fa"/></marker><marker id="arch-arrow-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a78bfa"/></marker><marker id="arch-arrow-live" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#22d3ee"/></marker></defs></svg>
           <div class="arch-grid" id="archGrid">
-            <section class="arch-layer access-layer">
+            <section class="arch-layer access-layer" data-arch-node="users">
               <div class="arch-layer-heading"><span>01</span><div><strong>Perfis de Acesso</strong><small>Entrada por função</small></div></div>
               <button class="arch-component" data-info="Perfis de Acesso"><i data-lucide="users"></i><strong>Solicitantes (Áreas)</strong><span>Comercial · Financeiro</span><small>Jurídico · Operações</small></button>
               <button class="arch-component" data-info="Perfis de Acesso"><i data-lucide="headset"></i><strong>Operadores de TI</strong><span>Analistas e Atendimento</span><small>Kanban operacional</small></button>
@@ -359,18 +364,16 @@
             </section>
             <section class="arch-layer frontend-layer">
               <div class="arch-layer-heading"><span>02</span><div><strong>Borda &amp; Front-End</strong><small>repo: devflow-web</small></div></div>
-              <button class="arch-component frontend-component" data-info="Route 53 + ACM"><i data-lucide="globe-2"></i><strong>Route 53 + ACM</strong><span>supernova.com.br</span><small>DNS · certificado SSL/HTTPS</small></button>
-              <button class="arch-component frontend-component" data-arch-node="frontend" data-info="Front-End (Next.js + Tailwind + CloudFront)"><i data-lucide="panels-top-left"></i><strong>Portal Web</strong><span>Next.js + TypeScript + Tailwind</span><small>CloudFront CDN · dinâmico por perfil</small></button>
+              <button class="arch-component frontend-component" data-arch-node="frontend" data-info="Front-End (Next.js + Tailwind + AWS Route 53 + ACM + CloudFront)"><span class="arch-icons"><i data-lucide="panels-top-left"></i><i data-lucide="globe-2"></i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="4" height="3" rx="0.6"/><rect x="8" y="11" width="4" height="3" rx="0.6"/><rect x="13" y="11" width="4" height="3" rx="0.6"/><rect x="8" y="7" width="4" height="3" rx="0.6"/><path d="M2 15c0 4 3.5 6 8.5 6 5.8 0 10.2-2.7 11.3-7.5.7.2 1.7.1 2.2-.6-.5-.7-1.5-.9-2.4-.6"/></svg></span><strong>Front-End · Portal Web</strong><span>AWS: Route 53 + ACM + CloudFront · Next.js + Tailwind</span><small>supernova.com.br · SSL/HTTPS CDN · Liga à autenticação</small></button>
             </section>
             <section class="arch-layer gateway-layer">
               <div class="arch-layer-heading"><span>03</span><div><strong>Gateway &amp; Segurança</strong><small>Tráfego protegido</small></div></div>
-              <button class="arch-component gateway-component" data-arch-node="gateway" data-info="API Gateway &amp; Auth (SSO + Login Manual)"><i data-lucide="shield-check"></i><strong>API Gateway / ALB</strong><span>JWT · RBAC / ABAC</span><small>Rate limit · HTTPS/JSON · WebSockets</small></button>
+              <button class="arch-component gateway-component" data-arch-node="gateway" data-info="Autenticação &amp; Gateway (SSO + Login Manual)"><i data-lucide="shield-check"></i><strong>Autenticação &amp; Gateway</strong><span>SSO · Login Manual · JWT · RBAC / ABAC</span><small>Rate limit · HTTPS/JSON · WebSockets · Liga Front-End ao Back-End</small></button>
             </section>
             <section class="arch-layer services-layer">
               <div class="arch-layer-heading"><span>04</span><div><strong>Back-End por Domínios &amp; Workers</strong><small>repo: devflow-api · Python + FastAPI · Docker / ECS Fargate</small></div></div>
               <button class="arch-component service-component" data-arch-node="api" data-info="Back-End Modular (API REST + WebSockets)"><i data-lucide="boxes"></i><strong>Core API · Python 3.12 + FastAPI + Pydantic</strong><span>Aplicação modular por domínio de negócio</span></button>
               <div class="domain-grid">
-                <button class="arch-component domain-component" data-info="IAM &amp; Auth"><strong>IAM &amp; Auth</strong><small>Login, Convite TI, SSO</small></button>
                 <button class="arch-component domain-component" data-info="Demandas &amp; Org"><strong>Demandas &amp; Org</strong><small>Áreas, backlog, prioridades</small></button>
                 <button class="arch-component domain-component" data-info="Workflow"><strong>Workflow</strong><small>Status e aprovações</small></button>
                 <button class="arch-component domain-component" data-info="SLA &amp; Regras"><strong>SLA &amp; Regras</strong><small>Prazos e validações</small></button>
@@ -391,11 +394,11 @@
           <section class="arch-foundation" aria-label="Fundação de Infraestrutura e Operação">
             <div class="arch-foundation-heading">Fundação de Infraestrutura &amp; Operação</div>
             <div class="foundation-items">
-              <button class="arch-foundation-item" data-info="Terraform (IaC)"><strong>Terraform · IaC</strong><small>Nuvem versionada: VPC, ECS, RDS, SQS, S3</small></button>
-              <button class="arch-foundation-item" data-info="Docker + ECS Fargate"><strong>Docker + ECS Fargate</strong><small>Containers serverless · auto-scaling · sem EC2</small></button>
-              <button class="arch-foundation-item" data-info="Ambientes Isolados"><strong>Ambientes Isolados</strong><small>Dev → Homologação (UAT) → Produção</small></button>
-              <button class="arch-foundation-item" data-info="Observabilidade"><strong>Observabilidade</strong><small>CloudWatch + OpenTelemetry · JSON · trace_id · p95</small></button>
-              <button class="arch-foundation-item" data-info="Segurança &amp; LGPD"><strong>Segurança &amp; LGPD</strong><small>Secrets Manager · KMS · TLS 1.3 · PII</small></button>
+              <button class="arch-foundation-item" data-info="Terraform (IaC)"><i data-lucide="git-branch"></i><strong>Terraform · IaC</strong><small>Nuvem versionada: VPC, ECS, RDS, SQS, S3</small></button>
+              <button class="arch-foundation-item" data-info="Docker + ECS Fargate"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="3.5" height="3" rx="0.5"/><rect x="7.5" y="11" width="3.5" height="3" rx="0.5"/><rect x="12" y="11" width="3.5" height="3" rx="0.5"/><rect x="7.5" y="7.2" width="3.5" height="3" rx="0.5"/><path d="M2 15c0 3.8 3.6 5.8 8.5 5.8 5.6 0 10-2.6 11-7.2.7.2 1.6.1 2-.6-.5-.6-1.4-.8-2.2-.5"/></svg><strong>Docker + ECS Fargate</strong><small>Containers serverless · auto-scaling · sem EC2</small></button>
+              <button class="arch-foundation-item" data-info="Ambientes Isolados"><i data-lucide="layers"></i><strong>Ambientes Isolados</strong><small>Dev → Homologação (UAT) → Produção</small></button>
+              <button class="arch-foundation-item" data-info="Observabilidade"><i data-lucide="activity"></i><strong>Observabilidade</strong><small>CloudWatch + OpenTelemetry · JSON · trace_id · p95</small></button>
+              <button class="arch-foundation-item" data-info="Segurança &amp; LGPD"><i data-lucide="shield"></i><strong>Segurança &amp; LGPD</strong><small>Secrets Manager · KMS · TLS 1.3 · PII</small></button>
             </div>
           </section>
           <div class="arch-wire-labels" id="archWireLabels" aria-hidden="true"></div>
@@ -411,32 +414,45 @@
         <div class="erd-canvas">
           <svg class="erd-lines" viewBox="0 0 1160 740" aria-label="Relacionamentos entre tabelas">
             <defs><marker id="crowfoot-many" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 4 0 8 M0 4 7 4" fill="none" stroke="#64748b" stroke-width="1"/></marker></defs>
-            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios departamentos" d="M250 90 C320 90 400 90 475 90"/>
-            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios perfis" d="M910 70 C790 10 370 10 250 70"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios demandas" d="M220 144 C285 188 390 190 475 250"/>
+            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios departamentos" d="M250 92 L475 92"/>
+            <path class="erd-link" marker-start="url(#crowfoot-many)" data-rel="usuarios perfis" d="M250 56 C450 22 710 22 910 56"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios demandas" d="M210 156 C270 212 375 235 475 268"/>
             <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="departamentos demandas" d="M580 144 L580 230"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status demandas" d="M250 280 C320 280 400 280 475 280"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="prioridades demandas" d="M910 280 C835 280 760 280 685 280"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas comentarios" d="M475 320 C410 365 325 385 250 435"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas anexos" d="M580 334 L580 420"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios comentarios" d="M40 105 C15 180 15 355 40 445"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios anexos" d="M250 130 C310 205 330 350 475 455"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios logs_auditoria" d="M40 110 C10 280 15 650 475 680"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas logs_auditoria" d="M685 280 C720 340 720 540 720 650 C720 680 700 680 685 680"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas historico_status" d="M685 315 C770 355 850 390 910 445"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status historico_status" d="M250 305 C300 390 300 530 350 550 C535 595 755 535 910 475"/>
-            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios historico_status" d="M250 55 C500 5 1080 5 1140 170 L1140 450 C1140 475 1130 480 1120 480"/>
-            <g class="erd-cardinality"><text x="320" y="81">1:N</text><text x="500" y="185">1:N</text><text x="335" y="270">1:N</text><text x="780" y="270">1:N</text><text x="355" y="375">1:N</text><text x="590" y="385">1:N</text><text x="750" y="355">1:N</text><text x="650" y="640">1:N</text></g>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status demandas" d="M250 282 L475 282"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="prioridades demandas" d="M910 282 L685 282"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas comentarios" d="M475 322 C410 365 325 395 250 438"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas anexos" d="M580 356 L580 420"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios comentarios" d="M40 105 C14 210 14 355 40 450"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios anexos" d="M250 135 C315 215 335 355 475 455"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios logs_auditoria" d="M40 120 C8 300 18 655 475 675"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas logs_auditoria" d="M685 305 C718 365 718 550 718 655 C718 675 700 675 685 675"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="demandas historico_status" d="M685 322 C765 362 840 398 910 448"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="status historico_status" d="M250 315 C345 430 695 455 910 475"/>
+            <path class="erd-link" marker-end="url(#crowfoot-many)" data-rel="usuarios historico_status" d="M250 48 C520 6 1090 6 1140 180 L1140 455 C1140 480 1130 485 1120 485"/>
+            <g class="erd-cardinality">
+              <rect class="erd-card-pill" x="564" y="18" width="32" height="16" rx="8"/><text x="580" y="29" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="346" y="84" width="32" height="16" rx="8"/><text x="362" y="95" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="564" y="178" width="32" height="16" rx="8"/><text x="580" y="189" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="328" y="218" width="32" height="16" rx="8"/><text x="344" y="229" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="346" y="274" width="32" height="16" rx="8"/><text x="362" y="285" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="782" y="274" width="32" height="16" rx="8"/><text x="798" y="285" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="4" y="274" width="32" height="16" rx="8"/><text x="20" y="285" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="356" y="378" width="32" height="16" rx="8"/><text x="372" y="389" text-anchor="middle">1:N</text>
+              <rect class="erd-card-pill" x="564" y="380" width="32" height="16" rx="8"/><text x="580" y="391" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="782" y="378" width="32" height="16" rx="8"/><text x="798" y="389" text-anchor="middle">0:N</text>
+              <rect class="erd-card-pill" x="504" y="424" width="32" height="16" rx="8"/><text x="520" y="435" text-anchor="middle">1:1</text>
+              <rect class="erd-card-pill" x="634" y="640" width="32" height="16" rx="8"/><text x="650" y="651" text-anchor="middle">1:N</text>
+            </g>
           </svg>
-          <button class="erd-node" data-table="usuarios" data-domain="people" style="left:40px;top:40px"><header><i data-lucide="users"></i> usuarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> departamento_id <em>uuid</em></span><span>email <em>varchar</em></span></div></button>
+          <button class="erd-node" data-table="usuarios" data-domain="people" style="left:40px;top:40px"><header><i data-lucide="users"></i> usuarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> departamento_id <em>uuid</em></span><span><b>FK</b> perfil_id <em>uuid</em></span><span>email <em>varchar</em></span></div></button>
           <button class="erd-node" data-table="departamentos" data-domain="people" style="left:475px;top:40px"><header><i data-lucide="building-2"></i> departamentos</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span>nome <em>varchar</em></span><span>ativo <em>int</em></span></div></button>
           <button class="erd-node" data-table="perfis" data-domain="people" style="left:910px;top:40px"><header><i data-lucide="badge-check"></i> perfis</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span>nome <em>varchar</em></span><span>permissoes <em>jsonb</em></span></div></button>
           <button class="erd-node" data-table="status" data-domain="work" style="left:40px;top:230px"><header><i data-lucide="list-checks"></i> status</header><div class="erd-fields"><span><b>PK</b> id <em>int</em></span><span>nome <em>varchar</em></span><span>ordem <em>int</em></span></div></button>
-          <button class="erd-node" data-table="demandas" data-domain="work" style="left:475px;top:230px"><header><i data-lucide="clipboard-list"></i> demandas</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> solicitante_id <em>uuid</em></span><span>criada_em <em>timestamp</em></span></div></button>
+          <button class="erd-node" data-table="demandas" data-domain="work" style="left:475px;top:230px"><header><i data-lucide="clipboard-list"></i> demandas</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> solicitante_id <em>uuid</em></span><span><b>FK</b> status_id <em>int</em></span><span><b>FK</b> prioridade_id <em>int</em></span><span><b>FK</b> departamento_id <em>uuid</em></span><span>criada_em <em>timestamp</em></span></div></button>
           <button class="erd-node" data-table="prioridades" data-domain="work" style="left:910px;top:230px"><header><i data-lucide="signal"></i> prioridades</header><div class="erd-fields"><span><b>PK</b> id <em>int</em></span><span>nome <em>varchar</em></span><span>peso <em>int</em></span></div></button>
-          <button class="erd-node" data-table="comentarios" data-domain="work" style="left:40px;top:420px"><header><i data-lucide="message-square"></i> comentarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>criado_em <em>timestamp</em></span></div></button>
+          <button class="erd-node" data-table="comentarios" data-domain="work" style="left:40px;top:420px"><header><i data-lucide="message-square"></i> comentarios</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span><b>FK</b> autor_id <em>uuid</em></span><span>criado_em <em>timestamp</em></span></div></button>
           <button class="erd-node" data-table="anexos" data-domain="work" style="left:475px;top:420px"><header><i data-lucide="paperclip"></i> anexos</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>storage_key <em>varchar</em></span></div></button>
-          <button class="erd-node" data-table="historico_status" data-domain="control" style="left:910px;top:420px"><header><i data-lucide="history"></i> historico_status</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span>alterado_em <em>timestamp</em></span></div></button>
+          <button class="erd-node" data-table="historico_status" data-domain="control" style="left:910px;top:420px"><header><i data-lucide="history"></i> historico_status</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> demanda_id <em>uuid</em></span><span><b>FK</b> status_id <em>int</em></span><span><b>FK</b> alterado_por <em>uuid</em></span><span>alterado_em <em>timestamp</em></span></div></button>
           <button class="erd-node" data-table="logs_auditoria" data-domain="control" style="left:475px;top:610px"><header><i data-lucide="scroll-text"></i> logs_auditoria</header><div class="erd-fields"><span><b>PK</b> id <em>uuid</em></span><span><b>FK</b> usuario_id <em>uuid</em></span><span>evento <em>jsonb</em></span></div></button>
         </div>
         <div class="erd-legend"><span class="tag"><b style="color:#fbbf24">PK</b> Chave primária</span><span class="tag"><b style="color:#fbbf24">FK</b> Chave estrangeira</span><span class="tag cyan">1:N · pé-de-galinha no lado N</span><span class="tag violet">1:1 · FK exclusiva (UNIQUE)</span></div>
@@ -602,14 +618,12 @@
       document.querySelectorAll('[data-requirement]').forEach(button=>button.addEventListener('click',()=>{const item=requirements.find(requirement=>requirement.code===button.dataset.requirement);openDrawer(`${item.code} · ${item.title}`,`<p><span class="tag blue">${item.code.startsWith('RF')?'Requisito funcional':'Requisito não funcional'}</span></p><p>${item.summary}</p><h3>Como funciona na prática</h3><p>${item.how}</p><h3>Qual problema resolve</h3><p>${item.why}</p>`)}));
       const archInfo={
         'Perfis de Acesso':{role:'Solicitantes abrem e acompanham pedidos; Operadores de TI trabalham a fila no Kanban; Gestores governam convites, políticas e SLAs.',tradeoff:'Papéis explícitos simplificam a experiência e reduzem acesso indevido. A atribuição é validada no servidor, nunca confiada apenas à interface.'},
-        'Route 53 + ACM':{role:'Route 53 publica o DNS do portal e o ACM gerencia certificados TLS para HTTPS.',tradeoff:'Serviços gerenciados reduzem operação manual de DNS e certificados. A configuração requer controle de domínio e validação de renovação.'},
-        'Front-End (Next.js + Tailwind + CloudFront)':{role:'O repositório devflow-web entrega o portal Next.js, tipado com TypeScript, e distribuído pelo CloudFront CDN com experiência por perfil.',tradeoff:'O Front-End publica-se independentemente da API e chega com baixa latência. Contratos versionados e testes de integração mantêm compatibilidade.'},
-        'API Gateway & Auth (SSO + Login Manual)':{role:'API Gateway/ALB valida JWT, aplica RBAC/ABAC e rate limiting e roteia requisições HTTPS/JSON e conexões WebSocket.',tradeoff:'Políticas centralizadas protegem os serviços e tornam o tráfego observável. Exigem limites, regras e health checks configurados e monitorados.'},
+        'Front-End (Next.js + Tailwind + AWS Route 53 + ACM + CloudFront)':{role:'O quadrado de Front-End reúne o repositório devflow-web (Next.js + TypeScript + Tailwind) e a borda na AWS: Route 53 publica o DNS de supernova.com.br, o ACM gerencia o certificado SSL/HTTPS e o CloudFront entrega o portal via CDN com baixa latência. É a entrada da interface e liga à autenticação.',tradeoff:'O Front-End publica-se independentemente da API e chega próximo ao usuário pelo CDN. DNS e certificados gerenciados reduzem operação manual, mas exigem controle do domínio e validação de renovação.'},
+        'Autenticação & Gateway (SSO + Login Manual)':{role:'Ponto que liga o Front-End ao Back-End: valida SSO e Login Manual, emite e verifica JWT, aplica RBAC/ABAC e rate limiting e roteia requisições HTTPS/JSON e conexões WebSocket.',tradeoff:'Políticas centralizadas protegem os serviços e tornam o tráfego observável. Exigem limites, regras e health checks configurados e monitorados.'},
         'Back-End Modular (API REST + WebSockets)':{role:'O repositório devflow-api executa Python 3.12, FastAPI e Pydantic em containers ECS Fargate. A Core API coordena domínios isolados e WebSockets notificam mudanças em tempo real.',tradeoff:'FastAPI alinha o Back-End ao DNA de IA da Supernova e favorece tipagem e contratos claros. Domínios modulares evitam a complexidade prematura de microsserviços no MVP; separar serviços fica para quando escala e autonomia justificarem.'},
         'Workers Assíncronos':{role:'Workers Python consomem eventos DemandaCriada, StatusAlterado e SLAExpirando para notificações, alertas e jobs sem bloquear a API.',tradeoff:'Execução em segundo plano absorve picos e desacopla tarefas. Requer idempotência, retentativas, visibilidade de fila e tratamento de falhas.'},
         'Mensageria & Cache (SQS + Redis)':{role:'Amazon SQS desacopla os produtores e workers; retentativas e Dead-Letter Queue preservam mensagens que excedem o limite. Redis acelera sessões e permissões.',tradeoff:'A fila absorve picos sem aumentar a latência da API, mas exige consumidores idempotentes e alarmes para backlog e DLQ. O cache requer expiração e invalidação cuidadosas.'},
         'Persistência (PostgreSQL Multi-AZ + Storage S3)':{role:'Amazon RDS PostgreSQL Multi-AZ mantém dados relacionais ACID e JSONB; S3 armazena anexos criptografados com KMS.',tradeoff:'Banco relacional assegura integridade e S3 escala objetos com baixo acoplamento. Backups, permissões, recuperação e custos precisam de gestão contínua.'},
-        'IAM & Auth':{role:'Concentra identidade, cadastro restrito de Solicitantes, convites assinados de TI, MFA e integração SSO.',tradeoff:'A política fica consistente em um domínio. Tokens são curtos e de uso único; provedores externos exigem monitoramento e ciclo de vida de acesso.'},
         'Demandas & Org':{role:'Mantém solicitações, departamentos, backlog e prioridades em contexto de negócio.',tradeoff:'Domínio explícito preserva regras coesas sem separar serviços antes de haver necessidade operacional.'},
         'Workflow':{role:'Aplica transições permitidas, aprovações, bloqueio de saltos e aceite obrigatório antes de concluir uma demanda.',tradeoff:'Máquina de estados explícita protege a rastreabilidade; mudanças no fluxo exigem versionar regras e migrar estados existentes.'},
         'SLA & Regras':{role:'Calcula prazos automaticamente e valida regras de atendimento e prioridade.',tradeoff:'Automação reduz acompanhamento manual; calendários, pausas e exceções precisam ser definidos com as áreas.'},
@@ -622,21 +636,22 @@
         'Segurança & LGPD':{role:'Secrets Manager, KMS, TLS 1.3 e mascaramento de PII protegem segredos e dados pessoais.',tradeoff:'Controles reduzem exposição e apoiam conformidade. Rotação, acesso mínimo e políticas de retenção devem fazer parte da operação.'}
       };
       const architectureLinks=[
-        {from:'frontend',to:'gateway',label:'HTTPS / JSON',type:'sync'},
-        {from:'gateway',to:'api',label:'HTTPS / JWT',type:'sync'},
-        {from:'api',to:'websocket',label:'WebSockets · tempo real',type:'live'},
-        {from:'api',to:'redis',label:'Cache',type:'sync'},
-        {from:'api',to:'queue',label:'SQS · eventos',type:'async'},
-        {from:'queue',to:'workers',label:'SQS · consumo',type:'async'},
-        {from:'api',to:'postgres',label:'SQL / ORM',type:'sync'},
-        {from:'workers',to:'storage',label:'Anexos · S3',type:'async'}
+        {from:'users',to:'frontend',label:'HTTPS / Portal',type:'sync',labelOffset:{dx:0,dy:0}},
+        {from:'frontend',to:'gateway',label:'HTTPS / JSON',type:'sync',labelOffset:{dx:0,dy:0}},
+        {from:'gateway',to:'api',label:'HTTPS / JWT',type:'sync',labelOffset:{dx:0,dy:-6}},
+        {from:'api',to:'websocket',label:'WebSockets · tempo real',type:'live',labelOffset:{dx:18,dy:0}},
+        {from:'api',to:'redis',label:'Cache',type:'sync',labelOffset:{dx:0,dy:-8}},
+        {from:'api',to:'queue',label:'SQS · eventos',type:'async',labelOffset:{dx:0,dy:-10}},
+     
+        {from:'api',to:'postgres',label:'SQL / ORM',type:'sync',labelOffset:{dx:0,dy:8}},
+        {from:'workers',to:'storage',label:'Anexos · S3',type:'async',labelOffset:{dx:-10,dy:-8}}
       ];
       function drawArchitectureConnections(){
         const map=document.getElementById('archMap'),svg=document.getElementById('archWires'),labels=document.getElementById('archWireLabels');
         if(!map||!svg||!labels||!map.clientWidth)return;
         const bounds=map.getBoundingClientRect(),width=map.clientWidth,height=map.clientHeight;
         svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-        svg.innerHTML='<defs><marker id="arch-arrow-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#60a5fa"/></marker><marker id="arch-arrow-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a78bfa"/></marker><marker id="arch-arrow-live" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#22d3ee"/></marker></defs>';
+        svg.innerHTML='<defs><marker id="arch-arrow-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#60a5fa"/></marker><marker id="arch-arrow-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a78bfa"/></marker><marker id="arch-arrow-live" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#22d3ee"/></marker></defs>';
         labels.replaceChildren();
         architectureLinks.forEach((link,index)=>{
           const from=map.querySelector(`[data-arch-node="${link.from}"]`),to=map.querySelector(`[data-arch-node="${link.to}"]`);
@@ -651,32 +666,35 @@
           svg.appendChild(path);
           if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
             const particle=document.createElementNS('http://www.w3.org/2000/svg','circle');
-            particle.setAttribute('r','3.2');particle.setAttribute('class','arch-particle');
+            particle.setAttribute('r','2.4');particle.setAttribute('class','arch-particle');
             const motion=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
             motion.setAttribute('dur',`${2.4+(index%3)*.4}s`);motion.setAttribute('begin',`${index*.18}s`);motion.setAttribute('repeatCount','indefinite');
             const pathRef=document.createElementNS('http://www.w3.org/2000/svg','mpath');
             pathRef.setAttribute('href',`#${id}`);pathRef.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',`#${id}`);
             motion.appendChild(pathRef);particle.appendChild(motion);svg.appendChild(particle);
           }
-          const badge=document.createElement('span');
-          badge.className=`arch-wire-label ${link.type}-label`;badge.textContent=link.label;
-          badge.style.left=`${midX}px`;badge.style.top=`${(sy+ty)/2}px`;labels.appendChild(badge);
+          if(link.from!=='users'){
+            const dx=link.labelOffset?.dx||0,dy=link.labelOffset?.dy||0;
+            const badge=document.createElement('span');
+            badge.className=`arch-wire-label ${link.type}-label`;badge.textContent=link.label;
+            badge.style.left=`${midX+dx}px`;badge.style.top=`${(sy+ty)/2+dy}px`;labels.appendChild(badge);
+          }
         });
       }
       document.querySelectorAll('.arch-component, .arch-foundation-item').forEach(btn=>btn.addEventListener('click',()=>{const info=archInfo[btn.dataset.info];if(info)openDrawer(btn.dataset.info,`<p><span class="tag cyan">Papel técnico</span></p><p>${info.role}</p><h3>Por que escolher · ADR</h3><p>${info.tradeoff}</p>`)}));
       window.addEventListener('resize',()=>requestAnimationFrame(drawArchitectureConnections));
       requestAnimationFrame(drawArchitectureConnections);
       const tableDefinitions={
-        usuarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","departamento_id UUID REFERENCES departamentos(id)","perfil_id UUID REFERENCES perfis(id)","nome VARCHAR(160) NOT NULL","email VARCHAR(254) UNIQUE NOT NULL","senha_hash VARCHAR(255)","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'departamentos 1:N usuarios · perfis 1:N usuarios · usuarios 1:N demandas'},
-        departamentos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(120) NOT NULL UNIQUE","ativo INT NOT NULL DEFAULT 1","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'departamentos 1:N usuarios · departamentos 1:N demandas'},
-        perfis:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(80) NOT NULL UNIQUE","permissoes JSONB NOT NULL DEFAULT '{}'::jsonb","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'perfis 1:N usuarios'},
-        demandas:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","solicitante_id UUID NOT NULL REFERENCES usuarios(id)","departamento_id UUID REFERENCES departamentos(id)","status_id INT NOT NULL REFERENCES status(id)","prioridade_id INT NOT NULL REFERENCES prioridades(id)","titulo VARCHAR(180) NOT NULL","descricao TEXT","dados_extras JSONB","criada_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios, anexos, logs_auditoria e historico_status'},
-        status:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","ordem INT NOT NULL","ativo INT NOT NULL DEFAULT 1"],relations:'status 1:N demandas · status 1:N historico_status'},
-        prioridades:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","peso INT NOT NULL","prazo_horas INT NOT NULL"],relations:'prioridades 1:N demandas'},
-        comentarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","usuario_id UUID NOT NULL REFERENCES usuarios(id)","corpo TEXT NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios · usuarios 1:N comentarios'},
-        anexos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","usuario_id UUID NOT NULL REFERENCES usuarios(id)","storage_key VARCHAR(500) NOT NULL","nome_arquivo VARCHAR(255) NOT NULL","enviado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N anexos · usuários 1:N anexos'},
+        usuarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","departamento_id UUID REFERENCES departamentos(id)","perfil_id UUID REFERENCES perfis(id)","email VARCHAR(254) UNIQUE NOT NULL","nome VARCHAR(160) NOT NULL","senha_hash VARCHAR(255)","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'perfis 1:1 usuarios · departamentos 0:N usuarios · usuarios 0:N demandas'},
+        departamentos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(120) NOT NULL UNIQUE","ativo INT NOT NULL DEFAULT 1","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'departamentos 0:N usuarios · departamentos 0:N demandas'},
+        perfis:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","nome VARCHAR(80) NOT NULL UNIQUE","permissoes JSONB NOT NULL DEFAULT '{}'::jsonb","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'perfis 1:1 usuarios'},
+        demandas:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","solicitante_id UUID NOT NULL REFERENCES usuarios(id)","status_id INT NOT NULL REFERENCES status(id)","prioridade_id INT NOT NULL REFERENCES prioridades(id)","departamento_id UUID REFERENCES departamentos(id)","titulo VARCHAR(180) NOT NULL","descricao TEXT","dados_extras JSONB","criada_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios · demandas 0:N anexos, historico_status e logs_auditoria'},
+        status:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","ordem INT NOT NULL","ativo INT NOT NULL DEFAULT 1"],relations:'status 1:1 demandas · status 1:1 historico_status'},
+        prioridades:{fields:["id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY","nome VARCHAR(60) NOT NULL UNIQUE","peso INT NOT NULL","prazo_horas INT NOT NULL"],relations:'prioridades 1:1 demandas'},
+        comentarios:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","autor_id UUID NOT NULL REFERENCES usuarios(id)","corpo TEXT NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N comentarios · usuarios 0:N comentarios'},
+        anexos:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","usuario_id UUID NOT NULL REFERENCES usuarios(id)","storage_key VARCHAR(500) NOT NULL","nome_arquivo VARCHAR(255) NOT NULL","enviado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 0:N anexos · usuarios 0:N anexos'},
         logs_auditoria:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","usuario_id UUID REFERENCES usuarios(id)","demanda_id UUID REFERENCES demandas(id)","evento JSONB NOT NULL","criado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'usuarios 1:N logs_auditoria · demandas 1:N logs_auditoria'},
-        historico_status:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","status_anterior_id INT REFERENCES status(id)","status_novo_id INT NOT NULL REFERENCES status(id)","alterado_por UUID REFERENCES usuarios(id)","alterado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 1:N historico_status · status 1:N historico_status'}
+        historico_status:{fields:["id UUID PRIMARY KEY DEFAULT gen_random_uuid()","demanda_id UUID NOT NULL REFERENCES demandas(id)","status_id INT NOT NULL REFERENCES status(id)","alterado_por UUID REFERENCES usuarios(id)","alterado_em TIMESTAMP NOT NULL DEFAULT now()"],relations:'demandas 0:N historico_status · status 1:1 historico_status · usuarios 0:N historico_status'}
       };
       function highlightTable(name){document.querySelectorAll('.erd-link').forEach(path=>path.classList.toggle('active',path.dataset.rel.split(' ').includes(name)));document.querySelectorAll('.erd-node').forEach(node=>node.classList.toggle('selected',node.dataset.table===name))}
       document.querySelectorAll('.erd-node').forEach(node=>{node.addEventListener('mouseenter',()=>highlightTable(node.dataset.table));node.addEventListener('focus',()=>highlightTable(node.dataset.table));node.addEventListener('mouseleave',()=>{if(!document.querySelector('.erd-node:focus'))highlightTable('')});node.addEventListener('click',()=>{const name=node.dataset.table,def=tableDefinitions[name];highlightTable(name);openDrawer(`Tabela · ${name}`,`<p><span class="tag cyan">Modelo relacional</span></p><p>${def.relations}</p><h3 style="font-size:12px;color:#e5edf8">CREATE TABLE</h3><pre>CREATE TABLE ${name} (
