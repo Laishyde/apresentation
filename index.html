@@ -2,14 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DevFlow - Abertura</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:linear-gradient(135deg,#8B2FC9 0%,#E11D48 50%,#F97316 100%);--p:#8B2FC9;--m:#E11D48;--o:#F97316;--ink:#0F172A;--dk:#090A0F;--dk2:#12141D}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--dk);font-family:Outfit,system-ui,sans-serif}
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform-origin:center;transition:opacity .55s ease,filter .55s ease}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:var(--dk);font-family:Outfit,system-ui,sans-serif;touch-action:pan-y}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform-origin:center;transition:opacity .55s ease,filter .55s ease}
 body.leaving #stage{opacity:0;filter:blur(10px)}
 body.leaving:after{content:"";position:fixed;inset:0;z-index:100;background:#090A0F;animation:cover .55s ease both}
 @keyframes cover{from{opacity:0}to{opacity:1}}
@@ -109,6 +109,70 @@ canvas{position:absolute;inset:0}
 .handoff:hover,.handoff:focus-visible{transform:translateX(-50%) translateY(-3px);box-shadow:0 18px 48px #e11d4866;outline:2px solid #fff;outline-offset:3px}
 .handoff span{font-size:24px;line-height:1}
 .line .s{background:none;text-align:center;color:var(--o)}
+
+/* Responsividade para telas menores e orientação retrato */
+@media (max-width: 900px) and (orientation: portrait) {
+  #stage {
+    width: 900px !important;
+    height: 1600px !important;
+  }
+  header { left: 40px; top: 32px; font-size: 28px; }
+  .ctrl { right: 40px; bottom: 32px; gap: 14px; }
+  .ctrl button { width: 56px; height: 56px; font-size: 22px; }
+  .ctrl span { font-size: 18px; }
+  h1 { font-size: 82px; padding: 0 40px; }
+  h2 { font-size: 56px; }
+  .sub { font-size: 26px; }
+
+  /* Slide 1 */
+  #sky { width: 900px; height: 1600px; }
+
+  /* Slide 2 */
+  .slide:nth-of-type(2) .abs { left: 40px !important; top: 120px !important; right: 40px; }
+  .wires { width: 900px; height: 1600px; opacity: 0.4; }
+  .core { left: 370px; top: 720px; width: 160px; height: 160px; }
+  .msg { width: 380px; font-size: 20px; }
+  .msg:nth-of-type(1) { left: 40px !important; top: 320px !important; }
+  .msg:nth-of-type(2) { left: 480px !important; top: 350px !important; }
+  .msg:nth-of-type(3) { left: 40px !important; top: 510px !important; }
+  .msg:nth-of-type(4) { left: 480px !important; top: 530px !important; }
+  .msg:nth-of-type(5) { left: 40px !important; top: 920px !important; }
+  .msg:nth-of-type(6) { left: 480px !important; top: 940px !important; }
+  .nos { left: 40px; right: 40px; bottom: 130px; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .no { font-size: 22px; padding: 16px 8px; }
+
+  /* Slide 3 */
+  .dot, .flash, .ring { left: 450px; top: 800px; }
+  .big { font-size: 150px; }
+  .slide:nth-of-type(3) .sub { padding: 0 48px; }
+
+  /* Slide 4 */
+  .slide:nth-of-type(4) .abs { left: 40px !important; top: 110px !important; right: 40px; }
+  .col { left: 40px !important; width: 820px !important; height: auto !important; padding: 26px; }
+  .col:nth-of-type(2) { top: 350px; }
+  .col:nth-of-type(4) { top: 650px; height: 260px !important; }
+  .col:nth-of-type(6) { top: 950px; }
+  .beam { display: none; }
+  .bubble { min-height: 110px; font-size: 23px; }
+  .orb { left: 335px !important; top: 65px; width: 130px; height: 130px; }
+  .step { bottom: 20px; font-size: 21px; }
+  .row { font-size: 21px; padding: 14px 0; }
+  .ok { font-size: 22px; padding: 16px; }
+
+  /* Slide 5 */
+  .slide:nth-of-type(5) .abs { left: 40px !important; top: 120px !important; right: 40px; }
+  .track { left: 60px; width: 780px; top: 480px; }
+  .node p { width: 130px; font-size: 17px; }
+  .log { left: 40px; width: 820px; top: 680px; height: 420px; font-size: 20px; padding: 28px; }
+
+  /* Slide 6 */
+  .slide:nth-of-type(6) .abs { width: 900px !important; top: 120px !important; padding: 0 40px; }
+  .ba { left: 40px; width: 820px; top: 350px; }
+  .line { grid-template-columns: 1fr 50px 1fr; font-size: 20px; margin-bottom: 16px; }
+  .line > div { padding: 16px; }
+  .handoff { bottom: 140px; font-size: 24px; padding: 20px 32px; }
+}
+
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -200,7 +264,14 @@ const dur=[6500,8500,7000,11000,10000,0];
 let cur=0,auto=true,timers=[],next,raf;
 const later=(f,t)=>timers.push(setTimeout(f,t));
 
-function fit(){$('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+function isPortrait(){return innerWidth<=900&&innerHeight>innerWidth}
+function fit(){
+  const portrait=isPortrait();
+  const w=portrait?900:1600,h=portrait?1600:900;
+  const skyEl=$('#sky');
+  if(skyEl&&(skyEl.width!==w||skyEl.height!==h)){skyEl.width=w;skyEl.height=h}
+  $('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/w,innerHeight/h)})`;
+}
 addEventListener('resize',fit);fit();
 
 [['Pedidos por WhatsApp e e-mail','Portal único com entrada assistida'],['Sem backlog','Backlog único e visível'],['Sem priorização','Score de impacto × urgência'],['Sem SLA','SLA por prioridade, com alerta'],['Sem histórico de mudanças','Histórico imutável'],['Sem rastreabilidade','Demanda ligada a commit e deploy']]
@@ -217,12 +288,15 @@ function sky(){
   const ps=Array.from({length:520},(_,i)=>({a:Math.random()*6.283,r:120+Math.random()*900,t:430+Math.random()*330,s:Math.random()*2.2+.6,c:cores[i%4]}));
   const t0=performance.now();
   (function draw(now){
+    const portrait=isPortrait();
+    const w=portrait?900:1600,h=portrait?1600:900;
     const t=(now-t0)/1000,k=1-Math.pow(1-Math.min(Math.max(t,0)/2.6,1),3);
-    cx.clearRect(0,0,1600,900);
+    cx.clearRect(0,0,w,h);
     for(const p of ps){
       const r=p.r+(p.t-p.r)*k,a=p.a+t*.07;
       cx.globalAlpha=.25+.6*k;cx.fillStyle=p.c;cx.beginPath();
-      cx.arc(800+Math.cos(a)*r*1.35,450+Math.sin(a)*r*.7,p.s,0,6.283);cx.fill();
+      const rx=portrait?r*.7:r*1.35,ry=portrait?r*1.1:r*.7;
+      cx.arc(w/2+Math.cos(a)*rx,h/2+Math.sin(a)*ry,p.s,0,6.283);cx.fill();
     }
     raf=requestAnimationFrame(draw);
   })(t0);
@@ -278,6 +352,17 @@ addEventListener('keydown',e=>{
   else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
   else if(k==='l')$('#file').click();
 });
+
+/* Suporte a deslize (swipe) em telas touch */
+let touchStartX=0;
+addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+addEventListener('touchend',e=>{
+  const diff=touchStartX-e.changedTouches[0].screenX;
+  if(Math.abs(diff)>50){
+    if(diff>0)cur===slides.length-1?openDeck():manual(cur+1);
+    else manual(cur-1);
+  }
+},{passive:true});
 
 /* logo oficial: o arquivo é carregado por você (tecla L) */
 function useLogo(src){const l=$('#logo');l.src=src;l.style.display='block';$('#brandMark').style.display='none';$('#nome').style.display='none'}
